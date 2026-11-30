@@ -1,0 +1,499 @@
+﻿<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html lang='en'>
+  
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <!-- archetype-N alt meta variants -->
+    <!--
+      v1 (algorithm) title:       DocxMailMergeOptions Class - IronPDF C# API
+      v2 (human)     title:       DocxMailMergeOptions: Configure Mail Merge in C#
+      v1 (algorithm) description: Configure Word mail merge in C# with IronPDF DocxMailMergeOptions: control field matching, culture, null values, region repetition, and render timeout.
+      v2 (human)     description: Tune every aspect of DOCX mail merge in C# with DocxMailMergeOptions: case-insensitive fields, locale formatting, null replacement, and table regions.
+    -->
+    <!-- /archetype-N alt meta variants -->
+    <title>DocxMailMergeOptions Class | IronPDF C# API Reference</title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="DocxMailMergeOptions Class | IronPDF C# API Reference">
+    <meta name="description" content="Reference for IronPDF DocxMailMergeOptions in C#: set culture, null replacement, unused-field cleanup, and region handling before rendering to PDF.">
+    <meta name="generator" content="docfx 2.59.4.0">
+    
+    <link rel="shortcut icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../styles/docfx.vendor.css">
+    <link rel="stylesheet" href="../styles/docfx.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="https://ironsoftware.com/front/fonts/fontawesome/subset/css/all.min.css">
+        <link rel="canonical" href="https://ironpdf.com/object-reference/api/IronPdf.DocxMailMergeOptions.html">
+    <script src="https://ironpdf.com/front/js/jquery.min.js"></script>
+    <meta property="docfx:navrel" content="../toc.html">
+    <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+      <script type="application/ld+json" data-archetype-n="1" data-treatment="full" data-sub-variant="class">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "DocxMailMergeOptions Class | IronPDF C# API Reference",
+    "name": "DocxMailMergeOptions class | IronPDF C# API",
+    "url": "https://ironpdf.com/object-reference/api/IronPdf.DocxMailMergeOptions.html",
+    "abstract": "Fine-grained control over Word template field resolution in C# runs through DocxMailMergeOptions, the configuration record supplied to DocxRenderer for DOCX mail merge. Properties cover field-name case sensitivity, CultureInfo for value formatting, a NullValueReplacement string, cleanup of unused fields and regions, a RecordBookmark delegate for per-record naming, and a Timeout cap. Construct one with new DocxMailMergeOptions(), set the relevant properties, and pass it to the render call before any output is produced.",
+    "description": "Reference for IronPDF DocxMailMergeOptions in C#: set culture, null replacement, unused-field cleanup, and region handling before rendering to PDF.",
+    "inLanguage": "en-US",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "IronPDF",
+      "url": "https://ironpdf.com/"
+    },
+    "hasPart": [
+      {
+        "@type": "SoftwareSourceCode",
+        "programmingLanguage": "C#",
+        "codeSampleType": "code snippet",
+        "text": "using IronPdf;\nusing System.Globalization;\n\nvar options = new DocxMailMergeOptions\n{\n    CaseInsensitiveFieldNames = true,\n    Culture                   = new CultureInfo(\"en-GB\"),\n    NullValueReplacement      = \"(n/a)\",\n    RemoveUnusedFields        = true,\n    RemoveUnusedRegions       = true,\n    Timeout                   = 60\n};\n\nvar renderer = new DocxRenderer();\nusing PdfDocument pdf = renderer.RenderDocxMailMergeAsPdf(\n    \"invoice-template.docx\",\n    records,\n    options);\n\npdf.SaveAs(\"invoices.pdf\");"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Where does DocxMailMergeOptions live in the IronPDF API?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "DocxMailMergeOptions is a class in the IronPdf namespace, shipped in IronPdf.dll. It derives from Object and is constructed with new DocxMailMergeOptions() before being passed to DocxRenderer."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you prevent blank sections when some data rows are missing?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Set RemoveUnusedRegions to true on the DocxMailMergeOptions instance. This collapses any TableStart/TableEnd or RangeStart/RangeEnd region for which no data rows were supplied, so the rendered PDF contains no empty repeated blocks."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you control the locale used when formatting dates and numbers in a merge?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Assign a CultureInfo value to the Culture property of DocxMailMergeOptions. DocxRenderer uses that culture when converting numeric and date data values to their text representation inside MERGEFIELD tokens."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What happens to merge fields that receive no data value?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "By default the field token remains in the output. Set RemoveUnusedFields to true to strip those tokens entirely, or set NullValueReplacement to a fallback string such as '(n/a)' to substitute a literal value instead."
+        }
+      }
+    ]
+  }
+]
+    </script>
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+        
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              
+              <a class="navbar-brand" href="../api/">
+                <img id="logo" class="svg" src="../logo.svg" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search the API..." autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+        
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+        
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first="First" data-prev="Previous" data-next="Next" data-last="Last"></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+        
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="IronPdf.DocxMailMergeOptions">
+  
+  
+  <h1 id="IronPdf_DocxMailMergeOptions" data-uid="IronPdf.DocxMailMergeOptions" class="text-break">Class DocxMailMergeOptions
+  </h1>
+  <div class="markdown level0 summary"><p>How <a class="xref" href="IronPdf.DocxRenderer.html">DocxRenderer</a> merges records into a template. Merge fields (MERGEFIELD) are filled as Word does, with
+their switches and in headers and footers too, and TableStart/TableEnd (or RangeStart/RangeEnd) regions repeat for list
+members, DataSet child rows or the rows of a DataTable.</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><span class="xref">System.Object</span></div>
+    <div class="level1"><span class="xref">DocxMailMergeOptions</span></div>
+  </div>
+  <h6><strong>Namespace</strong>: <a class="xref" href="IronPdf.html">IronPdf</a></h6>
+  <h6><strong>Assembly</strong>: IronPdf.dll</h6>
+  <h5 id="IronPdf_DocxMailMergeOptions_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class DocxMailMergeOptions : Object</code></pre>
+  </div>
+    <!-- archetype-N:start DocxMailMergeOptions treatment=full sub_variant=class -->
+  <div class="archetype-n-overview" data-treatment="full" data-sub-variant="class">
+<p>Fine-grained control over how Word template fields are resolved lives in <code>DocxMailMergeOptions</code>, the configuration record passed to <code>DocxRenderer</code> when merging data into a <code>.docx</code> template. Supply one instance to tune field matching, culture-aware formatting, null handling, region repetition, and rendering timeout before a single byte of output is produced.</p>
+<p><code>DocxMailMergeOptions</code> covers the full Word mail-merge contract: <code>MERGEFIELD</code> tokens (including their format switches) in the body, headers, and footers are filled exactly as Word itself would fill them. Table regions delimited by <code>TableStart</code>/<code>TableEnd</code> markers (or the alternative <code>RangeStart</code>/<code>RangeEnd</code> syntax) repeat once per list item, <code>DataSet</code> child row, or <code>DataTable</code> row, so a single template can expand into an arbitrarily long document without manual looping.</p>
+<p>**Key properties at a glance**</p>
+<p>Field matching and cleanup: - <code>CaseInsensitiveFieldNames</code> makes the merge-field lookup ignore letter case, which is useful when template authors and data sources use inconsistent casing. - <code>RemoveUnusedFields</code> strips any <code>MERGEFIELD</code> token that received no data value, keeping the rendered output clean. - <code>RemoveUnusedRegions</code> collapses table regions for which no data rows were supplied, preventing blank repeated sections.</p>
+<p>Value formatting: - <code>Culture</code> sets the <code>CultureInfo</code> used when converting numeric and date values to text, so decimal separators and date formats match the target locale. - <code>NullValueReplacement</code> specifies the literal string written in place of a <code>null</code> data value; an empty string is the default. - <code>LegacyTextReplacement</code> switches to a simpler, pre-switch-aware substitution algorithm for templates that predate Word's field-switch syntax.</p>
+<p>Output control: - <code>RecordBookmark</code> is a <code>Func&lt;object, int, string&gt;</code> delegate that names the bookmark inserted at the start of each merged record, enabling deep-linking or post-processing by record index. - <code>Timeout</code> caps the rendering duration in seconds, preventing runaway merges on unexpectedly large data sets.</p>
+<div class="codewrapper"><pre><code class="lang-csharp hljs">using IronPdf;
+using System.Globalization;
+
+var options = new DocxMailMergeOptions
+{
+    CaseInsensitiveFieldNames = true,
+    Culture                   = new CultureInfo(&quot;en-GB&quot;),
+    NullValueReplacement      = &quot;(n/a)&quot;,
+    RemoveUnusedFields        = true,
+    RemoveUnusedRegions       = true,
+    Timeout                   = 60
+};
+
+var renderer = new DocxRenderer();
+using PdfDocument pdf = renderer.RenderDocxMailMergeAsPdf(
+    &quot;invoice-template.docx&quot;,
+    records,
+    options);
+
+pdf.SaveAs(&quot;invoices.pdf&quot;);</code></pre></div>
+<p>The <a href="https://ironpdf.com/get-started/">get started guide</a> covers installation and licensing. The <a href="https://ironpdf.com/how-to/docx-to-pdf/">DOCX to PDF how-to</a> explains template preparation, and the <a href="https://ironpdf.com/examples/docx-mail-merge/">mail merge example</a> shows end-to-end data binding with table regions.</p>
+  </div>
+  <!-- archetype-N:end -->
+  <h3 id="constructors">Constructors
+  </h3>
+  
+  
+  <a id="IronPdf_DocxMailMergeOptions__ctor_" data-uid="IronPdf.DocxMailMergeOptions.#ctor*"></a>
+  <h4 id="IronPdf_DocxMailMergeOptions__ctor" data-uid="IronPdf.DocxMailMergeOptions.#ctor">DocxMailMergeOptions()</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DocxMailMergeOptions()</code></pre>
+  </div>
+  <h3 id="properties">Properties
+  </h3>
+  
+  
+  <a id="IronPdf_DocxMailMergeOptions_CaseInsensitiveFieldNames_" data-uid="IronPdf.DocxMailMergeOptions.CaseInsensitiveFieldNames*"></a>
+  <h4 id="IronPdf_DocxMailMergeOptions_CaseInsensitiveFieldNames" data-uid="IronPdf.DocxMailMergeOptions.CaseInsensitiveFieldNames">CaseInsensitiveFieldNames</h4>
+  <div class="markdown level1 summary"><p>Matches merge field names to record members ignoring case, as Word does. Default true.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool CaseInsensitiveFieldNames { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Boolean</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_DocxMailMergeOptions_Culture_" data-uid="IronPdf.DocxMailMergeOptions.Culture*"></a>
+  <h4 id="IronPdf_DocxMailMergeOptions_Culture" data-uid="IronPdf.DocxMailMergeOptions.Culture">Culture</h4>
+  <div class="markdown level1 summary"><p>Culture for formatting merged values. Default null: the language of the field's text, then the document's, then the current culture.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CultureInfo Culture { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Globalization.CultureInfo</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_DocxMailMergeOptions_LegacyTextReplacement_" data-uid="IronPdf.DocxMailMergeOptions.LegacyTextReplacement*"></a>
+  <h4 id="IronPdf_DocxMailMergeOptions_LegacyTextReplacement" data-uid="IronPdf.DocxMailMergeOptions.LegacyTextReplacement">LegacyTextReplacement</h4>
+  <div class="markdown level1 summary"><p>Merges as <span class="xref">IronPdf.DocxToPdfRenderer</span> did, for templates written for it: in the main text (not headers or
+footers), every text run that contains a member's name (case-sensitive) is replaced, whole, by the member's value.
+Merge fields, regions and the other options are not used. Default false. Meant for moving existing templates to
+<a class="xref" href="IronPdf.DocxRenderer.html">DocxRenderer</a>; new templates should use merge fields.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool LegacyTextReplacement { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Boolean</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_DocxMailMergeOptions_NullValueReplacement_" data-uid="IronPdf.DocxMailMergeOptions.NullValueReplacement*"></a>
+  <h4 id="IronPdf_DocxMailMergeOptions_NullValueReplacement" data-uid="IronPdf.DocxMailMergeOptions.NullValueReplacement">NullValueReplacement</h4>
+  <div class="markdown level1 summary"><p>The text of a field whose value is null. Default &quot;&quot;.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string NullValueReplacement { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.String</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_DocxMailMergeOptions_RecordBookmark_" data-uid="IronPdf.DocxMailMergeOptions.RecordBookmark*"></a>
+  <h4 id="IronPdf_DocxMailMergeOptions_RecordBookmark" data-uid="IronPdf.DocxMailMergeOptions.RecordBookmark">RecordBookmark</h4>
+  <div class="markdown level1 summary"><p>One PDF only: when set, each copy gets a top-level bookmark titled by this function (record, 0-based index), with the
+copy's heading bookmarks under it. Default null.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Func&lt;object, int, string&gt; RecordBookmark { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Func</span>&lt;<span class="xref">System.Object</span>, <span class="xref">System.Int32</span>, <span class="xref">System.String</span>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_DocxMailMergeOptions_RemoveUnusedFields_" data-uid="IronPdf.DocxMailMergeOptions.RemoveUnusedFields*"></a>
+  <h4 id="IronPdf_DocxMailMergeOptions_RemoveUnusedFields" data-uid="IronPdf.DocxMailMergeOptions.RemoveUnusedFields">RemoveUnusedFields</h4>
+  <div class="markdown level1 summary"><p>Removes merge fields that the record has no member for. Default true.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool RemoveUnusedFields { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Boolean</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_DocxMailMergeOptions_RemoveUnusedRegions_" data-uid="IronPdf.DocxMailMergeOptions.RemoveUnusedRegions*"></a>
+  <h4 id="IronPdf_DocxMailMergeOptions_RemoveUnusedRegions" data-uid="IronPdf.DocxMailMergeOptions.RemoveUnusedRegions">RemoveUnusedRegions</h4>
+  <div class="markdown level1 summary"><p>Removes TableStart/TableEnd regions that the record has no data for. Default true.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool RemoveUnusedRegions { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Boolean</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_DocxMailMergeOptions_Timeout_" data-uid="IronPdf.DocxMailMergeOptions.Timeout*"></a>
+  <h4 id="IronPdf_DocxMailMergeOptions_Timeout" data-uid="IronPdf.DocxMailMergeOptions.Timeout">Timeout</h4>
+  <div class="markdown level1 summary"><p>Time limit in seconds for the whole merge. Default 0: no limit (each copy is still limited by
+<a class="xref" href="IronPdf.DocxRenderOptions.html#IronPdf_DocxRenderOptions_Timeout">Timeout</a>).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int Timeout { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Int32</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+</article>
+          </div>
+           
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                </ul>
+              </div>
+              <div class="toggle-mode">
+                <div class="icon">
+                  <i aria-hidden="true">☀</i>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="switch-style">
+                  <span class="slider round"></span>
+                </label>
+                <div class="icon">
+                  <i aria-hidden="true">☾</i>
+                </div>
+                <script type="text/javascript" src="../styles/toggle-theme.js"></script>
+              </div>
+          
+                <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>Downloads</h5>
+                <ul class="api-reference-right-sidebar">
+                  <li class="api-reference-right-sidebar__list-item api-reference-right-sidebar__list-item--download-icon">
+                    <a href="https://www.nuget.org/packages/IronPdf/" target="_blank" class="api-reference-right-sidebar__link">
+                      Download with Nuget
+                    </a>
+                  </li>
+                  <li class="api-reference-right-sidebar__list-item api-reference-right-sidebar__list-item--key-icon ">
+                    <a href="#trial-license" target="_blank" class="api-reference-right-sidebar__link">Start for Free</a>
+                  </li>
+                </ul>
+                <h5>In This Article</h5>
+                <div></div>
+                </nav>
+          
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+            <div style='text-align:center'><a class='nuget-cta' href='https://www.nuget.org/packages/IronPdf' target='_blank'><i class='nuget-icon'></i> Install with Nuget</a></div>
+            
+          </div>
+        </div>
+      </footer>    </div>
+    
+    <script type="text/javascript" src="../styles/docfx.vendor.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+    <script type="text/javascript" src="../styles/iron.js"></script>
+  </body>
+</html>

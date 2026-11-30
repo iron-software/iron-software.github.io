@@ -1,0 +1,2104 @@
+﻿<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html lang='en'>
+  
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <!-- archetype-N alt meta variants -->
+    <!--
+      v1 (algorithm) title:       WordRenderer Class - IronWord C# API Reference
+      v2 (human)     title:       WordRenderer: Convert DOCX to PDF and HTML in C#
+      v1 (algorithm) description: Use IronWord WordRenderer in C# to convert DOCX to PDF, HTML, images, EPUB, and MHTML. No Office required. Supports mail merge, async, and thread-safe reuse.
+      v2 (human)     description: Convert Word documents to PDF, HTML, and images in C# with IronWord's WordRenderer. Office-free, thread-safe, with mail merge and async support.
+    -->
+    <!-- /archetype-N alt meta variants -->
+    <title>WordRenderer Class | IronWord C# API Reference</title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="WordRenderer Class | IronWord C# API Reference">
+    <meta name="description" content="Reference for IronWord WordRenderer in C#: export DOCX to PDF, HTML, images, EPUB, and MHTML, with mail merge overloads and async variants.">
+    <meta name="generator" content="docfx 2.59.4.0">
+    
+    <link rel="shortcut icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../styles/docfx.vendor.css">
+    <link rel="stylesheet" href="../styles/docfx.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="https://ironsoftware.com/front/fonts/fontawesome/subset/css/all.min.css">
+        <link rel="canonical" href="https://ironsoftware.com/word/csharp/object-reference/api/IronWord.Rendering.WordRenderer.html">
+    <script src="https://ironpdf.com/front/js/jquery.min.js"></script>
+    <meta property="docfx:navrel" content="../toc.html">
+    <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+      <script type="application/ld+json" data-archetype-n="1" data-treatment="full" data-sub-variant="class">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "WordRenderer Class | IronWord C# API Reference",
+    "name": "WordRenderer class | IronWord C# API",
+    "url": "https://ironsoftware.com/csharp/word/object-reference/api/IronWord.Rendering.WordRenderer.html",
+    "abstract": "Converting DOCX documents to PDF, HTML, images, EPUB, and MHTML in C# runs through the IronWord WordRenderer class. Construct one with new WordRenderer(), pass a DOCX as bytes, a stream, or a file path, and receive rendered output with no dependency on Microsoft Office. The 30 members cover PDF export via ToPdf, ToPdfAsync, and ToPdfBytes; HTML and EPUB export via ToHtml, ToMhtml, ToEpub, and ToHtmlString; layout inspection via GetLayout and GetPageCount; and a full mail-merge surface via MailMerge, MailMergeToPdf, MailMergeToPdfDocuments, and their async variants. Instances are thread-safe and share a process-wide font cache.",
+    "description": "Reference for IronWord WordRenderer in C#: export DOCX to PDF, HTML, images, EPUB, and MHTML, with mail merge overloads and async variants.",
+    "inLanguage": "en-US",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "IronWord",
+      "url": "https://ironsoftware.com/csharp/word/"
+    },
+    "hasPart": [
+      {
+        "@type": "SoftwareSourceCode",
+        "programmingLanguage": "C#",
+        "codeSampleType": "code snippet",
+        "text": "using IronWord.Rendering;\nusing IronWord.Rendering.Options;\n\nvar renderer = new WordRenderer();\n\nbyte[] docx = File.ReadAllBytes(\"template.docx\");\n\n// Export to PDF in one call; no Office installation needed.\nPdfExportResult pdf = renderer.ToPdf(\n    docx,\n    File.OpenWrite(\"output.pdf\"),\n    new PdfExportOptions { Compliance = PdfCompliance.PdfA2A });\n\nConsole.WriteLine($\"Pages rendered: {pdf.PageCount}\");\n\n// Merge a typed list and produce one PDF per recipient.\nvar recipients = new List<CustomerRecord> { /* ... */ };\nIReadOnlyList<byte[]> docs = renderer.MailMergeToPdfDocuments(docx, recipients);"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Where does WordRenderer live in the IronWord API?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "WordRenderer is a class in the IronWord.Rendering namespace, shipped in IronWord.dll. It derives from Object and is constructed with new WordRenderer(). No base interface is required; the class is self-contained and thread-safe."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you convert a DOCX file to PDF in C# without Microsoft Office?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Create a WordRenderer, read the DOCX into a byte array or open it as a stream, then call ToPdf with an output stream or file path. An optional PdfExportOptions controls compliance level and metadata. ToPdfBytes returns the PDF as a byte array directly, and ToPdfAsync is the awaitable form."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you run a mail merge and produce one PDF per recipient with WordRenderer?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Call MailMergeToPdfDocuments with the template bytes and an IEnumerable<T> of typed recipient objects. It returns an IReadOnlyList<byte[]>, one entry per recipient. For large lists, pass an Action<int, byte[]> callback overload to process each document as it is produced without buffering all results. MailMergeToPdfDocumentsAsync is the async variant."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is it safe to share one WordRenderer instance across multiple threads?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. WordRenderer instances are thread-safe. All instances in the process share the same font cache, so creating many instances or reusing a single one carries the same font-loading overhead. Both patterns suit concurrent workloads such as ASP.NET Core request handlers."
+        }
+      }
+    ]
+  }
+]
+    </script>
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+        
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              
+              <a class="navbar-brand" href="../api/">
+                <img id="logo" class="svg" src="../logo.svg" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search the API..." autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+        
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+        
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first="First" data-prev="Previous" data-next="Next" data-last="Last"></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+        
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="IronWord.Rendering.WordRenderer">
+  
+  
+  <h1 id="IronWord_Rendering_WordRenderer" data-uid="IronWord.Rendering.WordRenderer" class="text-break">Class WordRenderer
+  </h1>
+  <div class="markdown level0 summary"><p>Converts DOCX documents to PDF, HTML and page images with IronWord's own Word-compatible layout engine.
+No Microsoft Office, browser or other product is required. Instances are thread-safe and cheap; reusing one
+instance (or creating many) shares the process-wide font cache.</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><span class="xref">System.Object</span></div>
+    <div class="level1"><span class="xref">WordRenderer</span></div>
+  </div>
+  <h6><strong>Namespace</strong>: <a class="xref" href="IronWord.Rendering.html">IronWord.Rendering</a></h6>
+  <h6><strong>Assembly</strong>: IronWord.dll</h6>
+  <h5 id="IronWord_Rendering_WordRenderer_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class WordRenderer : Object</code></pre>
+  </div>
+    <!-- archetype-N:start WordRenderer treatment=full sub_variant=class -->
+  <div class="archetype-n-overview" data-treatment="full" data-sub-variant="class">
+<p>Converting DOCX documents to PDF, HTML, images, EPUB, and MHTML in C# centers on <code>WordRenderer</code>. Construct one with <code>new WordRenderer()</code>, pass a DOCX as a byte array, stream, or file path, and receive a fully rendered output with no dependency on Microsoft Office, a browser, or any external runtime. IronWord's own Word-compatible layout engine handles fonts, tables, headers, footers, and field codes internally.</p>
+<p>Instances are thread-safe and inexpensive to create. The process-wide font cache is shared across all instances, so creating many renderers or reusing a single long-lived one carries the same font-loading cost. Both patterns are valid in ASP.NET Core services, background workers, and desktop applications.</p>
+<p>The 30 members group into four functional areas:</p>
+<p>**Layout inspection:** <code>GetLayout</code> returns a <code>DocumentLayout</code> describing page geometry and content positions; <code>GetPageCount</code> returns a plain integer page count. Both accept an optional <code>RenderOptions</code> for resolution and font-substitution hints.</p>
+<p>**PDF export:** <code>ToPdf</code> writes to a <code>Stream</code> or file path and returns a <code>PdfExportResult</code>. <code>ToPdfAsync</code> is the awaitable form. <code>ToPdfBytes</code> returns the PDF as a <code>byte[]</code> directly, which suits in-memory pipelines. All overloads accept a <code>PdfExportOptions</code> for compliance level, compression, and metadata.</p>
+<p>**HTML, MHTML, and EPUB export:** <code>ToHtml</code>, <code>ToMhtml</code>, and <code>ToEpub</code> each write to a stream or file path and return an <code>HtmlExportResult</code>. <code>ToHtmlAsync</code> is the async variant. <code>ToHtmlString</code> returns the markup as a plain <code>string</code> for embedding in a response body. Pass <code>HtmlExportOptions</code> to control image embedding, CSS scoping, and encoding.</p>
+<p>**Mail merge:** <code>MailMerge</code> fills a single template and returns the merged DOCX bytes. The <code>MailMergeToPdf</code> family merges a collection of recipients and writes one combined PDF or one PDF per recipient. <code>MailMergeToPdfDocuments</code> accepts an <code>Action&lt;int, byte[]&gt;</code> callback to stream individual documents without buffering the full list. Async variants (<code>MailMergeToPdfAsync</code>, <code>MailMergeToPdfDocumentsAsync</code>) keep long merge jobs off the calling thread. Supply a <code>MailMergeRenderOptions</code> to control page breaks between recipients and PDF output settings.</p>
+<div class="codewrapper"><pre><code class="lang-csharp hljs">using IronWord.Rendering;
+using IronWord.Rendering.Options;
+
+var renderer = new WordRenderer();
+
+byte[] docx = File.ReadAllBytes(&quot;template.docx&quot;);
+
+// Export to PDF in one call; no Office installation needed.
+PdfExportResult pdf = renderer.ToPdf(
+    docx,
+    File.OpenWrite(&quot;output.pdf&quot;),
+    new PdfExportOptions { Compliance = PdfCompliance.PdfA2A });
+
+Console.WriteLine($&quot;Pages rendered: {pdf.PageCount}&quot;);
+
+// Merge a typed list and produce one PDF per recipient.
+var recipients = new List&lt;CustomerRecord&gt; { /* ... */ };
+IReadOnlyList&lt;byte[]&gt; docs = renderer.MailMergeToPdfDocuments(docx, recipients);</code></pre></div>
+<p>The <a href="https://ironsoftware.com/csharp/word/docs/">IronWord documentation</a> covers installation and licensing. The <a href="https://ironsoftware.com/csharp/word/how-to/convert-word-to-pdf/">convert Word to PDF how-to</a> walks through PDF export options, and the <a href="https://ironsoftware.com/csharp/word/how-to/mail-merge/">mail merge how-to</a> explains recipient data sources and per-document callbacks. The <a href="https://ironsoftware.com/csharp/word/examples/convert-word-to-html/">convert Word to HTML example</a> demonstrates <code>ToHtml</code> and <code>ToHtmlString</code> in a web context.</p>
+  </div>
+  <!-- archetype-N:end -->
+  <h3 id="constructors">Constructors
+  </h3>
+  
+  
+  <a id="IronWord_Rendering_WordRenderer__ctor_" data-uid="IronWord.Rendering.WordRenderer.#ctor*"></a>
+  <h4 id="IronWord_Rendering_WordRenderer__ctor" data-uid="IronWord.Rendering.WordRenderer.#ctor">WordRenderer()</h4>
+  <div class="markdown level1 summary"><p>Creates a renderer.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public WordRenderer()</code></pre>
+  </div>
+  <h3 id="methods">Methods
+  </h3>
+  
+  
+  <a id="IronWord_Rendering_WordRenderer_GetLayout_" data-uid="IronWord.Rendering.WordRenderer.GetLayout*"></a>
+  <h4 id="IronWord_Rendering_WordRenderer_GetLayout_System_Byte___IronWord_Rendering_RenderOptions_" data-uid="IronWord.Rendering.WordRenderer.GetLayout(System.Byte[],IronWord.Rendering.RenderOptions)">GetLayout(Byte[], RenderOptions)</h4>
+  <div class="markdown level1 summary"><p>Lays out the document and returns its pages (size, lines, text) for inspection.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DocumentLayout GetLayout(byte[] docx, RenderOptions options = null)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Byte</span>[]</td>
+        <td><span class="parametername">docx</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.RenderOptions.html">RenderOptions</a></td>
+        <td><span class="parametername">options</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.DocumentLayout.html">DocumentLayout</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_WordRenderer_GetPageCount_" data-uid="IronWord.Rendering.WordRenderer.GetPageCount*"></a>
+  <h4 id="IronWord_Rendering_WordRenderer_GetPageCount_System_Byte___IronWord_Rendering_RenderOptions_" data-uid="IronWord.Rendering.WordRenderer.GetPageCount(System.Byte[],IronWord.Rendering.RenderOptions)">GetPageCount(Byte[], RenderOptions)</h4>
+  <div class="markdown level1 summary"><p>Lays out the document and returns its page count.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int GetPageCount(byte[] docx, RenderOptions options = null)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Byte</span>[]</td>
+        <td><span class="parametername">docx</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.RenderOptions.html">RenderOptions</a></td>
+        <td><span class="parametername">options</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Int32</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_WordRenderer_MailMerge_" data-uid="IronWord.Rendering.WordRenderer.MailMerge*"></a>
+  <h4 id="IronWord_Rendering_WordRenderer_MailMerge__1_System_Byte_____0_IronWord_Models_MailMerge_MailMergeOptions_System_Globalization_CultureInfo_" data-uid="IronWord.Rendering.WordRenderer.MailMerge``1(System.Byte[],``0,IronWord.Models.MailMerge.MailMergeOptions,System.Globalization.CultureInfo)">MailMerge&lt;T&gt;(Byte[], T, MailMergeOptions, CultureInfo)</h4>
+  <div class="markdown level1 summary"><p>Merges one recipient into the DOCX template and returns the merged DOCX (body, headers and footers, regions
+expanded, values formatted with their field switches; see <a class="xref" href="IronWord.Rendering.MailMergeRenderOptions.html">MailMergeRenderOptions</a>).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public byte[] MailMerge&lt;T&gt;(byte[] docx, T recipient, MailMergeOptions options = null, CultureInfo culture = null)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Byte</span>[]</td>
+        <td><span class="parametername">docx</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">T</span></td>
+        <td><span class="parametername">recipient</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="IronWord.Models.MailMerge.MailMergeOptions.html">MailMergeOptions</a></td>
+        <td><span class="parametername">options</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.Globalization.CultureInfo</span></td>
+        <td><span class="parametername">culture</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Byte</span>[]</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="typeParameters">Type Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="parametername">T</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_WordRenderer_MailMergeToPdf_" data-uid="IronWord.Rendering.WordRenderer.MailMergeToPdf*"></a>
+  <h4 id="IronWord_Rendering_WordRenderer_MailMergeToPdf_System_Byte___System_Data_DataTable_System_IO_Stream_IronWord_Rendering_MailMergeRenderOptions_System_Threading_CancellationToken_" data-uid="IronWord.Rendering.WordRenderer.MailMergeToPdf(System.Byte[],System.Data.DataTable,System.IO.Stream,IronWord.Rendering.MailMergeRenderOptions,System.Threading.CancellationToken)">MailMergeToPdf(Byte[], DataTable, Stream, MailMergeRenderOptions, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Merges every row of <code data-dev-comment-type="paramref" class="paramref">recipients</code> into the DOCX template and writes one PDF with all the copies.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PdfExportResult MailMergeToPdf(byte[] docx, DataTable recipients, Stream output, MailMergeRenderOptions options = null, CancellationToken cancellationToken = null)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Byte</span>[]</td>
+        <td><span class="parametername">docx</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.Data.DataTable</span></td>
+        <td><span class="parametername">recipients</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.IO.Stream</span></td>
+        <td><span class="parametername">output</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.MailMergeRenderOptions.html">MailMergeRenderOptions</a></td>
+        <td><span class="parametername">options</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.Threading.CancellationToken</span></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.PdfExportResult.html">PdfExportResult</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_WordRenderer_MailMergeToPdf_" data-uid="IronWord.Rendering.WordRenderer.MailMergeToPdf*"></a>
+  <h4 id="IronWord_Rendering_WordRenderer_MailMergeToPdf__1_System_Byte___System_Collections_Generic_IEnumerable___0__System_IO_Stream_IronWord_Rendering_MailMergeRenderOptions_System_Threading_CancellationToken_" data-uid="IronWord.Rendering.WordRenderer.MailMergeToPdf``1(System.Byte[],System.Collections.Generic.IEnumerable{``0},System.IO.Stream,IronWord.Rendering.MailMergeRenderOptions,System.Threading.CancellationToken)">MailMergeToPdf&lt;T&gt;(Byte[], IEnumerable&lt;T&gt;, Stream, MailMergeRenderOptions, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Merges every recipient into the DOCX template and writes one PDF with all the copies, in order. Each copy starts
+on a new page and keeps its own page numbering (PAGE and NUMPAGES count the copy's pages, as separate PDFs
+appended); fonts, images and other resources are written once and shared by every copy. A recipient is an
+object (public properties and fields), a dictionary with string keys (ExpandoObject included) or a DataRow; a
+recipient member that is a sequence of objects or a DataTable fills the <code>TableStart:Name</code>/<code>TableEnd:Name</code>
+(or <code>RangeStart:Name</code>/<code>RangeEnd:Name</code>) region of the same name. Copies are merged and laid out one at a time, so memory does not grow with the list.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PdfExportResult MailMergeToPdf&lt;T&gt;(byte[] docx, IEnumerable&lt;T&gt; recipients, Stream output, MailMergeRenderOptions options = null, CancellationToken cancellationToken = null)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Byte</span>[]</td>
+        <td><span class="parametername">docx</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.Collections.Generic.IEnumerable</span>&lt;T&gt;</td>
+        <td><span class="parametername">recipients</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.IO.Stream</span></td>
+        <td><span class="parametername">output</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.MailMergeRenderOptions.html">MailMergeRenderOptions</a></td>
+        <td><span class="parametername">options</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.Threading.CancellationToken</span></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.PdfExportResult.html">PdfExportResult</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="typeParameters">Type Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="parametername">T</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.ArgumentException</span></td>
+        <td><p>The recipient list is empty.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.TimeoutException</span></td>
+        <td><p>The whole merge took longer than <a class="xref" href="IronWord.Rendering.LimitOptions.html#IronWord_Rendering_LimitOptions_Timeout">Timeout</a>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_WordRenderer_MailMergeToPdf_" data-uid="IronWord.Rendering.WordRenderer.MailMergeToPdf*"></a>
+  <h4 id="IronWord_Rendering_WordRenderer_MailMergeToPdf__1_System_IO_Stream_System_Collections_Generic_IEnumerable___0__System_IO_Stream_IronWord_Rendering_MailMergeRenderOptions_System_Threading_CancellationToken_" data-uid="IronWord.Rendering.WordRenderer.MailMergeToPdf``1(System.IO.Stream,System.Collections.Generic.IEnumerable{``0},System.IO.Stream,IronWord.Rendering.MailMergeRenderOptions,System.Threading.CancellationToken)">MailMergeToPdf&lt;T&gt;(Stream, IEnumerable&lt;T&gt;, Stream, MailMergeRenderOptions, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Merges every recipient into a DOCX template stream and writes one PDF with all the copies (see the byte[] overload).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PdfExportResult MailMergeToPdf&lt;T&gt;(Stream docx, IEnumerable&lt;T&gt; recipients, Stream output, MailMergeRenderOptions options = null, CancellationToken cancellationToken = null)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.IO.Stream</span></td>
+        <td><span class="parametername">docx</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.Collections.Generic.IEnumerable</span>&lt;T&gt;</td>
+        <td><span class="parametername">recipients</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.IO.Stream</span></td>
+        <td><span class="parametername">output</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.MailMergeRenderOptions.html">MailMergeRenderOptions</a></td>
+        <td><span class="parametername">options</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.Threading.CancellationToken</span></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.PdfExportResult.html">PdfExportResult</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="typeParameters">Type Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="parametername">T</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_WordRenderer_MailMergeToPdf_" data-uid="IronWord.Rendering.WordRenderer.MailMergeToPdf*"></a>
+  <h4 id="IronWord_Rendering_WordRenderer_MailMergeToPdf__1_System_String_System_Collections_Generic_IEnumerable___0__System_String_IronWord_Rendering_MailMergeRenderOptions_" data-uid="IronWord.Rendering.WordRenderer.MailMergeToPdf``1(System.String,System.Collections.Generic.IEnumerable{``0},System.String,IronWord.Rendering.MailMergeRenderOptions)">MailMergeToPdf&lt;T&gt;(String, IEnumerable&lt;T&gt;, String, MailMergeRenderOptions)</h4>
+  <div class="markdown level1 summary"><p>Merges every recipient into a DOCX template file and writes one PDF file with all the copies (see the byte[] overload).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PdfExportResult MailMergeToPdf&lt;T&gt;(string docxPath, IEnumerable&lt;T&gt; recipients, string pdfPath, MailMergeRenderOptions options = null)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.String</span></td>
+        <td><span class="parametername">docxPath</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.Collections.Generic.IEnumerable</span>&lt;T&gt;</td>
+        <td><span class="parametername">recipients</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.String</span></td>
+        <td><span class="parametername">pdfPath</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.MailMergeRenderOptions.html">MailMergeRenderOptions</a></td>
+        <td><span class="parametername">options</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.PdfExportResult.html">PdfExportResult</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="typeParameters">Type Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="parametername">T</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_WordRenderer_MailMergeToPdfAsync_" data-uid="IronWord.Rendering.WordRenderer.MailMergeToPdfAsync*"></a>
+  <h4 id="IronWord_Rendering_WordRenderer_MailMergeToPdfAsync__1_System_Byte___System_Collections_Generic_IEnumerable___0__System_IO_Stream_IronWord_Rendering_MailMergeRenderOptions_System_Threading_CancellationToken_" data-uid="IronWord.Rendering.WordRenderer.MailMergeToPdfAsync``1(System.Byte[],System.Collections.Generic.IEnumerable{``0},System.IO.Stream,IronWord.Rendering.MailMergeRenderOptions,System.Threading.CancellationToken)">MailMergeToPdfAsync&lt;T&gt;(Byte[], IEnumerable&lt;T&gt;, Stream, MailMergeRenderOptions, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Merges every recipient into the DOCX template and writes one PDF with all the copies asynchronously (on the thread pool).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;PdfExportResult&gt; MailMergeToPdfAsync&lt;T&gt;(byte[] docx, IEnumerable&lt;T&gt; recipients, Stream output, MailMergeRenderOptions options = null, CancellationToken cancellationToken = null)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Byte</span>[]</td>
+        <td><span class="parametername">docx</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.Collections.Generic.IEnumerable</span>&lt;T&gt;</td>
+        <td><span class="parametername">recipients</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.IO.Stream</span></td>
+        <td><span class="parametername">output</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.MailMergeRenderOptions.html">MailMergeRenderOptions</a></td>
+        <td><span class="parametername">options</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.Threading.CancellationToken</span></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Threading.Tasks.Task</span>&lt;<a class="xref" href="IronWord.Rendering.PdfExportResult.html">PdfExportResult</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="typeParameters">Type Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="parametername">T</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_WordRenderer_MailMergeToPdfBytes_" data-uid="IronWord.Rendering.WordRenderer.MailMergeToPdfBytes*"></a>
+  <h4 id="IronWord_Rendering_WordRenderer_MailMergeToPdfBytes_System_Byte___System_Data_DataTable_IronWord_Rendering_MailMergeRenderOptions_System_Threading_CancellationToken_" data-uid="IronWord.Rendering.WordRenderer.MailMergeToPdfBytes(System.Byte[],System.Data.DataTable,IronWord.Rendering.MailMergeRenderOptions,System.Threading.CancellationToken)">MailMergeToPdfBytes(Byte[], DataTable, MailMergeRenderOptions, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Merges every row of <code data-dev-comment-type="paramref" class="paramref">recipients</code> into the DOCX template and returns one PDF with all the copies.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public byte[] MailMergeToPdfBytes(byte[] docx, DataTable recipients, MailMergeRenderOptions options = null, CancellationToken cancellationToken = null)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Byte</span>[]</td>
+        <td><span class="parametername">docx</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.Data.DataTable</span></td>
+        <td><span class="parametername">recipients</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.MailMergeRenderOptions.html">MailMergeRenderOptions</a></td>
+        <td><span class="parametername">options</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.Threading.CancellationToken</span></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Byte</span>[]</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_WordRenderer_MailMergeToPdfBytes_" data-uid="IronWord.Rendering.WordRenderer.MailMergeToPdfBytes*"></a>
+  <h4 id="IronWord_Rendering_WordRenderer_MailMergeToPdfBytes__1_System_Byte___System_Collections_Generic_IEnumerable___0__IronWord_Rendering_MailMergeRenderOptions_System_Threading_CancellationToken_" data-uid="IronWord.Rendering.WordRenderer.MailMergeToPdfBytes``1(System.Byte[],System.Collections.Generic.IEnumerable{``0},IronWord.Rendering.MailMergeRenderOptions,System.Threading.CancellationToken)">MailMergeToPdfBytes&lt;T&gt;(Byte[], IEnumerable&lt;T&gt;, MailMergeRenderOptions, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Merges every recipient into the DOCX template and returns one PDF with all the copies.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public byte[] MailMergeToPdfBytes&lt;T&gt;(byte[] docx, IEnumerable&lt;T&gt; recipients, MailMergeRenderOptions options = null, CancellationToken cancellationToken = null)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Byte</span>[]</td>
+        <td><span class="parametername">docx</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.Collections.Generic.IEnumerable</span>&lt;T&gt;</td>
+        <td><span class="parametername">recipients</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.MailMergeRenderOptions.html">MailMergeRenderOptions</a></td>
+        <td><span class="parametername">options</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.Threading.CancellationToken</span></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Byte</span>[]</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="typeParameters">Type Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="parametername">T</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_WordRenderer_MailMergeToPdfDocuments_" data-uid="IronWord.Rendering.WordRenderer.MailMergeToPdfDocuments*"></a>
+  <h4 id="IronWord_Rendering_WordRenderer_MailMergeToPdfDocuments_System_Byte___System_Data_DataTable_IronWord_Rendering_MailMergeRenderOptions_System_Threading_CancellationToken_" data-uid="IronWord.Rendering.WordRenderer.MailMergeToPdfDocuments(System.Byte[],System.Data.DataTable,IronWord.Rendering.MailMergeRenderOptions,System.Threading.CancellationToken)">MailMergeToPdfDocuments(Byte[], DataTable, MailMergeRenderOptions, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Merges every row of <code data-dev-comment-type="paramref" class="paramref">recipients</code> into the DOCX template and returns a separate PDF per row.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;byte[]&gt; MailMergeToPdfDocuments(byte[] docx, DataTable recipients, MailMergeRenderOptions options = null, CancellationToken cancellationToken = null)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Byte</span>[]</td>
+        <td><span class="parametername">docx</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.Data.DataTable</span></td>
+        <td><span class="parametername">recipients</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.MailMergeRenderOptions.html">MailMergeRenderOptions</a></td>
+        <td><span class="parametername">options</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.Threading.CancellationToken</span></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Collections.Generic.IReadOnlyList</span>&lt;<span class="xref">System.Byte</span>[]&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_WordRenderer_MailMergeToPdfDocuments_" data-uid="IronWord.Rendering.WordRenderer.MailMergeToPdfDocuments*"></a>
+  <h4 id="IronWord_Rendering_WordRenderer_MailMergeToPdfDocuments__1_System_Byte___System_Collections_Generic_IEnumerable___0__IronWord_Rendering_MailMergeRenderOptions_System_Threading_CancellationToken_" data-uid="IronWord.Rendering.WordRenderer.MailMergeToPdfDocuments``1(System.Byte[],System.Collections.Generic.IEnumerable{``0},IronWord.Rendering.MailMergeRenderOptions,System.Threading.CancellationToken)">MailMergeToPdfDocuments&lt;T&gt;(Byte[], IEnumerable&lt;T&gt;, MailMergeRenderOptions, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Merges every recipient into the DOCX template and returns a separate PDF per recipient, in order (each with its own
+page numbering). For long lists prefer the overload with a callback, which does not keep the PDFs.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;byte[]&gt; MailMergeToPdfDocuments&lt;T&gt;(byte[] docx, IEnumerable&lt;T&gt; recipients, MailMergeRenderOptions options = null, CancellationToken cancellationToken = null)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Byte</span>[]</td>
+        <td><span class="parametername">docx</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.Collections.Generic.IEnumerable</span>&lt;T&gt;</td>
+        <td><span class="parametername">recipients</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.MailMergeRenderOptions.html">MailMergeRenderOptions</a></td>
+        <td><span class="parametername">options</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.Threading.CancellationToken</span></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Collections.Generic.IReadOnlyList</span>&lt;<span class="xref">System.Byte</span>[]&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="typeParameters">Type Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="parametername">T</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.ArgumentException</span></td>
+        <td><p>The recipient list is empty.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_WordRenderer_MailMergeToPdfDocuments_" data-uid="IronWord.Rendering.WordRenderer.MailMergeToPdfDocuments*"></a>
+  <h4 id="IronWord_Rendering_WordRenderer_MailMergeToPdfDocuments__1_System_Byte___System_Collections_Generic_IEnumerable___0__System_Action_System_Int32_System_Byte____IronWord_Rendering_MailMergeRenderOptions_System_Threading_CancellationToken_" data-uid="IronWord.Rendering.WordRenderer.MailMergeToPdfDocuments``1(System.Byte[],System.Collections.Generic.IEnumerable{``0},System.Action{System.Int32,System.Byte[]},IronWord.Rendering.MailMergeRenderOptions,System.Threading.CancellationToken)">MailMergeToPdfDocuments&lt;T&gt;(Byte[], IEnumerable&lt;T&gt;, Action&lt;Int32, Byte[]&gt;, MailMergeRenderOptions, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Merges every recipient into the DOCX template and hands each copy's PDF to <code data-dev-comment-type="paramref" class="paramref">onDocument</code> (0-based
+recipient index, PDF bytes) as soon as it is rendered; nothing is kept, so any number of recipients can be merged.
+Returns the number of PDFs produced.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int MailMergeToPdfDocuments&lt;T&gt;(byte[] docx, IEnumerable&lt;T&gt; recipients, Action&lt;int, byte[]&gt; onDocument, MailMergeRenderOptions options = null, CancellationToken cancellationToken = null)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Byte</span>[]</td>
+        <td><span class="parametername">docx</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.Collections.Generic.IEnumerable</span>&lt;T&gt;</td>
+        <td><span class="parametername">recipients</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.Action</span>&lt;<span class="xref">System.Int32</span>, <span class="xref">System.Byte</span>[]&gt;</td>
+        <td><span class="parametername">onDocument</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.MailMergeRenderOptions.html">MailMergeRenderOptions</a></td>
+        <td><span class="parametername">options</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.Threading.CancellationToken</span></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Int32</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="typeParameters">Type Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="parametername">T</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_WordRenderer_MailMergeToPdfDocumentsAsync_" data-uid="IronWord.Rendering.WordRenderer.MailMergeToPdfDocumentsAsync*"></a>
+  <h4 id="IronWord_Rendering_WordRenderer_MailMergeToPdfDocumentsAsync__1_System_Byte___System_Collections_Generic_IEnumerable___0__IronWord_Rendering_MailMergeRenderOptions_System_Threading_CancellationToken_" data-uid="IronWord.Rendering.WordRenderer.MailMergeToPdfDocumentsAsync``1(System.Byte[],System.Collections.Generic.IEnumerable{``0},IronWord.Rendering.MailMergeRenderOptions,System.Threading.CancellationToken)">MailMergeToPdfDocumentsAsync&lt;T&gt;(Byte[], IEnumerable&lt;T&gt;, MailMergeRenderOptions, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Returns a separate PDF per recipient asynchronously (on the thread pool).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;IReadOnlyList&lt;byte[]&gt;&gt; MailMergeToPdfDocumentsAsync&lt;T&gt;(byte[] docx, IEnumerable&lt;T&gt; recipients, MailMergeRenderOptions options = null, CancellationToken cancellationToken = null)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Byte</span>[]</td>
+        <td><span class="parametername">docx</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.Collections.Generic.IEnumerable</span>&lt;T&gt;</td>
+        <td><span class="parametername">recipients</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.MailMergeRenderOptions.html">MailMergeRenderOptions</a></td>
+        <td><span class="parametername">options</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.Threading.CancellationToken</span></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Threading.Tasks.Task</span>&lt;<span class="xref">System.Collections.Generic.IReadOnlyList</span>&lt;<span class="xref">System.Byte</span>[]&gt;&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="typeParameters">Type Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="parametername">T</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_WordRenderer_ToEpub_" data-uid="IronWord.Rendering.WordRenderer.ToEpub*"></a>
+  <h4 id="IronWord_Rendering_WordRenderer_ToEpub_System_Byte___System_IO_Stream_IronWord_Rendering_HtmlExportOptions_System_Threading_CancellationToken_" data-uid="IronWord.Rendering.WordRenderer.ToEpub(System.Byte[],System.IO.Stream,IronWord.Rendering.HtmlExportOptions,System.Threading.CancellationToken)">ToEpub(Byte[], Stream, HtmlExportOptions, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Converts DOCX bytes to an EPUB 3 e-book (reflowable XHTML, navigation from the headings, images, SVG and MathML).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HtmlExportResult ToEpub(byte[] docx, Stream output, HtmlExportOptions options = null, CancellationToken cancellationToken = null)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Byte</span>[]</td>
+        <td><span class="parametername">docx</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.IO.Stream</span></td>
+        <td><span class="parametername">output</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.HtmlExportOptions.html">HtmlExportOptions</a></td>
+        <td><span class="parametername">options</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.Threading.CancellationToken</span></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.HtmlExportResult.html">HtmlExportResult</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_WordRenderer_ToEpub_" data-uid="IronWord.Rendering.WordRenderer.ToEpub*"></a>
+  <h4 id="IronWord_Rendering_WordRenderer_ToEpub_System_String_System_String_IronWord_Rendering_HtmlExportOptions_" data-uid="IronWord.Rendering.WordRenderer.ToEpub(System.String,System.String,IronWord.Rendering.HtmlExportOptions)">ToEpub(String, String, HtmlExportOptions)</h4>
+  <div class="markdown level1 summary"><p>Converts a DOCX file to an EPUB 3 file.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HtmlExportResult ToEpub(string docxPath, string epubPath, HtmlExportOptions options = null)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.String</span></td>
+        <td><span class="parametername">docxPath</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.String</span></td>
+        <td><span class="parametername">epubPath</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.HtmlExportOptions.html">HtmlExportOptions</a></td>
+        <td><span class="parametername">options</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.HtmlExportResult.html">HtmlExportResult</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_WordRenderer_ToHtml_" data-uid="IronWord.Rendering.WordRenderer.ToHtml*"></a>
+  <h4 id="IronWord_Rendering_WordRenderer_ToHtml_System_Byte___System_IO_Stream_IronWord_Rendering_HtmlExportOptions_System_Threading_CancellationToken_" data-uid="IronWord.Rendering.WordRenderer.ToHtml(System.Byte[],System.IO.Stream,IronWord.Rendering.HtmlExportOptions,System.Threading.CancellationToken)">ToHtml(Byte[], Stream, HtmlExportOptions, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Converts DOCX bytes to HTML, writing UTF-8 to <code data-dev-comment-type="paramref" class="paramref">output</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HtmlExportResult ToHtml(byte[] docx, Stream output, HtmlExportOptions options = null, CancellationToken cancellationToken = null)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Byte</span>[]</td>
+        <td><span class="parametername">docx</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.IO.Stream</span></td>
+        <td><span class="parametername">output</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.HtmlExportOptions.html">HtmlExportOptions</a></td>
+        <td><span class="parametername">options</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.Threading.CancellationToken</span></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.HtmlExportResult.html">HtmlExportResult</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_WordRenderer_ToHtml_" data-uid="IronWord.Rendering.WordRenderer.ToHtml*"></a>
+  <h4 id="IronWord_Rendering_WordRenderer_ToHtml_System_String_System_String_IronWord_Rendering_HtmlExportOptions_" data-uid="IronWord.Rendering.WordRenderer.ToHtml(System.String,System.String,IronWord.Rendering.HtmlExportOptions)">ToHtml(String, String, HtmlExportOptions)</h4>
+  <div class="markdown level1 summary"><p>Converts a DOCX file to an HTML file (images embedded unless <a class="xref" href="IronWord.Rendering.HtmlResourceOptions.html#IronWord_Rendering_HtmlResourceOptions_Mode">Mode</a> says otherwise).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HtmlExportResult ToHtml(string docxPath, string htmlPath, HtmlExportOptions options = null)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.String</span></td>
+        <td><span class="parametername">docxPath</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.String</span></td>
+        <td><span class="parametername">htmlPath</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.HtmlExportOptions.html">HtmlExportOptions</a></td>
+        <td><span class="parametername">options</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.HtmlExportResult.html">HtmlExportResult</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_WordRenderer_ToHtmlAsync_" data-uid="IronWord.Rendering.WordRenderer.ToHtmlAsync*"></a>
+  <h4 id="IronWord_Rendering_WordRenderer_ToHtmlAsync_System_Byte___System_IO_Stream_IronWord_Rendering_HtmlExportOptions_System_Threading_CancellationToken_" data-uid="IronWord.Rendering.WordRenderer.ToHtmlAsync(System.Byte[],System.IO.Stream,IronWord.Rendering.HtmlExportOptions,System.Threading.CancellationToken)">ToHtmlAsync(Byte[], Stream, HtmlExportOptions, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Converts DOCX bytes to HTML asynchronously.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;HtmlExportResult&gt; ToHtmlAsync(byte[] docx, Stream output, HtmlExportOptions options = null, CancellationToken cancellationToken = null)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Byte</span>[]</td>
+        <td><span class="parametername">docx</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.IO.Stream</span></td>
+        <td><span class="parametername">output</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.HtmlExportOptions.html">HtmlExportOptions</a></td>
+        <td><span class="parametername">options</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.Threading.CancellationToken</span></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Threading.Tasks.Task</span>&lt;<a class="xref" href="IronWord.Rendering.HtmlExportResult.html">HtmlExportResult</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_WordRenderer_ToHtmlString_" data-uid="IronWord.Rendering.WordRenderer.ToHtmlString*"></a>
+  <h4 id="IronWord_Rendering_WordRenderer_ToHtmlString_System_Byte___IronWord_Rendering_HtmlExportOptions_" data-uid="IronWord.Rendering.WordRenderer.ToHtmlString(System.Byte[],IronWord.Rendering.HtmlExportOptions)">ToHtmlString(Byte[], HtmlExportOptions)</h4>
+  <div class="markdown level1 summary"><p>Converts DOCX bytes to an HTML string.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string ToHtmlString(byte[] docx, HtmlExportOptions options = null)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Byte</span>[]</td>
+        <td><span class="parametername">docx</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.HtmlExportOptions.html">HtmlExportOptions</a></td>
+        <td><span class="parametername">options</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.String</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_WordRenderer_ToImages_" data-uid="IronWord.Rendering.WordRenderer.ToImages*"></a>
+  <h4 id="IronWord_Rendering_WordRenderer_ToImages_System_Byte___IronWord_Rendering_ImageExportOptions_System_Threading_CancellationToken_" data-uid="IronWord.Rendering.WordRenderer.ToImages(System.Byte[],IronWord.Rendering.ImageExportOptions,System.Threading.CancellationToken)">ToImages(Byte[], ImageExportOptions, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Renders pages to encoded images in memory.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ImageExportResult ToImages(byte[] docx, ImageExportOptions options = null, CancellationToken cancellationToken = null)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Byte</span>[]</td>
+        <td><span class="parametername">docx</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.ImageExportOptions.html">ImageExportOptions</a></td>
+        <td><span class="parametername">options</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.Threading.CancellationToken</span></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.ImageExportResult.html">ImageExportResult</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_WordRenderer_ToImages_" data-uid="IronWord.Rendering.WordRenderer.ToImages*"></a>
+  <h4 id="IronWord_Rendering_WordRenderer_ToImages_System_String_System_String_IronWord_Rendering_ImageExportOptions_" data-uid="IronWord.Rendering.WordRenderer.ToImages(System.String,System.String,IronWord.Rendering.ImageExportOptions)">ToImages(String, String, ImageExportOptions)</h4>
+  <div class="markdown level1 summary"><p>Renders pages to image files. <code data-dev-comment-type="paramref" class="paramref">pathPattern</code> may contain &quot;{0}&quot; for the 1-based page number (default: &quot;name-{0}.png&quot;).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ImageExportResult ToImages(string docxPath, string pathPattern, ImageExportOptions options = null)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.String</span></td>
+        <td><span class="parametername">docxPath</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.String</span></td>
+        <td><span class="parametername">pathPattern</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.ImageExportOptions.html">ImageExportOptions</a></td>
+        <td><span class="parametername">options</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.ImageExportResult.html">ImageExportResult</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_WordRenderer_ToMhtml_" data-uid="IronWord.Rendering.WordRenderer.ToMhtml*"></a>
+  <h4 id="IronWord_Rendering_WordRenderer_ToMhtml_System_Byte___System_IO_Stream_IronWord_Rendering_HtmlExportOptions_System_Threading_CancellationToken_" data-uid="IronWord.Rendering.WordRenderer.ToMhtml(System.Byte[],System.IO.Stream,IronWord.Rendering.HtmlExportOptions,System.Threading.CancellationToken)">ToMhtml(Byte[], Stream, HtmlExportOptions, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Converts DOCX bytes to an MHTML web archive (a single .mht/.mhtml file: HTML plus its images), for example for email or archiving.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HtmlExportResult ToMhtml(byte[] docx, Stream output, HtmlExportOptions options = null, CancellationToken cancellationToken = null)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Byte</span>[]</td>
+        <td><span class="parametername">docx</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.IO.Stream</span></td>
+        <td><span class="parametername">output</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.HtmlExportOptions.html">HtmlExportOptions</a></td>
+        <td><span class="parametername">options</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.Threading.CancellationToken</span></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.HtmlExportResult.html">HtmlExportResult</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_WordRenderer_ToMhtml_" data-uid="IronWord.Rendering.WordRenderer.ToMhtml*"></a>
+  <h4 id="IronWord_Rendering_WordRenderer_ToMhtml_System_String_System_String_IronWord_Rendering_HtmlExportOptions_" data-uid="IronWord.Rendering.WordRenderer.ToMhtml(System.String,System.String,IronWord.Rendering.HtmlExportOptions)">ToMhtml(String, String, HtmlExportOptions)</h4>
+  <div class="markdown level1 summary"><p>Converts a DOCX file to an MHTML web archive file.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HtmlExportResult ToMhtml(string docxPath, string mhtmlPath, HtmlExportOptions options = null)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.String</span></td>
+        <td><span class="parametername">docxPath</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.String</span></td>
+        <td><span class="parametername">mhtmlPath</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.HtmlExportOptions.html">HtmlExportOptions</a></td>
+        <td><span class="parametername">options</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.HtmlExportResult.html">HtmlExportResult</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_WordRenderer_ToPdf_" data-uid="IronWord.Rendering.WordRenderer.ToPdf*"></a>
+  <h4 id="IronWord_Rendering_WordRenderer_ToPdf_System_Byte___System_IO_Stream_IronWord_Rendering_PdfExportOptions_System_Threading_CancellationToken_" data-uid="IronWord.Rendering.WordRenderer.ToPdf(System.Byte[],System.IO.Stream,IronWord.Rendering.PdfExportOptions,System.Threading.CancellationToken)">ToPdf(Byte[], Stream, PdfExportOptions, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Converts DOCX bytes to PDF, writing to <code data-dev-comment-type="paramref" class="paramref">output</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PdfExportResult ToPdf(byte[] docx, Stream output, PdfExportOptions options = null, CancellationToken cancellationToken = null)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Byte</span>[]</td>
+        <td><span class="parametername">docx</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.IO.Stream</span></td>
+        <td><span class="parametername">output</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.PdfExportOptions.html">PdfExportOptions</a></td>
+        <td><span class="parametername">options</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.Threading.CancellationToken</span></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.PdfExportResult.html">PdfExportResult</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_WordRenderer_ToPdf_" data-uid="IronWord.Rendering.WordRenderer.ToPdf*"></a>
+  <h4 id="IronWord_Rendering_WordRenderer_ToPdf_System_IO_Stream_System_IO_Stream_IronWord_Rendering_PdfExportOptions_System_Threading_CancellationToken_" data-uid="IronWord.Rendering.WordRenderer.ToPdf(System.IO.Stream,System.IO.Stream,IronWord.Rendering.PdfExportOptions,System.Threading.CancellationToken)">ToPdf(Stream, Stream, PdfExportOptions, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Converts a DOCX stream to PDF, writing to <code data-dev-comment-type="paramref" class="paramref">output</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PdfExportResult ToPdf(Stream docx, Stream output, PdfExportOptions options = null, CancellationToken cancellationToken = null)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.IO.Stream</span></td>
+        <td><span class="parametername">docx</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.IO.Stream</span></td>
+        <td><span class="parametername">output</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.PdfExportOptions.html">PdfExportOptions</a></td>
+        <td><span class="parametername">options</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.Threading.CancellationToken</span></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.PdfExportResult.html">PdfExportResult</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_WordRenderer_ToPdf_" data-uid="IronWord.Rendering.WordRenderer.ToPdf*"></a>
+  <h4 id="IronWord_Rendering_WordRenderer_ToPdf_System_String_System_String_IronWord_Rendering_PdfExportOptions_" data-uid="IronWord.Rendering.WordRenderer.ToPdf(System.String,System.String,IronWord.Rendering.PdfExportOptions)">ToPdf(String, String, PdfExportOptions)</h4>
+  <div class="markdown level1 summary"><p>Converts a DOCX file to a PDF file.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PdfExportResult ToPdf(string docxPath, string pdfPath, PdfExportOptions options = null)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.String</span></td>
+        <td><span class="parametername">docxPath</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.String</span></td>
+        <td><span class="parametername">pdfPath</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.PdfExportOptions.html">PdfExportOptions</a></td>
+        <td><span class="parametername">options</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.PdfExportResult.html">PdfExportResult</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_WordRenderer_ToPdfAsync_" data-uid="IronWord.Rendering.WordRenderer.ToPdfAsync*"></a>
+  <h4 id="IronWord_Rendering_WordRenderer_ToPdfAsync_System_Byte___System_IO_Stream_IronWord_Rendering_PdfExportOptions_System_Threading_CancellationToken_" data-uid="IronWord.Rendering.WordRenderer.ToPdfAsync(System.Byte[],System.IO.Stream,IronWord.Rendering.PdfExportOptions,System.Threading.CancellationToken)">ToPdfAsync(Byte[], Stream, PdfExportOptions, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Converts DOCX bytes to PDF asynchronously (the conversion runs on the thread pool).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;PdfExportResult&gt; ToPdfAsync(byte[] docx, Stream output, PdfExportOptions options = null, CancellationToken cancellationToken = null)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Byte</span>[]</td>
+        <td><span class="parametername">docx</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.IO.Stream</span></td>
+        <td><span class="parametername">output</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.PdfExportOptions.html">PdfExportOptions</a></td>
+        <td><span class="parametername">options</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.Threading.CancellationToken</span></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Threading.Tasks.Task</span>&lt;<a class="xref" href="IronWord.Rendering.PdfExportResult.html">PdfExportResult</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_WordRenderer_ToPdfBytes_" data-uid="IronWord.Rendering.WordRenderer.ToPdfBytes*"></a>
+  <h4 id="IronWord_Rendering_WordRenderer_ToPdfBytes_System_Byte___IronWord_Rendering_PdfExportOptions_" data-uid="IronWord.Rendering.WordRenderer.ToPdfBytes(System.Byte[],IronWord.Rendering.PdfExportOptions)">ToPdfBytes(Byte[], PdfExportOptions)</h4>
+  <div class="markdown level1 summary"><p>Converts DOCX bytes to PDF bytes.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public byte[] ToPdfBytes(byte[] docx, PdfExportOptions options = null)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Byte</span>[]</td>
+        <td><span class="parametername">docx</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.PdfExportOptions.html">PdfExportOptions</a></td>
+        <td><span class="parametername">options</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Byte</span>[]</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+</article>
+          </div>
+           
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                </ul>
+              </div>
+              <div class="toggle-mode">
+                <div class="icon">
+                  <i aria-hidden="true">☀</i>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="switch-style">
+                  <span class="slider round"></span>
+                </label>
+                <div class="icon">
+                  <i aria-hidden="true">☾</i>
+                </div>
+                <script type="text/javascript" src="../styles/toggle-theme.js"></script>
+              </div>
+          
+                <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>Downloads</h5>
+                <ul class="api-reference-right-sidebar">
+                  <li class="api-reference-right-sidebar__list-item api-reference-right-sidebar__list-item--download-icon">
+                    <a href="https://www.nuget.org/packages/IronWord/" target="_blank" class="api-reference-right-sidebar__link">
+                      Download with NuGet
+                    </a>
+                  </li>
+                  <li class="api-reference-right-sidebar__list-item api-reference-right-sidebar__list-item--key-icon ">
+                    <a href="#trial-license" target="_blank" class="api-reference-right-sidebar__link">Start for Free</a>
+                  </li>
+                </ul>
+                <h5>In This Article</h5>
+                <div></div>
+                </nav>
+          
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+            <div style='text-align:center'><a class='nuget-cta' href='https://www.nuget.org/packages/IronWord' target='_blank'><i class='nuget-icon'></i> Install with NuGet</a></div>
+            
+          </div>
+        </div>
+      </footer>    </div>
+    
+    <script type="text/javascript" src="../styles/docfx.vendor.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+    <script type="text/javascript" src="../styles/iron.js"></script>
+  </body>
+</html>

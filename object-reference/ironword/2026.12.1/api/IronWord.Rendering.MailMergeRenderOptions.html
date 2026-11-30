@@ -1,0 +1,388 @@
+﻿<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html lang='en'>
+  
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <!-- archetype-N alt meta variants -->
+    <!--
+      v1 (algorithm) title:       MailMergeRenderOptions Class - IronWord C# API
+      v2 (human)     title:       MailMergeRenderOptions: Configure Mail Merge in C#
+      v1 (algorithm) description: Configure IronWord mail-merge PDF output in C# with MailMergeRenderOptions: set PdfExportOptions, Culture, RecipientBookmark, and Timeout per run.
+      v2 (human)     description: Control every mail-merge run in C# with IronWord's MailMergeRenderOptions: PDF settings, locale, per-recipient bookmarks, and operation timeout.
+    -->
+    <!-- /archetype-N alt meta variants -->
+    <title>MailMergeRenderOptions Class | IronWord C# API</title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="MailMergeRenderOptions Class | IronWord C# API">
+    <meta name="description" content="Reference for IronWord's MailMergeRenderOptions in C#: configure PDF export, merge field culture, recipient bookmarks, and timeout for batch merges.">
+    <meta name="generator" content="docfx 2.59.4.0">
+    
+    <link rel="shortcut icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../styles/docfx.vendor.css">
+    <link rel="stylesheet" href="../styles/docfx.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="https://ironsoftware.com/front/fonts/fontawesome/subset/css/all.min.css">
+        <link rel="canonical" href="https://ironsoftware.com/word/csharp/object-reference/api/IronWord.Rendering.MailMergeRenderOptions.html">
+    <script src="https://ironpdf.com/front/js/jquery.min.js"></script>
+    <meta property="docfx:navrel" content="../toc.html">
+    <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+      <script type="application/ld+json" data-archetype-n="1" data-treatment="mid" data-sub-variant="class">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "MailMergeRenderOptions Class | IronWord C# API",
+    "name": "MailMergeRenderOptions class | IronWord C# API",
+    "url": "https://ironsoftware.com/csharp/word/object-reference/api/IronWord.Rendering.MailMergeRenderOptions.html",
+    "abstract": "Passing a populated MailMergeRenderOptions to IronWord's mail-merge methods controls how each recipient copy is rendered and assembled. The Pdf property supplies PdfExportOptions for output fidelity, MailMerge supplies MailMergeOptions for field matching, Culture sets the locale for date and number formatting, RecipientBookmark provides a delegate that names each merged section, and Timeout caps the total operation duration.",
+    "description": "Reference for IronWord's MailMergeRenderOptions in C#: configure PDF export, merge field culture, recipient bookmarks, and timeout for batch merges.",
+    "inLanguage": "en-US",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "IronWord",
+      "url": "https://ironsoftware.com/csharp/word/"
+    },
+    "hasPart": [
+      {
+        "@type": "SoftwareSourceCode",
+        "programmingLanguage": "C#",
+        "codeSampleType": "code snippet",
+        "text": "using IronWord.Rendering;\nusing System.Globalization;\n\nvar options = new MailMergeRenderOptions\n{\n    Culture = new CultureInfo(\"en-GB\"),\n    RecipientBookmark = (data, index) => $\"recipient_{index}\",\n    Timeout = TimeSpan.FromMinutes(2)\n};"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Where does MailMergeRenderOptions live in the IronWord API?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "MailMergeRenderOptions is a class in the IronWord.Rendering namespace, shipped in IronWord.dll. It derives from Object and is passed directly to mail-merge methods such as MailMergeToPdf to configure PDF output, culture, bookmarks, and timeout for each run."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you assign a unique bookmark to each merged recipient in C#?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Set the RecipientBookmark property on MailMergeRenderOptions to a Func<object, int, string> delegate. The delegate receives the recipient data object and its zero-based index and returns the bookmark name to insert at the start of that recipient's section in the output PDF."
+        }
+      }
+    ]
+  }
+]
+    </script>
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+        
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              
+              <a class="navbar-brand" href="../api/">
+                <img id="logo" class="svg" src="../logo.svg" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search the API..." autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+        
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+        
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first="First" data-prev="Previous" data-next="Next" data-last="Last"></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+        
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="IronWord.Rendering.MailMergeRenderOptions">
+  
+  
+  <h1 id="IronWord_Rendering_MailMergeRenderOptions" data-uid="IronWord.Rendering.MailMergeRenderOptions" class="text-break">Class MailMergeRenderOptions
+  </h1>
+  <div class="markdown level0 summary"><p>Options for <a class="xref" href="IronWord.Rendering.WordRenderer.html#IronWord_Rendering_WordRenderer_MailMergeToPdf__1_System_Byte___System_Collections_Generic_IEnumerable___0__System_IO_Stream_IronWord_Rendering_MailMergeRenderOptions_System_Threading_CancellationToken_">MailMergeToPdf&lt;T&gt;(Byte[], IEnumerable&lt;T&gt;, Stream, MailMergeRenderOptions, CancellationToken)</a>
+and the other mail-merge methods: the PDF options used for every copy and how recipients are merged.</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><span class="xref">System.Object</span></div>
+    <div class="level1"><span class="xref">MailMergeRenderOptions</span></div>
+  </div>
+  <h6><strong>Namespace</strong>: <a class="xref" href="IronWord.Rendering.html">IronWord.Rendering</a></h6>
+  <h6><strong>Assembly</strong>: IronWord.dll</h6>
+  <h5 id="IronWord_Rendering_MailMergeRenderOptions_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class MailMergeRenderOptions : Object</code></pre>
+  </div>
+    <!-- archetype-N:start MailMergeRenderOptions treatment=mid sub_variant=class -->
+  <div class="archetype-n-overview" data-treatment="mid" data-sub-variant="class">
+<p>Configure every aspect of a mail-merge run by populating a <code>MailMergeRenderOptions</code> object and passing it to <code>MailMergeToPdf</code> or the other mail-merge methods on IronWord's document API. The record bundles PDF rendering settings, merge field behavior, locale, per-recipient bookmarks, and a timeout into one cohesive parameter so callers keep their merge invocations concise.</p>
+<p>Six properties cover the full configuration surface. <code>Pdf</code> accepts a <code>PdfExportOptions</code> value that governs how each merged copy is rendered to PDF: page size, image quality, compliance level, and related output settings. <code>MailMerge</code> takes a <code>MailMergeOptions</code> value that controls how template fields are matched and filled for each recipient. <code>Culture</code> sets the <code>CultureInfo</code> used when formatting dates, numbers, and currency inside merge fields, so a single template can produce locale-correct output for different recipient lists without modifying the document. <code>RecipientBookmark</code> is a <code>Func&lt;object, int, string&gt;</code> delegate that receives the recipient data object and its zero-based index, returning a bookmark name to insert at the start of each merged section, which makes navigating a combined PDF straightforward. <code>Timeout</code> is a nullable <code>TimeSpan</code> that caps the total merge operation; leaving it <code>null</code> applies no limit, while setting it protects long-running batch jobs from hanging indefinitely.</p>
+<div class="codewrapper"><pre><code class="lang-csharp hljs">using IronWord.Rendering;
+using System.Globalization;
+
+var options = new MailMergeRenderOptions
+{
+    Culture = new CultureInfo(&quot;en-GB&quot;),
+    RecipientBookmark = (data, index) =&gt; $&quot;recipient_{index}&quot;,
+    Timeout = TimeSpan.FromMinutes(2)
+};</code></pre></div>
+<p>The <a href="https://ironsoftware.com/csharp/word/how-to/mail-merge/">mail-merge how-to</a> walks through template preparation and recipient data, and the <a href="https://ironsoftware.com/csharp/word/how-to/export-pdf/">PDF export guide</a> details the <code>PdfExportOptions</code> settings available through the <code>Pdf</code> property.</p>
+  </div>
+  <!-- archetype-N:end -->
+  <h3 id="constructors">Constructors
+  </h3>
+  
+  
+  <a id="IronWord_Rendering_MailMergeRenderOptions__ctor_" data-uid="IronWord.Rendering.MailMergeRenderOptions.#ctor*"></a>
+  <h4 id="IronWord_Rendering_MailMergeRenderOptions__ctor" data-uid="IronWord.Rendering.MailMergeRenderOptions.#ctor">MailMergeRenderOptions()</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MailMergeRenderOptions()</code></pre>
+  </div>
+  <h3 id="properties">Properties
+  </h3>
+  
+  
+  <a id="IronWord_Rendering_MailMergeRenderOptions_Culture_" data-uid="IronWord.Rendering.MailMergeRenderOptions.Culture*"></a>
+  <h4 id="IronWord_Rendering_MailMergeRenderOptions_Culture" data-uid="IronWord.Rendering.MailMergeRenderOptions.Culture">Culture</h4>
+  <div class="markdown level1 summary"><p>Culture for formatting values (month names, separators). Default null: the language of the field's text (w:lang),
+else the document's default language, else <span class="xref">System.Globalization.CultureInfo.CurrentCulture</span>, as Word formats a merge.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CultureInfo Culture { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Globalization.CultureInfo</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_MailMergeRenderOptions_MailMerge_" data-uid="IronWord.Rendering.MailMergeRenderOptions.MailMerge*"></a>
+  <h4 id="IronWord_Rendering_MailMergeRenderOptions_MailMerge" data-uid="IronWord.Rendering.MailMergeRenderOptions.MailMerge">MailMerge</h4>
+  <div class="markdown level1 summary"><p>Field-name matching and the handling of unused fields, unused regions and null values. Default: new options.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MailMergeOptions MailMerge { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronWord.Models.MailMerge.MailMergeOptions.html">MailMergeOptions</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_MailMergeRenderOptions_Pdf_" data-uid="IronWord.Rendering.MailMergeRenderOptions.Pdf*"></a>
+  <h4 id="IronWord_Rendering_MailMergeRenderOptions_Pdf" data-uid="IronWord.Rendering.MailMergeRenderOptions.Pdf">Pdf</h4>
+  <div class="markdown level1 summary"><p>PDF options for every copy (page setup, page numbering, fonts, PDF/A, metadata, ...). Default: new options.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PdfExportOptions Pdf { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.PdfExportOptions.html">PdfExportOptions</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_MailMergeRenderOptions_RecipientBookmark_" data-uid="IronWord.Rendering.MailMergeRenderOptions.RecipientBookmark*"></a>
+  <h4 id="IronWord_Rendering_MailMergeRenderOptions_RecipientBookmark" data-uid="IronWord.Rendering.MailMergeRenderOptions.RecipientBookmark">RecipientBookmark</h4>
+  <div class="markdown level1 summary"><p>One PDF only: when set, each copy gets a top-level bookmark titled by this function (recipient, 0-based index) with
+the copy's heading bookmarks nested under it. Default null: the copies' heading bookmarks follow each other.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Func&lt;object, int, string&gt; RecipientBookmark { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Func</span>&lt;<span class="xref">System.Object</span>, <span class="xref">System.Int32</span>, <span class="xref">System.String</span>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_MailMergeRenderOptions_Timeout_" data-uid="IronWord.Rendering.MailMergeRenderOptions.Timeout*"></a>
+  <h4 id="IronWord_Rendering_MailMergeRenderOptions_Timeout" data-uid="IronWord.Rendering.MailMergeRenderOptions.Timeout">Timeout</h4>
+  <div class="markdown level1 summary"><p>A time limit for the whole merge, every copy together; when it is exceeded the merge stops with a
+<span class="xref">System.TimeoutException</span>. Default null: no limit for the whole merge, so a long recipient list is not cut
+off. Each copy is still limited by <a class="xref" href="IronWord.Rendering.LimitOptions.html#IronWord_Rendering_LimitOptions_Timeout">Timeout</a> of <a class="xref" href="IronWord.Rendering.MailMergeRenderOptions.html#IronWord_Rendering_MailMergeRenderOptions_Pdf">Pdf</a> (default 30 minutes).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Nullable&lt;TimeSpan&gt; Timeout { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Nullable</span>&lt;<span class="xref">System.TimeSpan</span>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+</article>
+          </div>
+           
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                </ul>
+              </div>
+              <div class="toggle-mode">
+                <div class="icon">
+                  <i aria-hidden="true">☀</i>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="switch-style">
+                  <span class="slider round"></span>
+                </label>
+                <div class="icon">
+                  <i aria-hidden="true">☾</i>
+                </div>
+                <script type="text/javascript" src="../styles/toggle-theme.js"></script>
+              </div>
+          
+                <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>Downloads</h5>
+                <ul class="api-reference-right-sidebar">
+                  <li class="api-reference-right-sidebar__list-item api-reference-right-sidebar__list-item--download-icon">
+                    <a href="https://www.nuget.org/packages/IronWord/" target="_blank" class="api-reference-right-sidebar__link">
+                      Download with NuGet
+                    </a>
+                  </li>
+                  <li class="api-reference-right-sidebar__list-item api-reference-right-sidebar__list-item--key-icon ">
+                    <a href="#trial-license" target="_blank" class="api-reference-right-sidebar__link">Start for Free</a>
+                  </li>
+                </ul>
+                <h5>In This Article</h5>
+                <div></div>
+                </nav>
+          
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+            <div style='text-align:center'><a class='nuget-cta' href='https://www.nuget.org/packages/IronWord' target='_blank'><i class='nuget-icon'></i> Install with NuGet</a></div>
+            
+          </div>
+        </div>
+      </footer>    </div>
+    
+    <script type="text/javascript" src="../styles/docfx.vendor.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+    <script type="text/javascript" src="../styles/iron.js"></script>
+  </body>
+</html>

@@ -1,0 +1,369 @@
+﻿<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html lang='en'>
+  
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <!-- archetype-N alt meta variants -->
+    <!--
+      v1 (algorithm) title:       DocumentLayout Class - IronWord C# API Reference
+      v2 (human)     title:       DocumentLayout: Inspect Word Page Layout in C#
+      v1 (algorithm) description: Inspect laid-out Word document pages in C# with IronWord's DocumentLayout: PageCount, Pages, Warnings, and GetPageIndexOfParagraph before PDF export.
+      v2 (human)     description: Use IronWord's DocumentLayout in C# to read page count, layout pages, render warnings, and locate paragraphs by page before exporting to PDF.
+    -->
+    <!-- /archetype-N alt meta variants -->
+    <title>DocumentLayout Class | IronWord C# API Reference</title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="DocumentLayout Class | IronWord C# API Reference">
+    <meta name="description" content="Reference for IronWord's DocumentLayout class in C#: read PageCount, Pages, Warnings, and find which page a paragraph lands on before PDF export.">
+    <meta name="generator" content="docfx 2.59.4.0">
+    
+    <link rel="shortcut icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../styles/docfx.vendor.css">
+    <link rel="stylesheet" href="../styles/docfx.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="https://ironsoftware.com/front/fonts/fontawesome/subset/css/all.min.css">
+        <link rel="canonical" href="https://ironsoftware.com/word/csharp/object-reference/api/IronWord.Rendering.DocumentLayout.html">
+    <script src="https://ironpdf.com/front/js/jquery.min.js"></script>
+    <meta property="docfx:navrel" content="../toc.html">
+    <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+      <script type="application/ld+json" data-archetype-n="1" data-treatment="mid" data-sub-variant="class">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "DocumentLayout Class | IronWord C# API Reference",
+    "name": "DocumentLayout class | IronWord C# API",
+    "url": "https://ironsoftware.com/csharp/word/object-reference/api/IronWord.Rendering.DocumentLayout.html",
+    "abstract": "Inspect the fully rendered pages of a Word document in C# with IronWord's DocumentLayout record. PageCount reports the total pages, Pages provides a read-only list of LayoutPage objects, Warnings lists any RenderWarning conditions encountered during layout, and GetPageIndexOfParagraph returns the page on which a given body paragraph is placed.",
+    "description": "Reference for IronWord's DocumentLayout class in C#: read PageCount, Pages, Warnings, and find which page a paragraph lands on before PDF export.",
+    "inLanguage": "en-US",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "IronWord",
+      "url": "https://ironsoftware.com/csharp/word/"
+    },
+    "hasPart": [
+      {
+        "@type": "SoftwareSourceCode",
+        "programmingLanguage": "C#",
+        "codeSampleType": "code snippet",
+        "text": "using IronWord;\nusing IronWord.Rendering;\n\nWordDocument doc = WordDocument.Load(\"report.docx\");\nDocumentLayout layout = doc.GetDocumentLayout();\n\nConsole.WriteLine($\"Pages: {layout.PageCount}\");\nforeach (RenderWarning w in layout.Warnings)\n    Console.WriteLine($\"Warning: {w}\");\n\nint page = layout.GetPageIndexOfParagraph(5);\nConsole.WriteLine($\"Paragraph 5 is on page {page}.\");"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Where does DocumentLayout live in the IronWord API?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "DocumentLayout is a class in the IronWord.Rendering namespace, shipped in IronWord.dll. It derives from Object and is returned by IronWord's document layout method as a read-only snapshot of the rendered page structure."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you find which page a paragraph appears on using DocumentLayout?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Call GetPageIndexOfParagraph with the zero-based index of the paragraph in the document body. It returns the page index where that paragraph is placed in the rendered layout, which you can use for table-of-contents generation or document splitting."
+        }
+      }
+    ]
+  }
+]
+    </script>
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+        
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              
+              <a class="navbar-brand" href="../api/">
+                <img id="logo" class="svg" src="../logo.svg" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search the API..." autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+        
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+        
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first="First" data-prev="Previous" data-next="Next" data-last="Last"></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+        
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="IronWord.Rendering.DocumentLayout">
+  
+  
+  <h1 id="IronWord_Rendering_DocumentLayout" data-uid="IronWord.Rendering.DocumentLayout" class="text-break">Class DocumentLayout
+  </h1>
+  <div class="markdown level0 summary"><p>The laid-out pages of a document (read-only), as IronWord would render them to PDF.</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><span class="xref">System.Object</span></div>
+    <div class="level1"><span class="xref">DocumentLayout</span></div>
+  </div>
+  <h6><strong>Namespace</strong>: <a class="xref" href="IronWord.Rendering.html">IronWord.Rendering</a></h6>
+  <h6><strong>Assembly</strong>: IronWord.dll</h6>
+  <h5 id="IronWord_Rendering_DocumentLayout_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class DocumentLayout : Object</code></pre>
+  </div>
+    <!-- archetype-N:start DocumentLayout treatment=mid sub_variant=class -->
+  <div class="archetype-n-overview" data-treatment="mid" data-sub-variant="class">
+<p>Inspect the fully laid-out pages of a Word document before committing to PDF export using <code>DocumentLayout</code>, a read-only snapshot that IronWord produces during its rendering pass. The object captures page geometry, paragraph placement, and any rendering warnings in a single, coherent record so downstream code can make decisions based on actual layout rather than raw document structure.</p>
+<p><code>PageCount</code> gives the total number of pages without iterating the full collection. <code>Pages</code> exposes an <code>IReadOnlyList&lt;LayoutPage&gt;</code> where each <code>LayoutPage</code> describes the dimensions and content regions of one rendered page. <code>Warnings</code> surfaces an <code>IReadOnlyList&lt;RenderWarning&gt;</code> that lists any conditions IronWord encountered during layout, such as unsupported formatting or font substitutions, letting you log or surface issues before the PDF is written. <code>GetPageIndexOfParagraph</code> accepts a zero-based <code>bodyParagraphIndex</code> and returns the page index on which that paragraph lands, which is useful for building a table of contents, inserting page-number annotations, or splitting a document at a logical boundary.</p>
+<p>Because <code>DocumentLayout</code> is read-only, it represents a point-in-time view of the document. Modifying the underlying <code>WordDocument</code> after obtaining a layout does not update the snapshot; call the layout method again to refresh it.</p>
+<div class="codewrapper"><pre><code class="lang-csharp hljs">using IronWord;
+using IronWord.Rendering;
+
+WordDocument doc = WordDocument.Load(&quot;report.docx&quot;);
+DocumentLayout layout = doc.GetDocumentLayout();
+
+Console.WriteLine($&quot;Pages: {layout.PageCount}&quot;);
+foreach (RenderWarning w in layout.Warnings)
+    Console.WriteLine($&quot;Warning: {w}&quot;);
+
+int page = layout.GetPageIndexOfParagraph(5);
+Console.WriteLine($&quot;Paragraph 5 is on page {page}.&quot;);</code></pre></div>
+<p>The <a href="https://ironsoftware.com/csharp/word/how-to/export-to-pdf/">IronWord PDF export how-to</a> explains how layout integrates with the PDF pipeline, and the <a href="https://ironsoftware.com/csharp/word/get-started/">getting started guide</a> covers loading and saving documents.</p>
+  </div>
+  <!-- archetype-N:end -->
+  <h3 id="properties">Properties
+  </h3>
+  
+  
+  <a id="IronWord_Rendering_DocumentLayout_PageCount_" data-uid="IronWord.Rendering.DocumentLayout.PageCount*"></a>
+  <h4 id="IronWord_Rendering_DocumentLayout_PageCount" data-uid="IronWord.Rendering.DocumentLayout.PageCount">PageCount</h4>
+  <div class="markdown level1 summary"><p>Number of pages.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int PageCount { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Int32</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_DocumentLayout_Pages_" data-uid="IronWord.Rendering.DocumentLayout.Pages*"></a>
+  <h4 id="IronWord_Rendering_DocumentLayout_Pages" data-uid="IronWord.Rendering.DocumentLayout.Pages">Pages</h4>
+  <div class="markdown level1 summary"><p>Pages in order.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;LayoutPage&gt; Pages { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Collections.Generic.IReadOnlyList</span>&lt;<a class="xref" href="IronWord.Rendering.LayoutPage.html">LayoutPage</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_DocumentLayout_Warnings_" data-uid="IronWord.Rendering.DocumentLayout.Warnings*"></a>
+  <h4 id="IronWord_Rendering_DocumentLayout_Warnings" data-uid="IronWord.Rendering.DocumentLayout.Warnings">Warnings</h4>
+  <div class="markdown level1 summary"><p>Warnings produced while laying out.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;RenderWarning&gt; Warnings { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Collections.Generic.IReadOnlyList</span>&lt;<a class="xref" href="IronWord.Rendering.RenderWarning.html">RenderWarning</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="methods">Methods
+  </h3>
+  
+  
+  <a id="IronWord_Rendering_DocumentLayout_GetPageIndexOfParagraph_" data-uid="IronWord.Rendering.DocumentLayout.GetPageIndexOfParagraph*"></a>
+  <h4 id="IronWord_Rendering_DocumentLayout_GetPageIndexOfParagraph_System_Int32_" data-uid="IronWord.Rendering.DocumentLayout.GetPageIndexOfParagraph(System.Int32)">GetPageIndexOfParagraph(Int32)</h4>
+  <div class="markdown level1 summary"><p>Returns the 0-based index of the page where the given top-level body paragraph starts (paragraphs counted in document
+order, excluding paragraphs inside tables, text boxes, headers and footers), or -1 if it is not on any page.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int GetPageIndexOfParagraph(int bodyParagraphIndex)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Int32</span></td>
+        <td><span class="parametername">bodyParagraphIndex</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Int32</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+</article>
+          </div>
+           
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                </ul>
+              </div>
+              <div class="toggle-mode">
+                <div class="icon">
+                  <i aria-hidden="true">☀</i>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="switch-style">
+                  <span class="slider round"></span>
+                </label>
+                <div class="icon">
+                  <i aria-hidden="true">☾</i>
+                </div>
+                <script type="text/javascript" src="../styles/toggle-theme.js"></script>
+              </div>
+          
+                <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>Downloads</h5>
+                <ul class="api-reference-right-sidebar">
+                  <li class="api-reference-right-sidebar__list-item api-reference-right-sidebar__list-item--download-icon">
+                    <a href="https://www.nuget.org/packages/IronWord/" target="_blank" class="api-reference-right-sidebar__link">
+                      Download with NuGet
+                    </a>
+                  </li>
+                  <li class="api-reference-right-sidebar__list-item api-reference-right-sidebar__list-item--key-icon ">
+                    <a href="#trial-license" target="_blank" class="api-reference-right-sidebar__link">Start for Free</a>
+                  </li>
+                </ul>
+                <h5>In This Article</h5>
+                <div></div>
+                </nav>
+          
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+            <div style='text-align:center'><a class='nuget-cta' href='https://www.nuget.org/packages/IronWord' target='_blank'><i class='nuget-icon'></i> Install with NuGet</a></div>
+            
+          </div>
+        </div>
+      </footer>    </div>
+    
+    <script type="text/javascript" src="../styles/docfx.vendor.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+    <script type="text/javascript" src="../styles/iron.js"></script>
+  </body>
+</html>

@@ -1,0 +1,514 @@
+﻿<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html lang='en'>
+  
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <!-- archetype-N alt meta variants -->
+    <!--
+      v1 (algorithm) title:       FontOptions Class - IronWord C# API Reference
+      v2 (human)     title:       FontOptions: Configure Fonts for Word Rendering in C#
+      v1 (algorithm) description: Configure font sources and substitution in C# with IronWord FontOptions. Set Files, Folders, FontData, Substitutions, and MissingFont for reliable rendering.
+      v2 (human)     description: Control which fonts IronWord uses when rendering Word documents in C#: load files, folders, or raw bytes, and map missing fonts with Substitutions.
+    -->
+    <!-- /archetype-N alt meta variants -->
+    <title>FontOptions Class | IronWord C# API Reference</title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="FontOptions Class | IronWord C# API Reference">
+    <meta name="description" content="Reference for IronWord FontOptions in C#: configure font files, folders, packs, substitutions, and fallback behavior for consistent document rendering.">
+    <meta name="generator" content="docfx 2.59.4.0">
+    
+    <link rel="shortcut icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../styles/docfx.vendor.css">
+    <link rel="stylesheet" href="../styles/docfx.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="https://ironsoftware.com/front/fonts/fontawesome/subset/css/all.min.css">
+        <link rel="canonical" href="https://ironsoftware.com/word/csharp/object-reference/api/IronWord.Rendering.FontOptions.html">
+    <script src="https://ironpdf.com/front/js/jquery.min.js"></script>
+    <meta property="docfx:navrel" content="../toc.html">
+    <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+      <script type="application/ld+json" data-archetype-n="1" data-treatment="full" data-sub-variant="class">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "FontOptions Class | IronWord C# API Reference",
+    "name": "FontOptions class | IronWord C# API",
+    "url": "https://ironsoftware.com/csharp/word/object-reference/api/IronWord.Rendering.FontOptions.html",
+    "abstract": "Precise control over font resolution during Word document rendering belongs to FontOptions, the configuration record in IronWord.Rendering that specifies font sources, substitution rules, and fallback behavior. Construct one with new FontOptions(), set the UseSystemFonts, UseDocumentEmbeddedFonts, and UseBundledFonts toggles, supply paths through Files and Folders or raw bytes through FontData, map legacy names with the Substitutions dictionary, and choose a MissingFontBehavior for unresolvable typefaces. FontPack objects in the Packs list bundle complete typeface families for reuse across configurations.",
+    "description": "Reference for IronWord FontOptions in C#: configure font files, folders, packs, substitutions, and fallback behavior for consistent document rendering.",
+    "inLanguage": "en-US",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "IronWord",
+      "url": "https://ironsoftware.com/csharp/word/"
+    },
+    "hasPart": [
+      {
+        "@type": "SoftwareSourceCode",
+        "programmingLanguage": "C#",
+        "codeSampleType": "code snippet",
+        "text": "using IronWord.Rendering;\n\nvar fonts = new FontOptions\n{\n    UseSystemFonts = false,\n    UseDocumentEmbeddedFonts = true,\n    UseBundledFonts = true,\n    MissingFont = MissingFontBehavior.Substitute\n};\n\nfonts.Files.Add(\"/app/fonts/OpenSans-Regular.ttf\");\nfonts.Substitutions[\"Arial\"] = \"Open Sans\";"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Where does FontOptions live in the IronWord API?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "FontOptions is a class in the IronWord.Rendering namespace, shipped in IronWord.dll. It derives from Object and is constructed with new FontOptions() before being passed to a rendering call."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you supply custom fonts to IronWord when rendering on a server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Add font file paths to FontOptions.Files, directory paths to FontOptions.Folders, or preloaded byte arrays to FontOptions.FontData. Set UseSystemFonts to false so the renderer relies only on the fonts you provide, and set UseBundledFonts to true as a safety fallback."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you handle missing fonts during Word document rendering in C#?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Set FontOptions.MissingFont to a MissingFontBehavior value to control what happens when a typeface cannot be resolved. Use FontOptions.Substitutions to map a missing font name to an available replacement before the MissingFont rule is applied."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between FontOptions.Files, Folders, and FontData?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Files accepts individual font file paths, Folders accepts directories that IronWord scans for font files automatically, and FontData accepts font content already loaded into memory as byte arrays. All three lists can be populated together and IronWord merges the results into a single font source."
+        }
+      }
+    ]
+  }
+]
+    </script>
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+        
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              
+              <a class="navbar-brand" href="../api/">
+                <img id="logo" class="svg" src="../logo.svg" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search the API..." autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+        
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+        
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first="First" data-prev="Previous" data-next="Next" data-last="Last"></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+        
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="IronWord.Rendering.FontOptions">
+  
+  
+  <h1 id="IronWord_Rendering_FontOptions" data-uid="IronWord.Rendering.FontOptions" class="text-break">Class FontOptions
+  </h1>
+  <div class="markdown level0 summary"><p>Font sources and substitution rules.</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><span class="xref">System.Object</span></div>
+    <div class="level1"><span class="xref">FontOptions</span></div>
+  </div>
+  <h6><strong>Namespace</strong>: <a class="xref" href="IronWord.Rendering.html">IronWord.Rendering</a></h6>
+  <h6><strong>Assembly</strong>: IronWord.dll</h6>
+  <h5 id="IronWord_Rendering_FontOptions_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class FontOptions : Object</code></pre>
+  </div>
+    <!-- archetype-N:start FontOptions treatment=full sub_variant=class -->
+  <div class="archetype-n-overview" data-treatment="full" data-sub-variant="class">
+<p>Precise control over font resolution during Word document rendering belongs to <code>FontOptions</code>, the configuration record that tells IronWord where to find typefaces, how to substitute missing ones, and which font sources to activate. Construct one with <code>new FontOptions()</code>, populate its source lists and flags, then pass the object to the rendering call so every export or conversion uses a consistent, predictable set of fonts.</p>
+<p><code>FontOptions</code> organises its ten members into four functional areas:</p>
+<p>**Source toggles:** <code>UseSystemFonts</code>, <code>UseDocumentEmbeddedFonts</code>, and <code>UseBundledFonts</code> are boolean switches. Enable <code>UseSystemFonts</code> to draw from the OS font store, <code>UseDocumentEmbeddedFonts</code> to honour fonts embedded in the <code>.docx</code> itself, and <code>UseBundledFonts</code> to fall back to the fonts IronWord ships with the library.</p>
+<p>**Custom font inputs:** <code>Files</code> accepts a list of individual font file paths, <code>Folders</code> accepts directories that IronWord scans for font files, and <code>FontData</code> accepts raw font bytes already loaded into memory. These three lists let you supply fonts in server or container environments where no system font store exists.</p>
+<p>**Font packs:** <code>Packs</code> holds a list of <code>FontPack</code> objects, which bundle a family of related font files into a single reusable unit. Adding a <code>FontPack</code> is the recommended approach when deploying a complete typeface family across multiple rendering configurations.</p>
+<p>**Substitution and fallback:** <code>Substitutions</code> is a <code>Dictionary&lt;string, string&gt;</code> that maps a requested font name to a replacement name, so a document that references a proprietary typeface renders with an approved substitute. <code>MissingFont</code> is a <code>MissingFontBehavior</code> value that governs what happens when a font cannot be resolved through any source or substitution rule.</p>
+<p>Together these members cover the full spectrum from a developer running locally with system fonts to a CI pipeline that must embed every typeface explicitly. A typical server-side setup disables system fonts, loads one or two font files from a known path, and maps any legacy font names through <code>Substitutions</code>.</p>
+<div class="codewrapper"><pre><code class="lang-csharp hljs">using IronWord.Rendering;
+
+var fonts = new FontOptions
+{
+    UseSystemFonts = false,
+    UseDocumentEmbeddedFonts = true,
+    UseBundledFonts = true,
+    MissingFont = MissingFontBehavior.Substitute
+};
+
+fonts.Files.Add(&quot;/app/fonts/OpenSans-Regular.ttf&quot;);
+fonts.Substitutions[&quot;Arial&quot;] = &quot;Open Sans&quot;;</code></pre></div>
+<p>For a broader introduction to rendering configuration, see the <a href="https://ironsoftware.com/csharp/word/get-started/">IronWord getting-started guide</a>, the <a href="https://ironsoftware.com/csharp/word/how-to/render-word-documents/">render Word documents how-to</a>, and the <a href="https://ironsoftware.com/csharp/word/how-to/font-options/">font handling how-to</a>.</p>
+  </div>
+  <!-- archetype-N:end -->
+  <h3 id="constructors">Constructors
+  </h3>
+  
+  
+  <a id="IronWord_Rendering_FontOptions__ctor_" data-uid="IronWord.Rendering.FontOptions.#ctor*"></a>
+  <h4 id="IronWord_Rendering_FontOptions__ctor" data-uid="IronWord.Rendering.FontOptions.#ctor">FontOptions()</h4>
+  <div class="markdown level1 summary"><p>Creates font options with the defaults.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public FontOptions()</code></pre>
+  </div>
+  <h3 id="properties">Properties
+  </h3>
+  
+  
+  <a id="IronWord_Rendering_FontOptions_Files_" data-uid="IronWord.Rendering.FontOptions.Files*"></a>
+  <h4 id="IronWord_Rendering_FontOptions_Files" data-uid="IronWord.Rendering.FontOptions.Files">Files</h4>
+  <div class="markdown level1 summary"><p>Additional font files.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public List&lt;string&gt; Files { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Collections.Generic.List</span>&lt;<span class="xref">System.String</span>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_FontOptions_Folders_" data-uid="IronWord.Rendering.FontOptions.Folders*"></a>
+  <h4 id="IronWord_Rendering_FontOptions_Folders" data-uid="IronWord.Rendering.FontOptions.Folders">Folders</h4>
+  <div class="markdown level1 summary"><p>Additional folders scanned for .ttf/.otf/.ttc fonts.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public List&lt;string&gt; Folders { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Collections.Generic.List</span>&lt;<span class="xref">System.String</span>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_FontOptions_FontData_" data-uid="IronWord.Rendering.FontOptions.FontData*"></a>
+  <h4 id="IronWord_Rendering_FontOptions_FontData" data-uid="IronWord.Rendering.FontOptions.FontData">FontData</h4>
+  <div class="markdown level1 summary"><p>Additional fonts supplied as raw font file bytes. The arrays are kept by the process-wide font cache and
+identified by their content the first time they are seen, so do not modify an array after passing it (pass a
+new array for different font data).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public List&lt;byte[]&gt; FontData { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Collections.Generic.List</span>&lt;<span class="xref">System.Byte</span>[]&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_FontOptions_MissingFont_" data-uid="IronWord.Rendering.FontOptions.MissingFont*"></a>
+  <h4 id="IronWord_Rendering_FontOptions_MissingFont" data-uid="IronWord.Rendering.FontOptions.MissingFont">MissingFont</h4>
+  <div class="markdown level1 summary"><p>Behaviour when a font is missing. Default <a class="xref" href="IronWord.Rendering.MissingFontBehavior.html#IronWord_Rendering_MissingFontBehavior_SubstituteAndWarn">SubstituteAndWarn</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MissingFontBehavior MissingFont { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.MissingFontBehavior.html">MissingFontBehavior</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_FontOptions_Packs_" data-uid="IronWord.Rendering.FontOptions.Packs*"></a>
+  <h4 id="IronWord_Rendering_FontOptions_Packs" data-uid="IronWord.Rendering.FontOptions.Packs">Packs</h4>
+  <div class="markdown level1 summary"><p>Font packs for this conversion (in addition to packs found or registered for the whole process).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public List&lt;FontPack&gt; Packs { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Collections.Generic.List</span>&lt;<a class="xref" href="IronWord.Rendering.FontPack.html">FontPack</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_FontOptions_Substitutions_" data-uid="IronWord.Rendering.FontOptions.Substitutions*"></a>
+  <h4 id="IronWord_Rendering_FontOptions_Substitutions" data-uid="IronWord.Rendering.FontOptions.Substitutions">Substitutions</h4>
+  <div class="markdown level1 summary"><p>Explicit substitutions: requested family name → family to use instead (e.g. &quot;Aptos&quot; → &quot;Carlito&quot;).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Dictionary&lt;string, string&gt; Substitutions { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Collections.Generic.Dictionary</span>&lt;<span class="xref">System.String</span>, <span class="xref">System.String</span>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_FontOptions_UseBundledFonts_" data-uid="IronWord.Rendering.FontOptions.UseBundledFonts*"></a>
+  <h4 id="IronWord_Rendering_FontOptions_UseBundledFonts" data-uid="IronWord.Rendering.FontOptions.UseBundledFonts">UseBundledFonts</h4>
+  <div class="markdown level1 summary"><p>Use the metric-compatible fonts bundled with IronWord (Liberation Sans/Serif/Mono, Carlito) as fallbacks. Default true.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool UseBundledFonts { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Boolean</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_FontOptions_UseDocumentEmbeddedFonts_" data-uid="IronWord.Rendering.FontOptions.UseDocumentEmbeddedFonts*"></a>
+  <h4 id="IronWord_Rendering_FontOptions_UseDocumentEmbeddedFonts" data-uid="IronWord.Rendering.FontOptions.UseDocumentEmbeddedFonts">UseDocumentEmbeddedFonts</h4>
+  <div class="markdown level1 summary"><p>Use fonts embedded in the DOCX. Default true.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool UseDocumentEmbeddedFonts { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Boolean</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_FontOptions_UseSystemFonts_" data-uid="IronWord.Rendering.FontOptions.UseSystemFonts*"></a>
+  <h4 id="IronWord_Rendering_FontOptions_UseSystemFonts" data-uid="IronWord.Rendering.FontOptions.UseSystemFonts">UseSystemFonts</h4>
+  <div class="markdown level1 summary"><p>Use fonts installed on the machine. Default true.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool UseSystemFonts { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Boolean</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+</article>
+          </div>
+           
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                </ul>
+              </div>
+              <div class="toggle-mode">
+                <div class="icon">
+                  <i aria-hidden="true">☀</i>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="switch-style">
+                  <span class="slider round"></span>
+                </label>
+                <div class="icon">
+                  <i aria-hidden="true">☾</i>
+                </div>
+                <script type="text/javascript" src="../styles/toggle-theme.js"></script>
+              </div>
+          
+                <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>Downloads</h5>
+                <ul class="api-reference-right-sidebar">
+                  <li class="api-reference-right-sidebar__list-item api-reference-right-sidebar__list-item--download-icon">
+                    <a href="https://www.nuget.org/packages/IronWord/" target="_blank" class="api-reference-right-sidebar__link">
+                      Download with NuGet
+                    </a>
+                  </li>
+                  <li class="api-reference-right-sidebar__list-item api-reference-right-sidebar__list-item--key-icon ">
+                    <a href="#trial-license" target="_blank" class="api-reference-right-sidebar__link">Start for Free</a>
+                  </li>
+                </ul>
+                <h5>In This Article</h5>
+                <div></div>
+                </nav>
+          
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+            <div style='text-align:center'><a class='nuget-cta' href='https://www.nuget.org/packages/IronWord' target='_blank'><i class='nuget-icon'></i> Install with NuGet</a></div>
+            
+          </div>
+        </div>
+      </footer>    </div>
+    
+    <script type="text/javascript" src="../styles/docfx.vendor.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+    <script type="text/javascript" src="../styles/iron.js"></script>
+  </body>
+</html>

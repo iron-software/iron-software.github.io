@@ -1,0 +1,838 @@
+﻿<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html lang='en'>
+  
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <!-- archetype-N alt meta variants -->
+    <!--
+      v1 (algorithm) title:       PdfExportOptions Class - IronWord C# API Reference
+      v2 (human)     title:       PdfExportOptions: Control PDF Export in C#
+      v1 (algorithm) description: Configure DOCX-to-PDF export in C# with IronWord PdfExportOptions: set PDF/A conformance, security, metadata, page range, signatures, and more.
+      v2 (human)     description: Control every detail of IronWord's PDF export in C#: conformance levels, security, metadata, bookmarks, digital signatures, and page selection.
+    -->
+    <!-- /archetype-N alt meta variants -->
+    <title>PdfExportOptions Class | IronWord C# API Reference</title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="PdfExportOptions Class | IronWord C# API Reference">
+    <meta name="description" content="Reference for IronWord PdfExportOptions in C#: configure PDF/A, PDF/UA, security, metadata, page range, and signatures for DOCX-to-PDF export.">
+    <meta name="generator" content="docfx 2.59.4.0">
+    
+    <link rel="shortcut icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../styles/docfx.vendor.css">
+    <link rel="stylesheet" href="../styles/docfx.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="https://ironsoftware.com/front/fonts/fontawesome/subset/css/all.min.css">
+        <link rel="canonical" href="https://ironsoftware.com/word/csharp/object-reference/api/IronWord.Rendering.PdfExportOptions.html">
+    <script src="https://ironpdf.com/front/js/jquery.min.js"></script>
+    <meta property="docfx:navrel" content="../toc.html">
+    <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+      <script type="application/ld+json" data-archetype-n="1" data-treatment="full" data-sub-variant="class">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "PdfExportOptions Class | IronWord C# API Reference",
+    "name": "PdfExportOptions class | IronWord C# API",
+    "url": "https://ironsoftware.com/csharp/word/object-reference/api/IronWord.Rendering.PdfExportOptions.html",
+    "abstract": "Fine-grained control over DOCX-to-PDF conversion in C# is the job of the IronWord PdfExportOptions class in the IronWord.Rendering namespace, shipped in IronWord.dll. Construct one with new PdfExportOptions(), configure properties across five areas (output fidelity, page selection, standards conformance, document identity, and security), then pass it to the export call. Key members include PdfA for PDF/A conformance, PdfUA for accessibility, Security for passwords and permissions, Signature for digital signing, Metadata and Outline for document identity and navigation, and Pages for exporting a page subset. The class inherits from RenderOptions.",
+    "description": "Reference for IronWord PdfExportOptions in C#: configure PDF/A, PDF/UA, security, metadata, page range, and signatures for DOCX-to-PDF export.",
+    "inLanguage": "en-US",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "IronWord",
+      "url": "https://ironsoftware.com/csharp/word/"
+    },
+    "hasPart": [
+      {
+        "@type": "SoftwareSourceCode",
+        "programmingLanguage": "C#",
+        "codeSampleType": "code snippet",
+        "text": "using IronWord;\nusing IronWord.Rendering;\n\nvar doc = new WordDocument(\"report.docx\");\n\nvar options = new PdfExportOptions\n{\n    Grayscale      = false,\n    Linearize      = true,\n    TaggedPdf      = true,\n    PdfA           = PdfAConformance.PdfA2u,\n    Pages          = new PageRange(1, 10),\n    DisplayDocTitle = true\n};\noptions.Metadata.Title  = \"Quarterly Report\";\noptions.Security.UserPassword = \"readonly\";\n\ndoc.ExportToPdf(\"report.pdf\", options);"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Where does PdfExportOptions live in the IronWord API?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "PdfExportOptions is a class in the IronWord.Rendering namespace, shipped in IronWord.dll. It inherits from RenderOptions. Construct it with new PdfExportOptions() and pass it to IronWord's PDF export method."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you export only certain pages to PDF with IronWord?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Set the Pages property on PdfExportOptions to a PageRange value specifying the first and last page numbers. Only those pages are included in the exported PDF."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you make a PDF/A-compliant file with IronWord?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Set the PdfA property on PdfExportOptions to the desired PdfAConformance level, such as PdfAConformance.PdfA2u, before passing the options to the export call. Combine it with TaggedPdf = true for PDF/UA accessibility compliance."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you add password protection to an exported PDF in IronWord?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Access the Security property on PdfExportOptions, which returns a PdfSecurityOptions object, and set the user and owner passwords along with any permission flags before exporting."
+        }
+      }
+    ]
+  }
+]
+    </script>
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+        
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              
+              <a class="navbar-brand" href="../api/">
+                <img id="logo" class="svg" src="../logo.svg" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search the API..." autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+        
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+        
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first="First" data-prev="Previous" data-next="Next" data-last="Last"></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+        
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="IronWord.Rendering.PdfExportOptions">
+  
+  
+  <h1 id="IronWord_Rendering_PdfExportOptions" data-uid="IronWord.Rendering.PdfExportOptions" class="text-break">Class PdfExportOptions
+  </h1>
+  <div class="markdown level0 summary"><p>Options for DOCX → PDF conversion.</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><span class="xref">System.Object</span></div>
+    <div class="level1"><a class="xref" href="IronWord.Rendering.RenderOptions.html">RenderOptions</a></div>
+    <div class="level2"><span class="xref">PdfExportOptions</span></div>
+  </div>
+  <div class="inheritedMembers">
+    <h5>Inherited Members</h5>
+    <div>
+      <a class="xref" href="IronWord.Rendering.RenderOptions.html#IronWord_Rendering_RenderOptions_Fonts">RenderOptions.Fonts</a>
+    </div>
+    <div>
+      <a class="xref" href="IronWord.Rendering.RenderOptions.html#IronWord_Rendering_RenderOptions_Content">RenderOptions.Content</a>
+    </div>
+    <div>
+      <a class="xref" href="IronWord.Rendering.RenderOptions.html#IronWord_Rendering_RenderOptions_Limits">RenderOptions.Limits</a>
+    </div>
+    <div>
+      <a class="xref" href="IronWord.Rendering.RenderOptions.html#IronWord_Rendering_RenderOptions_PageSetup">RenderOptions.PageSetup</a>
+    </div>
+    <div>
+      <a class="xref" href="IronWord.Rendering.RenderOptions.html#IronWord_Rendering_RenderOptions_FirstPageNumber">RenderOptions.FirstPageNumber</a>
+    </div>
+    <div>
+      <a class="xref" href="IronWord.Rendering.RenderOptions.html#IronWord_Rendering_RenderOptions_NumPagesIncludesPrecedingPages">RenderOptions.NumPagesIncludesPrecedingPages</a>
+    </div>
+    <div>
+      <a class="xref" href="IronWord.Rendering.RenderOptions.html#IronWord_Rendering_RenderOptions_WarningCallback">RenderOptions.WarningCallback</a>
+    </div>
+    <div>
+      <a class="xref" href="IronWord.Rendering.RenderOptions.html#IronWord_Rendering_RenderOptions_Progress">RenderOptions.Progress</a>
+    </div>
+  </div>
+  <h6><strong>Namespace</strong>: <a class="xref" href="IronWord.Rendering.html">IronWord.Rendering</a></h6>
+  <h6><strong>Assembly</strong>: IronWord.dll</h6>
+  <h5 id="IronWord_Rendering_PdfExportOptions_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class PdfExportOptions : RenderOptions</code></pre>
+  </div>
+    <!-- archetype-N:start PdfExportOptions treatment=full sub_variant=class -->
+  <div class="archetype-n-overview" data-treatment="full" data-sub-variant="class">
+<p>Fine-grained control over every aspect of a DOCX-to-PDF conversion is the job of <code>PdfExportOptions</code>, the configuration record passed to IronWord's export pipeline when the defaults are not enough. Construct one with <code>new PdfExportOptions()</code>, set the properties that matter for the output, and hand it to the export call. The class inherits from <code>RenderOptions</code> and lives in the <code>IronWord.Rendering</code> namespace.</p>
+<p>The twenty members fall into five functional areas:</p>
+<p>**Output fidelity:** <code>Grayscale</code> strips color for print-ready or archival output. <code>PageBackground</code> controls whether the document's background color is rendered. <code>Links</code> preserves hyperlinks as clickable annotations. <code>InteractiveForms</code> keeps form fields active rather than flattening them. <code>TaggedPdf</code> emits structural tags required for screen readers.</p>
+<p>**Page selection and layout:** <code>Pages</code> accepts a <code>PageRange</code> to export a subset of pages rather than the whole document. <code>PageLabels</code> carries the document's custom page-numbering scheme into the PDF. <code>Linearize</code> produces a web-optimized, fast-loading file. <code>CompressObjects</code> reduces file size by compressing internal PDF objects.</p>
+<p>**Standards conformance:** <code>PdfA</code> sets the <code>PdfAConformance</code> level (PDF/A-1b, PDF/A-2u, and so on) for long-term archival. <code>PdfUA</code> sets the <code>PdfUAConformance</code> level for accessibility compliance. <code>PdfVersion</code> pins the output to a specific <code>PdfVersion</code> value.</p>
+<p>**Document identity and navigation:** <code>Metadata</code> returns a <code>PdfMetadataOptions</code> object for author, title, subject, and keyword fields. <code>Outline</code> returns a <code>PdfOutlineOptions</code> object that governs the bookmark tree. <code>DisplayDocTitle</code> controls whether the PDF viewer shows the document title rather than the filename in the title bar. <code>Deterministic</code> makes repeated exports byte-identical, which is useful for caching and diffing.</p>
+<p>**Security and signing:** <code>Security</code> returns a <code>PdfSecurityOptions</code> object for owner and user passwords, encryption strength, and permission flags. <code>Signature</code> accepts a <code>PdfSignatureOptions</code> object for digital signing. <code>Attachments</code> holds a <code>List&lt;PdfAttachment&gt;</code> for files embedded in the PDF envelope.</p>
+<div class="codewrapper"><pre><code class="lang-csharp hljs">using IronWord;
+using IronWord.Rendering;
+
+var doc = new WordDocument(&quot;report.docx&quot;);
+
+var options = new PdfExportOptions
+{
+    Grayscale      = false,
+    Linearize      = true,
+    TaggedPdf      = true,
+    PdfA           = PdfAConformance.PdfA2u,
+    Pages          = new PageRange(1, 10),
+    DisplayDocTitle = true
+};
+options.Metadata.Title  = &quot;Quarterly Report&quot;;
+options.Security.UserPassword = &quot;readonly&quot;;
+
+doc.ExportToPdf(&quot;report.pdf&quot;, options);</code></pre></div>
+<p>The <a href="https://ironsoftware.com/csharp/word/how-to/export-to-pdf/">export to PDF how-to</a> walks through the basic export flow. The <a href="https://ironsoftware.com/csharp/word/how-to/pdf-a-compliance/">PDF/A compliance guide</a> covers archival conformance levels. The <a href="https://ironsoftware.com/csharp/word/examples/pdf-security/">PDF security example</a> demonstrates passwords and permissions, and the <a href="https://ironsoftware.com/csharp/word/docs/">IronWord docs hub</a> links all rendering topics.</p>
+  </div>
+  <!-- archetype-N:end -->
+  <h3 id="constructors">Constructors
+  </h3>
+  
+  
+  <a id="IronWord_Rendering_PdfExportOptions__ctor_" data-uid="IronWord.Rendering.PdfExportOptions.#ctor*"></a>
+  <h4 id="IronWord_Rendering_PdfExportOptions__ctor" data-uid="IronWord.Rendering.PdfExportOptions.#ctor">PdfExportOptions()</h4>
+  <div class="markdown level1 summary"><p>Creates PDF options with the defaults.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PdfExportOptions()</code></pre>
+  </div>
+  <h3 id="properties">Properties
+  </h3>
+  
+  
+  <a id="IronWord_Rendering_PdfExportOptions_Attachments_" data-uid="IronWord.Rendering.PdfExportOptions.Attachments*"></a>
+  <h4 id="IronWord_Rendering_PdfExportOptions_Attachments" data-uid="IronWord.Rendering.PdfExportOptions.Attachments">Attachments</h4>
+  <div class="markdown level1 summary"><p>Files embedded in the PDF.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public List&lt;PdfAttachment&gt; Attachments { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Collections.Generic.List</span>&lt;<a class="xref" href="IronWord.Rendering.PdfAttachment.html">PdfAttachment</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_PdfExportOptions_CompressObjects_" data-uid="IronWord.Rendering.PdfExportOptions.CompressObjects*"></a>
+  <h4 id="IronWord_Rendering_PdfExportOptions_CompressObjects" data-uid="IronWord.Rendering.PdfExportOptions.CompressObjects">CompressObjects</h4>
+  <div class="markdown level1 summary"><p>Use compressed object streams (smaller files; ignored for PDF/A-1). Default true.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool CompressObjects { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Boolean</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_PdfExportOptions_Deterministic_" data-uid="IronWord.Rendering.PdfExportOptions.Deterministic*"></a>
+  <h4 id="IronWord_Rendering_PdfExportOptions_Deterministic" data-uid="IronWord.Rendering.PdfExportOptions.Deterministic">Deterministic</h4>
+  <div class="markdown level1 summary"><p>Produce byte-identical output for identical input (fixed IDs, no current timestamps). Default false. An encrypted
+PDF is the exception: its keys, salts and IVs are always random, so it differs between runs, and the conversion
+reports a <a class="xref" href="IronWord.Rendering.RenderWarningCode.html#IronWord_Rendering_RenderWarningCode_FeatureNotSupported">FeatureNotSupported</a> warning when both are set.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Deterministic { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Boolean</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_PdfExportOptions_DisplayDocTitle_" data-uid="IronWord.Rendering.PdfExportOptions.DisplayDocTitle*"></a>
+  <h4 id="IronWord_Rendering_PdfExportOptions_DisplayDocTitle" data-uid="IronWord.Rendering.PdfExportOptions.DisplayDocTitle">DisplayDocTitle</h4>
+  <div class="markdown level1 summary"><p>Show the document title instead of the file name in the viewer's title bar. Default: true when tagged.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Nullable&lt;bool&gt; DisplayDocTitle { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Nullable</span>&lt;<span class="xref">System.Boolean</span>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_PdfExportOptions_Grayscale_" data-uid="IronWord.Rendering.PdfExportOptions.Grayscale*"></a>
+  <h4 id="IronWord_Rendering_PdfExportOptions_Grayscale" data-uid="IronWord.Rendering.PdfExportOptions.Grayscale">Grayscale</h4>
+  <div class="markdown level1 summary"><p>Render all colours as grey. Default false.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Grayscale { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Boolean</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_PdfExportOptions_InteractiveForms_" data-uid="IronWord.Rendering.PdfExportOptions.InteractiveForms*"></a>
+  <h4 id="IronWord_Rendering_PdfExportOptions_InteractiveForms" data-uid="IronWord.Rendering.PdfExportOptions.InteractiveForms">InteractiveForms</h4>
+  <div class="markdown level1 summary"><p>Export content controls and legacy form fields as interactive AcroForm fields. Default false (flattened).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool InteractiveForms { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Boolean</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_PdfExportOptions_Linearize_" data-uid="IronWord.Rendering.PdfExportOptions.Linearize*"></a>
+  <h4 id="IronWord_Rendering_PdfExportOptions_Linearize" data-uid="IronWord.Rendering.PdfExportOptions.Linearize">Linearize</h4>
+  <div class="markdown level1 summary"><p>Write a linearised file (&quot;fast web view&quot;, ISO 32000 Annex F): the first page can be displayed before the whole
+file has been downloaded. The file is built in memory and object streams are not used. Default false.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Linearize { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Boolean</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_PdfExportOptions_Links_" data-uid="IronWord.Rendering.PdfExportOptions.Links*"></a>
+  <h4 id="IronWord_Rendering_PdfExportOptions_Links" data-uid="IronWord.Rendering.PdfExportOptions.Links">Links</h4>
+  <div class="markdown level1 summary"><p>Export hyperlinks and internal links. Default true.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Links { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Boolean</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_PdfExportOptions_Metadata_" data-uid="IronWord.Rendering.PdfExportOptions.Metadata*"></a>
+  <h4 id="IronWord_Rendering_PdfExportOptions_Metadata" data-uid="IronWord.Rendering.PdfExportOptions.Metadata">Metadata</h4>
+  <div class="markdown level1 summary"><p>Document information.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PdfMetadataOptions Metadata { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.PdfMetadataOptions.html">PdfMetadataOptions</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_PdfExportOptions_Outline_" data-uid="IronWord.Rendering.PdfExportOptions.Outline*"></a>
+  <h4 id="IronWord_Rendering_PdfExportOptions_Outline" data-uid="IronWord.Rendering.PdfExportOptions.Outline">Outline</h4>
+  <div class="markdown level1 summary"><p>Outline (bookmarks) options.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PdfOutlineOptions Outline { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.PdfOutlineOptions.html">PdfOutlineOptions</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_PdfExportOptions_PageBackground_" data-uid="IronWord.Rendering.PdfExportOptions.PageBackground*"></a>
+  <h4 id="IronWord_Rendering_PdfExportOptions_PageBackground" data-uid="IronWord.Rendering.PdfExportOptions.PageBackground">PageBackground</h4>
+  <div class="markdown level1 summary"><p>Paint the document's page background (its colour and picture). Default true, as Word's Save as PDF, which includes it
+even when &quot;Print background colors and images&quot; is off (WORD-59: the white text on a background picture was invisible
+without it); set false for output like Word's printing with that setting off.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool PageBackground { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Boolean</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_PdfExportOptions_PageLabels_" data-uid="IronWord.Rendering.PdfExportOptions.PageLabels*"></a>
+  <h4 id="IronWord_Rendering_PdfExportOptions_PageLabels" data-uid="IronWord.Rendering.PdfExportOptions.PageLabels">PageLabels</h4>
+  <div class="markdown level1 summary"><p>Write page labels matching the document's page numbering (e.g. roman numerals). Default true.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool PageLabels { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Boolean</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_PdfExportOptions_Pages_" data-uid="IronWord.Rendering.PdfExportOptions.Pages*"></a>
+  <h4 id="IronWord_Rendering_PdfExportOptions_Pages" data-uid="IronWord.Rendering.PdfExportOptions.Pages">Pages</h4>
+  <div class="markdown level1 summary"><p>Pages to include. Default all.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PageRange Pages { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.PageRange.html">PageRange</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_PdfExportOptions_PdfA_" data-uid="IronWord.Rendering.PdfExportOptions.PdfA*"></a>
+  <h4 id="IronWord_Rendering_PdfExportOptions_PdfA" data-uid="IronWord.Rendering.PdfExportOptions.PdfA">PdfA</h4>
+  <div class="markdown level1 summary"><p>PDF/A archival conformance. Default none.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PdfAConformance PdfA { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.PdfAConformance.html">PdfAConformance</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_PdfExportOptions_PdfUA_" data-uid="IronWord.Rendering.PdfExportOptions.PdfUA*"></a>
+  <h4 id="IronWord_Rendering_PdfExportOptions_PdfUA" data-uid="IronWord.Rendering.PdfExportOptions.PdfUA">PdfUA</h4>
+  <div class="markdown level1 summary"><p>PDF/UA accessibility conformance. Default none.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PdfUAConformance PdfUA { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.PdfUAConformance.html">PdfUAConformance</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_PdfExportOptions_PdfVersion_" data-uid="IronWord.Rendering.PdfExportOptions.PdfVersion*"></a>
+  <h4 id="IronWord_Rendering_PdfExportOptions_PdfVersion" data-uid="IronWord.Rendering.PdfExportOptions.PdfVersion">PdfVersion</h4>
+  <div class="markdown level1 summary"><p>PDF version. Default <a class="xref" href="IronWord.Rendering.PdfVersion.html#IronWord_Rendering_PdfVersion_Auto">Auto</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PdfVersion PdfVersion { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.PdfVersion.html">PdfVersion</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_PdfExportOptions_Security_" data-uid="IronWord.Rendering.PdfExportOptions.Security*"></a>
+  <h4 id="IronWord_Rendering_PdfExportOptions_Security" data-uid="IronWord.Rendering.PdfExportOptions.Security">Security</h4>
+  <div class="markdown level1 summary"><p>Password protection (not allowed together with PDF/A).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PdfSecurityOptions Security { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.PdfSecurityOptions.html">PdfSecurityOptions</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_PdfExportOptions_Signature_" data-uid="IronWord.Rendering.PdfExportOptions.Signature*"></a>
+  <h4 id="IronWord_Rendering_PdfExportOptions_Signature" data-uid="IronWord.Rendering.PdfExportOptions.Signature">Signature</h4>
+  <div class="markdown level1 summary"><p>Digitally sign the PDF (PAdES B-B or B-T). Default null (unsigned). The file is built in memory before it is written.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PdfSignatureOptions Signature { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.PdfSignatureOptions.html">PdfSignatureOptions</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_PdfExportOptions_TaggedPdf_" data-uid="IronWord.Rendering.PdfExportOptions.TaggedPdf*"></a>
+  <h4 id="IronWord_Rendering_PdfExportOptions_TaggedPdf" data-uid="IronWord.Rendering.PdfExportOptions.TaggedPdf">TaggedPdf</h4>
+  <div class="markdown level1 summary"><p>Write a tagged (accessible) PDF with a logical structure tree. Default true.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool TaggedPdf { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Boolean</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  <div class="inheritance">
+    <h3>Inherited members</h3>
+    <div class="level">
+      <a class="xref" href="IronWord.Rendering.RenderOptions.html#IronWord_Rendering_RenderOptions_Fonts">Fonts</a>
+    </div>
+    <div class="level">
+      <a class="xref" href="IronWord.Rendering.RenderOptions.html#IronWord_Rendering_RenderOptions_Content">Content</a>
+    </div>
+    <div class="level">
+      <a class="xref" href="IronWord.Rendering.RenderOptions.html#IronWord_Rendering_RenderOptions_Limits">Limits</a>
+    </div>
+    <div class="level">
+      <a class="xref" href="IronWord.Rendering.RenderOptions.html#IronWord_Rendering_RenderOptions_PageSetup">PageSetup</a>
+    </div>
+    <div class="level">
+      <a class="xref" href="IronWord.Rendering.RenderOptions.html#IronWord_Rendering_RenderOptions_FirstPageNumber">FirstPageNumber</a>
+    </div>
+    <div class="level">
+      <a class="xref" href="IronWord.Rendering.RenderOptions.html#IronWord_Rendering_RenderOptions_NumPagesIncludesPrecedingPages">NumPagesIncludesPrecedingPages</a>
+    </div>
+    <div class="level">
+      <a class="xref" href="IronWord.Rendering.RenderOptions.html#IronWord_Rendering_RenderOptions_WarningCallback">WarningCallback</a>
+    </div>
+    <div class="level">
+      <a class="xref" href="IronWord.Rendering.RenderOptions.html#IronWord_Rendering_RenderOptions_Progress">Progress</a>
+    </div>
+  </div>
+  
+</article>
+          </div>
+           
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                </ul>
+              </div>
+              <div class="toggle-mode">
+                <div class="icon">
+                  <i aria-hidden="true">☀</i>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="switch-style">
+                  <span class="slider round"></span>
+                </label>
+                <div class="icon">
+                  <i aria-hidden="true">☾</i>
+                </div>
+                <script type="text/javascript" src="../styles/toggle-theme.js"></script>
+              </div>
+          
+                <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>Downloads</h5>
+                <ul class="api-reference-right-sidebar">
+                  <li class="api-reference-right-sidebar__list-item api-reference-right-sidebar__list-item--download-icon">
+                    <a href="https://www.nuget.org/packages/IronWord/" target="_blank" class="api-reference-right-sidebar__link">
+                      Download with NuGet
+                    </a>
+                  </li>
+                  <li class="api-reference-right-sidebar__list-item api-reference-right-sidebar__list-item--key-icon ">
+                    <a href="#trial-license" target="_blank" class="api-reference-right-sidebar__link">Start for Free</a>
+                  </li>
+                </ul>
+                <h5>In This Article</h5>
+                <div></div>
+                </nav>
+          
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+            <div style='text-align:center'><a class='nuget-cta' href='https://www.nuget.org/packages/IronWord' target='_blank'><i class='nuget-icon'></i> Install with NuGet</a></div>
+            
+          </div>
+        </div>
+      </footer>    </div>
+    
+    <script type="text/javascript" src="../styles/docfx.vendor.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+    <script type="text/javascript" src="../styles/iron.js"></script>
+  </body>
+</html>

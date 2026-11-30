@@ -1,0 +1,516 @@
+﻿<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html lang='en'>
+  
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <!-- archetype-N alt meta variants -->
+    <!--
+      v1 (algorithm) title:       RenderOptions Class - IronWord C# API Reference
+      v2 (human)     title:       RenderOptions: Word Render Settings in C#
+      v1 (algorithm) description: Configure IronWord rendering in C# with RenderOptions. Set page numbers, fonts, limits, progress, and warnings for every output format in IronWord.dll.
+      v2 (human)     description: IronWord RenderOptions is the shared base for all render settings in C#: control fonts, page numbering, limits, progress, and warning callbacks.
+    -->
+    <!-- /archetype-N alt meta variants -->
+    <title>RenderOptions Class | IronWord C# API Reference</title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="RenderOptions Class | IronWord C# API Reference">
+    <meta name="description" content="Reference for IronWord RenderOptions in C#: shared render configuration covering fonts, page setup, limits, progress reporting, and warning callbacks.">
+    <meta name="generator" content="docfx 2.59.4.0">
+    
+    <link rel="shortcut icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../styles/docfx.vendor.css">
+    <link rel="stylesheet" href="../styles/docfx.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="https://ironsoftware.com/front/fonts/fontawesome/subset/css/all.min.css">
+        <link rel="canonical" href="https://ironsoftware.com/word/csharp/object-reference/api/IronWord.Rendering.RenderOptions.html">
+    <script src="https://ironpdf.com/front/js/jquery.min.js"></script>
+    <meta property="docfx:navrel" content="../toc.html">
+    <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+      <script type="application/ld+json" data-archetype-n="1" data-treatment="full" data-sub-variant="class">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "RenderOptions Class | IronWord C# API Reference",
+    "name": "RenderOptions class | IronWord C# API",
+    "url": "https://ironsoftware.com/csharp/word/object-reference/api/IronWord.Rendering.RenderOptions.html",
+    "abstract": "Configuring how a Word document is converted to any output format in IronWord starts with RenderOptions, the shared base record in the IronWord.Rendering namespace. Its nine members cover page numbering via FirstPageNumber and NumPagesIncludesPrecedingPages, content and layout via Content, Fonts, and PageSetup, resource capping via Limits, and runtime feedback via Progress and WarningCallback. The constructor is protected, so concrete format-specific subclasses are instantiated instead, inheriting all base properties.",
+    "description": "Reference for IronWord RenderOptions in C#: shared render configuration covering fonts, page setup, limits, progress reporting, and warning callbacks.",
+    "inLanguage": "en-US",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "IronWord",
+      "url": "https://ironsoftware.com/csharp/word/"
+    },
+    "hasPart": [
+      {
+        "@type": "SoftwareSourceCode",
+        "programmingLanguage": "C#",
+        "codeSampleType": "code snippet",
+        "text": "using IronWord;\nusing IronWord.Rendering;\n\nvar doc = WordDocument.FromFile(\"report.docx\");\n\n// Concrete options type inherits RenderOptions members\nvar pdfOptions = new PdfRenderOptions\n{\n    FirstPageNumber      = 5,\n    NumPagesIncludesPrecedingPages = true,\n    Progress             = new Progress<RenderProgress>(p => Console.WriteLine(p.PageNumber)),\n    WarningCallback      = w => Console.WriteLine($\"Warning: {w.Message}\")\n};\n\npdfOptions.Fonts.EmbedAllFonts = true;\npdfOptions.Limits.MaxPages     = 200;\n\ndoc.SaveAsPdf(\"output.pdf\", pdfOptions);"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Where does RenderOptions live in the IronWord API?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "RenderOptions is a class in the IronWord.Rendering namespace, shipped in IronWord.dll. It derives from System.Object. Its constructor is protected, so you work with a concrete format-specific subclass that inherits all nine base properties."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you report rendering progress with RenderOptions?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Assign any IProgress<RenderProgress> implementation to the Progress property on your concrete options object before passing it to the render method. The runtime calls Report on that implementation for each page processed, keeping progress notifications on the correct thread."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you handle font and layout settings through RenderOptions?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Access the Fonts property to get a FontOptions object for embedding and substitution rules, and the PageSetup property to get a PageSetupOptions object for paper size, orientation, and margins. Both are read-only properties that return mutable sub-option objects, so configure them in place before rendering."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you cap the number of pages rendered with RenderOptions?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Read the Limits property to obtain a LimitOptions object, then set its MaxPages (or equivalent) member to the ceiling you need. This protects batch jobs from unexpectedly large documents without aborting the render entirely."
+        }
+      }
+    ]
+  }
+]
+    </script>
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+        
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              
+              <a class="navbar-brand" href="../api/">
+                <img id="logo" class="svg" src="../logo.svg" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search the API..." autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+        
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+        
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first="First" data-prev="Previous" data-next="Next" data-last="Last"></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+        
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="IronWord.Rendering.RenderOptions">
+  
+  
+  <h1 id="IronWord_Rendering_RenderOptions" data-uid="IronWord.Rendering.RenderOptions" class="text-break">Class RenderOptions
+  </h1>
+  <div class="markdown level0 summary"><p>Options shared by every output format.</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><span class="xref">System.Object</span></div>
+    <div class="level1"><span class="xref">RenderOptions</span></div>
+      <div class="level2"><a class="xref" href="IronWord.Rendering.HtmlExportOptions.html">HtmlExportOptions</a></div>
+      <div class="level2"><a class="xref" href="IronWord.Rendering.ImageExportOptions.html">ImageExportOptions</a></div>
+      <div class="level2"><a class="xref" href="IronWord.Rendering.PdfExportOptions.html">PdfExportOptions</a></div>
+  </div>
+  <h6><strong>Namespace</strong>: <a class="xref" href="IronWord.Rendering.html">IronWord.Rendering</a></h6>
+  <h6><strong>Assembly</strong>: IronWord.dll</h6>
+  <h5 id="IronWord_Rendering_RenderOptions_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public abstract class RenderOptions : Object</code></pre>
+  </div>
+    <!-- archetype-N:start RenderOptions treatment=full sub_variant=class -->
+  <div class="archetype-n-overview" data-treatment="full" data-sub-variant="class">
+<p>The shared configuration record for every IronWord output format, <code>RenderOptions</code> collects the settings that govern how a Word document is converted to PDF, image, or any other rendered target. Subclasses for each specific format extend it with format-only knobs, but the nine members declared here apply universally, so learning them once covers all rendering paths.</p>
+<p>Because the constructor is <code>protected</code>, you never instantiate <code>RenderOptions</code> directly. Instead, you create a concrete options object for the format you need (such as a PDF or image options class), configure the properties below, and pass that object to the relevant render method on your document. The base properties are accessible through the concrete type without casting.</p>
+<p>The nine members fall into four functional groups:</p>
+<p>**Page and numbering control:** <code>FirstPageNumber</code> sets the integer from which page numbering starts, useful when a rendered document is one chapter inside a larger publication. <code>NumPagesIncludesPrecedingPages</code> controls whether the total-page-count field counts pages that precede the current section, matching the behavior expected by legal and academic templates.</p>
+<p>**Content, fonts, and layout:** <code>Content</code> exposes a <code>ContentOptions</code> object that governs which document content is included in the output. <code>Fonts</code> provides a <code>FontOptions</code> object for font substitution and embedding rules. <code>PageSetup</code> returns a <code>PageSetupOptions</code> object for paper size, orientation, and margin overrides that take effect at render time without mutating the source document.</p>
+<p>**Limits:** <code>Limits</code> returns a <code>LimitOptions</code> object that caps resource use, such as the maximum number of pages rendered, protecting long-running batch jobs from runaway documents.</p>
+<p>**Progress and diagnostics:** <code>Progress</code> accepts any <code>IProgress&lt;RenderProgress&gt;</code> implementation, enabling real-time progress reporting on the UI thread or a logging sink. <code>WarningCallback</code> accepts an <code>Action&lt;RenderWarning&gt;</code> delegate that fires whenever the renderer encounters a recoverable issue, such as a missing font or an unsupported field code, so the caller can log or surface those conditions without aborting the render.</p>
+<div class="codewrapper"><pre><code class="lang-csharp hljs">using IronWord;
+using IronWord.Rendering;
+
+var doc = WordDocument.FromFile(&quot;report.docx&quot;);
+
+// Concrete options type inherits RenderOptions members
+var pdfOptions = new PdfRenderOptions
+{
+    FirstPageNumber      = 5,
+    NumPagesIncludesPrecedingPages = true,
+    Progress             = new Progress&lt;RenderProgress&gt;(p =&gt; Console.WriteLine(p.PageNumber)),
+    WarningCallback      = w =&gt; Console.WriteLine($&quot;Warning: {w.Message}&quot;)
+};
+
+pdfOptions.Fonts.EmbedAllFonts = true;
+pdfOptions.Limits.MaxPages     = 200;
+
+doc.SaveAsPdf(&quot;output.pdf&quot;, pdfOptions);</code></pre></div>
+<p>For a broader introduction to rendering, see the <a href="https://ironsoftware.com/csharp/word/docs/">IronWord documentation hub</a>, the <a href="https://ironsoftware.com/csharp/word/get-started/">getting started guide</a>, the <a href="https://ironsoftware.com/csharp/word/how-to/export-pdf/">export to PDF how-to</a>, and the <a href="https://ironsoftware.com/csharp/word/how-to/font-options/">font handling how-to</a>.</p>
+  </div>
+  <!-- archetype-N:end -->
+  <h3 id="constructors">Constructors
+  </h3>
+  
+  
+  <a id="IronWord_Rendering_RenderOptions__ctor_" data-uid="IronWord.Rendering.RenderOptions.#ctor*"></a>
+  <h4 id="IronWord_Rendering_RenderOptions__ctor" data-uid="IronWord.Rendering.RenderOptions.#ctor">RenderOptions()</h4>
+  <div class="markdown level1 summary"><p>Creates options with the defaults. A derived class can be passed where <a class="xref" href="IronWord.Rendering.RenderOptions.html">RenderOptions</a> is accepted (layout and page count); only the settings declared here apply.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected RenderOptions()</code></pre>
+  </div>
+  <h3 id="properties">Properties
+  </h3>
+  
+  
+  <a id="IronWord_Rendering_RenderOptions_Content_" data-uid="IronWord.Rendering.RenderOptions.Content*"></a>
+  <h4 id="IronWord_Rendering_RenderOptions_Content" data-uid="IronWord.Rendering.RenderOptions.Content">Content</h4>
+  <div class="markdown level1 summary"><p>Which parts of the document are rendered.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ContentOptions Content { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.ContentOptions.html">ContentOptions</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_RenderOptions_FirstPageNumber_" data-uid="IronWord.Rendering.RenderOptions.FirstPageNumber*"></a>
+  <h4 id="IronWord_Rendering_RenderOptions_FirstPageNumber" data-uid="IronWord.Rendering.RenderOptions.FirstPageNumber">FirstPageNumber</h4>
+  <div class="markdown level1 summary"><p>The number of the first page (Word's &quot;Start at&quot; on the first section), or null for the document's own numbering.
+Every page number shifts by the same amount, sections that restart their numbering included, so PAGE, PAGEREF,
+odd/even pages and the PDF page labels agree; NUMPAGES and SECTIONPAGES keep the real counts unless
+<a class="xref" href="IronWord.Rendering.RenderOptions.html#IronWord_Rendering_RenderOptions_NumPagesIncludesPrecedingPages">NumPagesIncludesPrecedingPages</a> is set. In a mail merge every copy starts at this number.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Nullable&lt;int&gt; FirstPageNumber { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Nullable</span>&lt;<span class="xref">System.Int32</span>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.ArgumentOutOfRangeException</span></td>
+        <td><p>The value is less than 1.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_RenderOptions_Fonts_" data-uid="IronWord.Rendering.RenderOptions.Fonts*"></a>
+  <h4 id="IronWord_Rendering_RenderOptions_Fonts" data-uid="IronWord.Rendering.RenderOptions.Fonts">Fonts</h4>
+  <div class="markdown level1 summary"><p>Font sources and substitution rules.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public FontOptions Fonts { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.FontOptions.html">FontOptions</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_RenderOptions_Limits_" data-uid="IronWord.Rendering.RenderOptions.Limits*"></a>
+  <h4 id="IronWord_Rendering_RenderOptions_Limits" data-uid="IronWord.Rendering.RenderOptions.Limits">Limits</h4>
+  <div class="markdown level1 summary"><p>Safety and resource limits.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public LimitOptions Limits { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.LimitOptions.html">LimitOptions</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_RenderOptions_NumPagesIncludesPrecedingPages_" data-uid="IronWord.Rendering.RenderOptions.NumPagesIncludesPrecedingPages*"></a>
+  <h4 id="IronWord_Rendering_RenderOptions_NumPagesIncludesPrecedingPages" data-uid="IronWord.Rendering.RenderOptions.NumPagesIncludesPrecedingPages">NumPagesIncludesPrecedingPages</h4>
+  <div class="markdown level1 summary"><p>With <a class="xref" href="IronWord.Rendering.RenderOptions.html#IronWord_Rendering_RenderOptions_FirstPageNumber">FirstPageNumber</a>, NUMPAGES also counts the FirstPageNumber - 1 pages before the first page, as when
+the document continues the numbering of a previous one (&quot;Page 50 of 52&quot; for three pages starting at 50; IronPDF's
+DocxPdfRenderOptions.FirstPageNumber behaves so). Default false (Word: &quot;Page 50 of 3&quot;).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool NumPagesIncludesPrecedingPages { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Boolean</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_RenderOptions_PageSetup_" data-uid="IronWord.Rendering.RenderOptions.PageSetup*"></a>
+  <h4 id="IronWord_Rendering_RenderOptions_PageSetup" data-uid="IronWord.Rendering.RenderOptions.PageSetup">PageSetup</h4>
+  <div class="markdown level1 summary"><p>Page size, orientation and margins override (default: as in the document).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PageSetupOptions PageSetup { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.PageSetupOptions.html">PageSetupOptions</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_RenderOptions_Progress_" data-uid="IronWord.Rendering.RenderOptions.Progress*"></a>
+  <h4 id="IronWord_Rendering_RenderOptions_Progress" data-uid="IronWord.Rendering.RenderOptions.Progress">Progress</h4>
+  <div class="markdown level1 summary"><p>Receives progress updates.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IProgress&lt;RenderProgress&gt; Progress { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.IProgress</span>&lt;<a class="xref" href="IronWord.Rendering.RenderProgress.html">RenderProgress</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_RenderOptions_WarningCallback_" data-uid="IronWord.Rendering.RenderOptions.WarningCallback*"></a>
+  <h4 id="IronWord_Rendering_RenderOptions_WarningCallback" data-uid="IronWord.Rendering.RenderOptions.WarningCallback">WarningCallback</h4>
+  <div class="markdown level1 summary"><p>Called for every warning as it is produced (warnings are also returned in the result).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Action&lt;RenderWarning&gt; WarningCallback { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Action</span>&lt;<a class="xref" href="IronWord.Rendering.RenderWarning.html">RenderWarning</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+</article>
+          </div>
+           
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                </ul>
+              </div>
+              <div class="toggle-mode">
+                <div class="icon">
+                  <i aria-hidden="true">☀</i>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="switch-style">
+                  <span class="slider round"></span>
+                </label>
+                <div class="icon">
+                  <i aria-hidden="true">☾</i>
+                </div>
+                <script type="text/javascript" src="../styles/toggle-theme.js"></script>
+              </div>
+          
+                <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>Downloads</h5>
+                <ul class="api-reference-right-sidebar">
+                  <li class="api-reference-right-sidebar__list-item api-reference-right-sidebar__list-item--download-icon">
+                    <a href="https://www.nuget.org/packages/IronWord/" target="_blank" class="api-reference-right-sidebar__link">
+                      Download with NuGet
+                    </a>
+                  </li>
+                  <li class="api-reference-right-sidebar__list-item api-reference-right-sidebar__list-item--key-icon ">
+                    <a href="#trial-license" target="_blank" class="api-reference-right-sidebar__link">Start for Free</a>
+                  </li>
+                </ul>
+                <h5>In This Article</h5>
+                <div></div>
+                </nav>
+          
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+            <div style='text-align:center'><a class='nuget-cta' href='https://www.nuget.org/packages/IronWord' target='_blank'><i class='nuget-icon'></i> Install with NuGet</a></div>
+            
+          </div>
+        </div>
+      </footer>    </div>
+    
+    <script type="text/javascript" src="../styles/docfx.vendor.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+    <script type="text/javascript" src="../styles/iron.js"></script>
+  </body>
+</html>
