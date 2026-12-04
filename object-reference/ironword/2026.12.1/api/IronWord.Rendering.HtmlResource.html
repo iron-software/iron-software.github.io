@@ -1,0 +1,318 @@
+﻿<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html lang='en'>
+  
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <!-- archetype-N alt meta variants -->
+    <!--
+      v1 (algorithm) title:       HtmlResource Class - IronWord C# API Reference
+      v2 (human)     title:       HtmlResource: Access HTML Export Assets in C#
+      v1 (algorithm) description: Access images, fonts, and stylesheets from IronWord HTML export in C# via HtmlResource: Data bytes, MimeType, and SuggestedName properties.
+      v2 (human)     description: Use IronWord's HtmlResource class in C# to read exported asset bytes, MIME types, and suggested filenames from a Word-to-HTML conversion.
+    -->
+    <!-- /archetype-N alt meta variants -->
+    <title>HtmlResource Class | IronWord C# API Reference</title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="HtmlResource Class | IronWord C# API Reference">
+    <meta name="description" content="Reference for IronWord's HtmlResource class in C#: retrieve raw bytes, MIME type, and filename hint for each HTML export asset.">
+    <meta name="generator" content="docfx 2.59.4.0">
+    
+    <link rel="shortcut icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../styles/docfx.vendor.css">
+    <link rel="stylesheet" href="../styles/docfx.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="https://ironsoftware.com/front/fonts/fontawesome/subset/css/all.min.css">
+        <link rel="canonical" href="https://ironsoftware.com/word/csharp/object-reference/api/IronWord.Rendering.HtmlResource.html">
+    <script src="https://ironpdf.com/front/js/jquery.min.js"></script>
+    <meta property="docfx:navrel" content="../toc.html">
+    <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+      <script type="application/ld+json" data-archetype-n="1" data-treatment="mid" data-sub-variant="class">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "HtmlResource Class | IronWord C# API Reference",
+    "name": "HtmlResource class | IronWord C# API",
+    "url": "https://ironsoftware.com/csharp/word/object-reference/api/IronWord.Rendering.HtmlResource.html",
+    "abstract": "Accessing embedded assets produced during Word-to-HTML export is handled through HtmlResource in IronWord's C# API. Each instance exposes Data as a byte array, MimeType as an IANA content-type string, and SuggestedName as a filename hint, giving the caller full control over where and how images, fonts, and stylesheets are stored or served.",
+    "description": "Reference for IronWord's HtmlResource class in C#: retrieve raw bytes, MIME type, and filename hint for each HTML export asset.",
+    "inLanguage": "en-US",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "IronWord",
+      "url": "https://ironsoftware.com/csharp/word/"
+    },
+    "hasPart": [
+      {
+        "@type": "SoftwareSourceCode",
+        "programmingLanguage": "C#",
+        "codeSampleType": "code snippet",
+        "text": "using IronWord;\n\nvar doc = new WordDocument(\"report.docx\");\nforeach (HtmlResource resource in doc.ExportToHtml().Resources)\n{\n    File.WriteAllBytes(resource.SuggestedName, resource.Data);\n    Console.WriteLine($\"{resource.SuggestedName}: {resource.MimeType}\");\n}"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Where does HtmlResource live in the IronWord API?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "HtmlResource is a class in the IronWord.Rendering namespace, shipped in IronWord.dll. It derives from Object and is returned as part of the resource collection produced by IronWord's HTML exporter."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you save HTML export assets to disk in C#?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Iterate the HtmlResource objects returned by the HTML export call, then pass each resource's Data property to File.WriteAllBytes using SuggestedName as the file path. Check MimeType to filter or categorize assets before writing."
+        }
+      }
+    ]
+  }
+]
+    </script>
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+        
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              
+              <a class="navbar-brand" href="../api/">
+                <img id="logo" class="svg" src="../logo.svg" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search the API..." autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+        
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+        
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first="First" data-prev="Previous" data-next="Next" data-last="Last"></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+        
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="IronWord.Rendering.HtmlResource">
+  
+  
+  <h1 id="IronWord_Rendering_HtmlResource" data-uid="IronWord.Rendering.HtmlResource" class="text-break">Class HtmlResource
+  </h1>
+  <div class="markdown level0 summary"><p>A resource (image, font, stylesheet) produced by the HTML exporter.</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><span class="xref">System.Object</span></div>
+    <div class="level1"><span class="xref">HtmlResource</span></div>
+  </div>
+  <h6><strong>Namespace</strong>: <a class="xref" href="IronWord.Rendering.html">IronWord.Rendering</a></h6>
+  <h6><strong>Assembly</strong>: IronWord.dll</h6>
+  <h5 id="IronWord_Rendering_HtmlResource_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class HtmlResource : Object</code></pre>
+  </div>
+    <!-- archetype-N:start HtmlResource treatment=mid sub_variant=class -->
+  <div class="archetype-n-overview" data-treatment="mid" data-sub-variant="class">
+<p>When IronWord exports a Word document to HTML, each embedded asset (image, font, or stylesheet) surfaces as an <code>HtmlResource</code> record carrying everything needed to save or serve that asset independently. Rather than writing resources directly to disk, the exporter hands back a collection of <code>HtmlResource</code> objects so the calling code decides where and how each asset lands, whether that is a file system, a database, or an HTTP response.</p>
+<p>Three read-only properties cover the full picture of each resource. <code>Data</code> exposes the raw bytes of the asset as a <code>byte[]</code>, ready to write to a stream or pass to any storage API. <code>MimeType</code> returns the IANA content type string, such as <code>&quot;image/png&quot;</code> or <code>&quot;text/css&quot;</code>, which is exactly what an HTTP response header or a <code>&lt;link&gt;</code> tag needs. <code>SuggestedName</code> provides a filename hint generated by the exporter, useful as a default path when writing to disk or as a key when building an in-memory asset map.</p>
+<div class="codewrapper"><pre><code class="lang-csharp hljs">using IronWord;
+
+var doc = new WordDocument(&quot;report.docx&quot;);
+foreach (HtmlResource resource in doc.ExportToHtml().Resources)
+{
+    File.WriteAllBytes(resource.SuggestedName, resource.Data);
+    Console.WriteLine($&quot;{resource.SuggestedName}: {resource.MimeType}&quot;);
+}</code></pre></div>
+<p>Because <code>HtmlResource</code> is a plain data record with no mutable state, the same instance can be inspected, cached, and written multiple times without side effects. See the <a href="https://ironsoftware.com/csharp/word/docs/">IronWord documentation</a> for the full HTML export workflow, and the <a href="https://ironsoftware.com/csharp/word/how-to/export-word-to-html/">export to HTML how-to</a> for end-to-end examples.</p>
+  </div>
+  <!-- archetype-N:end -->
+  <h3 id="properties">Properties
+  </h3>
+  
+  
+  <a id="IronWord_Rendering_HtmlResource_Data_" data-uid="IronWord.Rendering.HtmlResource.Data*"></a>
+  <h4 id="IronWord_Rendering_HtmlResource_Data" data-uid="IronWord.Rendering.HtmlResource.Data">Data</h4>
+  <div class="markdown level1 summary"><p>The bytes.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public byte[] Data { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Byte</span>[]</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_HtmlResource_MimeType_" data-uid="IronWord.Rendering.HtmlResource.MimeType*"></a>
+  <h4 id="IronWord_Rendering_HtmlResource_MimeType" data-uid="IronWord.Rendering.HtmlResource.MimeType">MimeType</h4>
+  <div class="markdown level1 summary"><p>MIME type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string MimeType { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.String</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_HtmlResource_SuggestedName_" data-uid="IronWord.Rendering.HtmlResource.SuggestedName*"></a>
+  <h4 id="IronWord_Rendering_HtmlResource_SuggestedName" data-uid="IronWord.Rendering.HtmlResource.SuggestedName">SuggestedName</h4>
+  <div class="markdown level1 summary"><p>Suggested file name (unique within the export).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string SuggestedName { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.String</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+</article>
+          </div>
+           
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                </ul>
+              </div>
+              <div class="toggle-mode">
+                <div class="icon">
+                  <i aria-hidden="true">☀</i>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="switch-style">
+                  <span class="slider round"></span>
+                </label>
+                <div class="icon">
+                  <i aria-hidden="true">☾</i>
+                </div>
+                <script type="text/javascript" src="../styles/toggle-theme.js"></script>
+              </div>
+          
+                <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>Downloads</h5>
+                <ul class="api-reference-right-sidebar">
+                  <li class="api-reference-right-sidebar__list-item api-reference-right-sidebar__list-item--download-icon">
+                    <a href="https://www.nuget.org/packages/IronWord/" target="_blank" class="api-reference-right-sidebar__link">
+                      Download with NuGet
+                    </a>
+                  </li>
+                  <li class="api-reference-right-sidebar__list-item api-reference-right-sidebar__list-item--key-icon ">
+                    <a href="#trial-license" target="_blank" class="api-reference-right-sidebar__link">Start for Free</a>
+                  </li>
+                </ul>
+                <h5>In This Article</h5>
+                <div></div>
+                </nav>
+          
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+            <div style='text-align:center'><a class='nuget-cta' href='https://www.nuget.org/packages/IronWord' target='_blank'><i class='nuget-icon'></i> Install with NuGet</a></div>
+            
+          </div>
+        </div>
+      </footer>    </div>
+    
+    <script type="text/javascript" src="../styles/docfx.vendor.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+    <script type="text/javascript" src="../styles/iron.js"></script>
+  </body>
+</html>

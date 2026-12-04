@@ -1,0 +1,798 @@
+﻿<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html lang='en'>
+  
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <!-- archetype-N alt meta variants -->
+    <!--
+      v1 (algorithm) title:       InkAnnotation Class - IronPDF C# API Reference
+      v2 (human)     title:       InkAnnotation: Freehand Ink Annotations in C#
+      v1 (algorithm) description: Add freehand ink annotations to PDFs in C# with IronPDF InkAnnotation. Define strokes as PointF lists, set color and width, then add to Annotations.
+      v2 (human)     description: Draw signatures and freehand marks on PDF pages in C# using IronPDF's InkAnnotation class, with multi-stroke support, color, and stroke-width control.
+    -->
+    <!-- /archetype-N alt meta variants -->
+    <title>InkAnnotation Class | IronPDF C# API Reference</title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="InkAnnotation Class | IronPDF C# API Reference">
+    <meta name="description" content="Reference for IronPDF InkAnnotation in C#: create freehand ink annotations from PointF strokes, control color and width, and add them to any PDF page.">
+    <meta name="generator" content="docfx 2.59.4.0">
+    
+    <link rel="shortcut icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../styles/docfx.vendor.css">
+    <link rel="stylesheet" href="../styles/docfx.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="https://ironsoftware.com/front/fonts/fontawesome/subset/css/all.min.css">
+        <link rel="canonical" href="https://ironpdf.com/object-reference/api/IronPdf.Annotations.InkAnnotation.html">
+    <script src="https://ironpdf.com/front/js/jquery.min.js"></script>
+    <meta property="docfx:navrel" content="../toc.html">
+    <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+      <script type="application/ld+json" data-archetype-n="1" data-treatment="full" data-sub-variant="class">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "InkAnnotation Class | IronPDF C# API Reference",
+    "name": "InkAnnotation class | IronPDF C# API",
+    "url": "https://ironpdf.com/object-reference/api/IronPdf.Annotations.InkAnnotation.html",
+    "abstract": "When a C# application needs to embed a freehand signature or hand-drawn mark in a PDF, InkAnnotation in the IronPdf.Annotations namespace provides the right handle. Construct it with a page index, a list of PointF stroke paths, an optional Color, and an optional strokeWidth, then add it to the document's Annotations collection. Properties such as Color, StrokeWidth, Hidden, Contents, and Title can be adjusted after construction. The read-only Strokes property preserves the original path data, and ToString returns a diagnostic summary.",
+    "description": "Reference for IronPDF InkAnnotation in C#: create freehand ink annotations from PointF strokes, control color and width, and add them to any PDF page.",
+    "inLanguage": "en-US",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "IronPDF",
+      "url": "https://ironpdf.com/"
+    },
+    "hasPart": [
+      {
+        "@type": "SoftwareSourceCode",
+        "programmingLanguage": "C#",
+        "codeSampleType": "code snippet",
+        "text": "InkAnnotation(int pageIndex, IReadOnlyList<IReadOnlyList<PointF>> strokes, Color color = null, float strokeWidth = 1F, bool hidden = false)"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "programmingLanguage": "C#",
+        "codeSampleType": "code snippet",
+        "text": "using IronPdf;\nusing IronPdf.Annotations;\nusing System.Collections.Generic;\nusing System.Drawing;\n\nusing var pdf = PdfDocument.FromFile(\"contract.pdf\");\n\nvar strokes = new List<List<PointF>>\n{\n    new() { new PointF(80, 120), new PointF(110, 160), new PointF(140, 120) },\n    new() { new PointF(150, 130), new PointF(170, 155) }\n};\n\nvar ink = new InkAnnotation(\n    pageIndex: 0,\n    strokes: strokes,\n    color: Color.DarkBlue,\n    strokeWidth: 2.5f);\n\nink.Title    = \"Signer\";\nink.Contents = \"Approved 2024-07-01\";\n\npdf.Annotations.Add(ink);\npdf.SaveAs(\"contract-signed.pdf\");"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Where does InkAnnotation live in the IronPDF API?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "InkAnnotation is a class in the IronPdf.Annotations namespace, shipped in IronPdf.dll. It derives from PdfClientAccessor and sits alongside TextAnnotation and LinkAnnotation in the annotation layer."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you add a freehand ink annotation to a PDF page in C#?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Construct an InkAnnotation with a zero-based pageIndex and a list of PointF stroke lists, optionally supplying a Color and strokeWidth. Then call pdf.Annotations.Add(ink) and save the document. The Strokes property holds the path data for later inspection."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can one InkAnnotation represent a multi-stroke signature?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The strokes parameter accepts an IReadOnlyList<IReadOnlyList<PointF>>, so each inner list is one pen-down-to-pen-up path. Passing multiple inner lists lets a single InkAnnotation capture a complete cursive signature drawn in separate strokes."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you hide an ink annotation without removing it from the PDF?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Set the Hidden property to true, either in the constructor or after construction. The annotation is stored in the PDF's annotation array but is not rendered visibly, making it available for programmatic processing without appearing to end users."
+        }
+      }
+    ]
+  }
+]
+    </script>
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+        
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              
+              <a class="navbar-brand" href="../api/">
+                <img id="logo" class="svg" src="../logo.svg" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search the API..." autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+        
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+        
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first="First" data-prev="Previous" data-next="Next" data-last="Last"></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+        
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="IronPdf.Annotations.InkAnnotation">
+  
+  
+  <h1 id="IronPdf_Annotations_InkAnnotation" data-uid="IronPdf.Annotations.InkAnnotation" class="text-break">Class InkAnnotation
+  </h1>
+  <div class="markdown level0 summary"><p>Creates a freehand ink annotation (for example a signature or a hand-drawn mark) from one
+or more strokes, and lets it participate in <a class="xref" href="IronPdf.PdfDocument.html#IronPdf_PdfDocument_Annotations">Annotations</a> alongside
+<a class="xref" href="IronPdf.Annotations.TextAnnotation.html">TextAnnotation</a> and <a class="xref" href="IronPdf.Annotations.LinkAnnotation.html">LinkAnnotation</a>.</p>
+<pre><code>var strokes = new List&lt;List&lt;PointF>>
+{
+    new() { new PointF(100, 100), new PointF(120, 140), new PointF(140, 100) }
+};
+var ink = new InkAnnotation(pageIndex: 0, strokes, color: Color.Blue, strokeWidth: 2.0f);
+pdf.Annotations.Add(ink);</code></pre><p>See: https://ironpdf.com/how-to/pdf-annotations/</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><span class="xref">System.Object</span></div>
+    <div class="level1"><a class="xref" href="IronPdf.PdfClientAccessor.html">PdfClientAccessor</a></div>
+    <div class="level2"><span class="xref">InkAnnotation</span></div>
+  </div>
+  <div classs="implements">
+    <h5>Implements</h5>
+    <div><a class="xref" href="IronPdf.Annotations.IAnnotation.html">IAnnotation</a></div>
+  </div>
+  <h6><strong>Namespace</strong>: <a class="xref" href="IronPdf.Annotations.html">IronPdf.Annotations</a></h6>
+  <h6><strong>Assembly</strong>: IronPdf.dll</h6>
+  <h5 id="IronPdf_Annotations_InkAnnotation_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class InkAnnotation : PdfClientAccessor, IAnnotation</code></pre>
+  </div>
+    <!-- archetype-N:start InkAnnotation treatment=full sub_variant=class -->
+  <div class="archetype-n-overview" data-treatment="full" data-sub-variant="class">
+<p>Capturing a freehand signature or hand-drawn mark on a PDF page is what <code>InkAnnotation</code> is built for. Construct one with a list of strokes, each stroke being a sequence of <code>PointF</code> points, and IronPDF renders the connected path directly onto the target page. The result participates in the same annotation layer as <a href="https://ironpdf.com/how-to/pdf-annotations/"><code>TextAnnotation</code></a> and <code>LinkAnnotation</code>, so it can be enumerated, modified, or removed through the document's <code>Annotations</code> collection.</p>
+<p>The constructor signature is:</p>
+<div class="codewrapper"><pre><code class="lang-csharp hljs">InkAnnotation(int pageIndex, IReadOnlyList&lt;IReadOnlyList&lt;PointF&gt;&gt; strokes, Color color = null, float strokeWidth = 1F, bool hidden = false)</code></pre></div>
+<p><code>strokes</code> is the core data: a read-only list of paths, where each path is itself a read-only list of <code>PointF</code> values in page-space coordinates. After construction the <code>Strokes</code> property exposes the same data for inspection. <code>Color</code> and <code>StrokeWidth</code> control the visual appearance and can be reassigned after construction. Setting <code>Hidden</code> to <code>true</code> embeds the annotation in the file without displaying it, which is useful for programmatic workflows that mark a document internally before a later processing step reveals it.</p>
+<p>The remaining properties mirror the common annotation contract. <code>PageIndex</code> identifies the zero-based page. <code>Rectangle</code>, <code>X</code>, <code>Y</code>, <code>Width</code>, and <code>Height</code> describe the bounding box that PDF viewers use for hit-testing and display. <code>Contents</code> stores a plain-text note attached to the annotation, and <code>Title</code> holds the author label shown in annotation panels. <code>AnnotationIndex</code> reflects the position of this annotation within the page's annotation array once it has been added to the document. <code>ToString()</code> returns a human-readable summary useful for logging and debugging.</p>
+<p>A typical signature-capture workflow builds one or more strokes from pointer or touch input, constructs an <code>InkAnnotation</code>, and appends it to the rendered PDF:</p>
+<div class="codewrapper"><pre><code class="lang-csharp hljs">using IronPdf;
+using IronPdf.Annotations;
+using System.Collections.Generic;
+using System.Drawing;
+
+using var pdf = PdfDocument.FromFile(&quot;contract.pdf&quot;);
+
+var strokes = new List&lt;List&lt;PointF&gt;&gt;
+{
+    new() { new PointF(80, 120), new PointF(110, 160), new PointF(140, 120) },
+    new() { new PointF(150, 130), new PointF(170, 155) }
+};
+
+var ink = new InkAnnotation(
+    pageIndex: 0,
+    strokes: strokes,
+    color: Color.DarkBlue,
+    strokeWidth: 2.5f);
+
+ink.Title    = &quot;Signer&quot;;
+ink.Contents = &quot;Approved 2024-07-01&quot;;
+
+pdf.Annotations.Add(ink);
+pdf.SaveAs(&quot;contract-signed.pdf&quot;);</code></pre></div>
+<p>Multiple strokes let a single <code>InkAnnotation</code> represent a complete cursive signature drawn in separate pen lifts, rather than requiring one annotation per stroke. For guidance on listing, editing, and removing annotations see the <a href="https://ironpdf.com/how-to/pdf-annotations/">PDF annotations how-to</a>, and for broader rendering options visit the <a href="https://ironpdf.com/docs/">IronPDF documentation hub</a>.</p>
+  </div>
+  <!-- archetype-N:end -->
+  <h3 id="constructors">Constructors
+  </h3>
+  
+  
+  <a id="IronPdf_Annotations_InkAnnotation__ctor_" data-uid="IronPdf.Annotations.InkAnnotation.#ctor*"></a>
+  <h4 id="IronPdf_Annotations_InkAnnotation__ctor_System_Int32_System_Collections_Generic_IReadOnlyList_System_Collections_Generic_IReadOnlyList_IronSoftware_Drawing_PointF___IronSoftware_Drawing_Color_System_Single_System_Boolean_" data-uid="IronPdf.Annotations.InkAnnotation.#ctor(System.Int32,System.Collections.Generic.IReadOnlyList{System.Collections.Generic.IReadOnlyList{IronSoftware.Drawing.PointF}},IronSoftware.Drawing.Color,System.Single,System.Boolean)">InkAnnotation(Int32, IReadOnlyList&lt;IReadOnlyList&lt;PointF&gt;&gt;, Color, Single, Boolean)</h4>
+  <div class="markdown level1 summary"><p>Creates an ink annotation on the specified page from one or more strokes.
+The annotation must be added to the document via <a class="xref" href="IronPdf.PdfDocument.html#IronPdf_PdfDocument_Annotations">Annotations</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public InkAnnotation(int pageIndex, IReadOnlyList&lt;IReadOnlyList&lt;PointF&gt;&gt; strokes, Color color = null, float strokeWidth = 1F, bool hidden = false)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Int32</span></td>
+        <td><span class="parametername">pageIndex</span></td>
+        <td><p>Zero-based index of the page where the ink annotation is placed.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.Collections.Generic.IReadOnlyList</span>&lt;<span class="xref">System.Collections.Generic.IReadOnlyList</span>&lt;<span class="xref">IronSoftware.Drawing.PointF</span>&gt;&gt;</td>
+        <td><span class="parametername">strokes</span></td>
+        <td><p>One or more strokes, each a list of points, in page user-space coordinates.
+The points are copied, so changing these lists afterwards does not change the annotation.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">IronSoftware.Drawing.Color</span></td>
+        <td><span class="parametername">color</span></td>
+        <td><p>Stroke color; the alpha channel controls opacity. Pass <code>null</code> for the default color.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.Single</span></td>
+        <td><span class="parametername">strokeWidth</span></td>
+        <td><p>Stroke width in user-space units. Defaults to 1.0. Values less than or equal to 0
+are drawn as 1.0.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.Boolean</span></td>
+        <td><span class="parametername">hidden</span></td>
+        <td><p>Whether the annotation is hidden. Defaults to <code>false</code>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.ArgumentNullException</span></td>
+        <td><p><code data-dev-comment-type="paramref" class="paramref">strokes</code> is <code>null</code>.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.ArgumentException</span></td>
+        <td><p><code data-dev-comment-type="paramref" class="paramref">strokes</code> is empty, contains a <code>null</code> or empty stroke,
+or has a coordinate that is NaN, infinite, or beyond +/-1,000,000,000.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.ArgumentOutOfRangeException</span></td>
+        <td><p><code data-dev-comment-type="paramref" class="paramref">strokeWidth</code> is NaN or greater than 1,000,000,000.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="properties">Properties
+  </h3>
+  
+  
+  <a id="IronPdf_Annotations_InkAnnotation_AnnotationIndex_" data-uid="IronPdf.Annotations.InkAnnotation.AnnotationIndex*"></a>
+  <h4 id="IronPdf_Annotations_InkAnnotation_AnnotationIndex" data-uid="IronPdf.Annotations.InkAnnotation.AnnotationIndex">AnnotationIndex</h4>
+  <div class="markdown level1 summary"><p>Annotation index (of a given page)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int AnnotationIndex { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Int32</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_Annotations_InkAnnotation_Color_" data-uid="IronPdf.Annotations.InkAnnotation.Color*"></a>
+  <h4 id="IronPdf_Annotations_InkAnnotation_Color" data-uid="IronPdf.Annotations.InkAnnotation.Color">Color</h4>
+  <div class="markdown level1 summary"><p>Stroke color. The alpha channel controls opacity. Read back from an existing document as
+the color its first stroke is drawn with. Applied only when the annotation is added;
+setting it afterwards is not written to the PDF (see class remarks).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Color Color { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">IronSoftware.Drawing.Color</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_Annotations_InkAnnotation_Contents_" data-uid="IronPdf.Annotations.InkAnnotation.Contents*"></a>
+  <h4 id="IronPdf_Annotations_InkAnnotation_Contents" data-uid="IronPdf.Annotations.InkAnnotation.Contents">Contents</h4>
+  <div class="markdown level1 summary"><p>Stored for <a class="xref" href="IronPdf.Annotations.IAnnotation.html">IAnnotation</a> compatibility only: it is not written to the PDF,
+either when the annotation is added or afterwards (see class remarks).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Contents { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.String</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_Annotations_InkAnnotation_Height_" data-uid="IronPdf.Annotations.InkAnnotation.Height*"></a>
+  <h4 id="IronPdf_Annotations_InkAnnotation_Height" data-uid="IronPdf.Annotations.InkAnnotation.Height">Height</h4>
+  <div class="markdown level1 summary"><p>Height of the annotation's bounding rectangle (see class remarks).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int Height { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Int32</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_Annotations_InkAnnotation_Hidden_" data-uid="IronPdf.Annotations.InkAnnotation.Hidden*"></a>
+  <h4 id="IronPdf_Annotations_InkAnnotation_Hidden" data-uid="IronPdf.Annotations.InkAnnotation.Hidden">Hidden</h4>
+  <div class="markdown level1 summary"><p>Whether the ink annotation is hidden from users. Applied only when the annotation is
+added; setting it afterwards is not written to the PDF (see class remarks). Reads
+<code>true</code> only when the annotation's Hidden flag is set: a print-only annotation
+(NoView flag without Hidden) reads <code>false</code>, so re-adding it keeps it printing.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Hidden { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Boolean</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_Annotations_InkAnnotation_PageIndex_" data-uid="IronPdf.Annotations.InkAnnotation.PageIndex*"></a>
+  <h4 id="IronPdf_Annotations_InkAnnotation_PageIndex" data-uid="IronPdf.Annotations.InkAnnotation.PageIndex">PageIndex</h4>
+  <div class="markdown level1 summary"><p>Gets or sets the zero-based page index where this ink annotation is placed.
+Page 1 = index 0, Page 2 = index 1, etc. (default: 0 - first page).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int PageIndex { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Int32</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_Annotations_InkAnnotation_Rectangle_" data-uid="IronPdf.Annotations.InkAnnotation.Rectangle*"></a>
+  <h4 id="IronPdf_Annotations_InkAnnotation_Rectangle" data-uid="IronPdf.Annotations.InkAnnotation.Rectangle">Rectangle</h4>
+  <div class="markdown level1 summary"><p>Position and size of the annotation's bounding rectangle, computed from the strokes and
+read back when the annotation is added to a document (see class remarks).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Rectangle Rectangle { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">IronSoftware.Drawing.Rectangle</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_Annotations_InkAnnotation_Strokes_" data-uid="IronPdf.Annotations.InkAnnotation.Strokes*"></a>
+  <h4 id="IronPdf_Annotations_InkAnnotation_Strokes" data-uid="IronPdf.Annotations.InkAnnotation.Strokes">Strokes</h4>
+  <div class="markdown level1 summary"><p>The strokes that make up this ink annotation, as read-only lists. Set at construction; not
+editable in place after the annotation has been added (see remarks on the class).</p>
+<p>For an annotation loaded from an existing document, the strokes are read when
+<a class="xref" href="IronPdf.PdfDocument.html#IronPdf_PdfDocument_Annotations">Annotations</a> is built, so later changes to the document (for example
+removing a page) do not change what this property returns.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;IReadOnlyList&lt;PointF&gt;&gt; Strokes { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Collections.Generic.IReadOnlyList</span>&lt;<span class="xref">System.Collections.Generic.IReadOnlyList</span>&lt;<span class="xref">IronSoftware.Drawing.PointF</span>&gt;&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.InvalidOperationException</span></td>
+        <td><p>The annotation was loaded from an existing document and
+its strokes could not be read.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_Annotations_InkAnnotation_StrokeWidth_" data-uid="IronPdf.Annotations.InkAnnotation.StrokeWidth*"></a>
+  <h4 id="IronPdf_Annotations_InkAnnotation_StrokeWidth" data-uid="IronPdf.Annotations.InkAnnotation.StrokeWidth">StrokeWidth</h4>
+  <div class="markdown level1 summary"><p>Stroke width in user-space units, applied when the annotation is added.
+Write-only: reads back as <code>-1</code> for an annotation loaded from an existing
+document, since the underlying API does not expose it. See class remarks.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float StrokeWidth { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Single</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.ArgumentOutOfRangeException</span></td>
+        <td><p>The value is NaN or greater than 1,000,000,000.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_Annotations_InkAnnotation_Title_" data-uid="IronPdf.Annotations.InkAnnotation.Title*"></a>
+  <h4 id="IronPdf_Annotations_InkAnnotation_Title" data-uid="IronPdf.Annotations.InkAnnotation.Title">Title</h4>
+  <div class="markdown level1 summary"><p>Stored for <a class="xref" href="IronPdf.Annotations.IAnnotation.html">IAnnotation</a> compatibility only: it is not written to the PDF,
+either when the annotation is added or afterwards (see class remarks).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Title { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.String</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_Annotations_InkAnnotation_Width_" data-uid="IronPdf.Annotations.InkAnnotation.Width*"></a>
+  <h4 id="IronPdf_Annotations_InkAnnotation_Width" data-uid="IronPdf.Annotations.InkAnnotation.Width">Width</h4>
+  <div class="markdown level1 summary"><p>Width of the annotation's bounding rectangle (see class remarks).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int Width { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Int32</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_Annotations_InkAnnotation_X_" data-uid="IronPdf.Annotations.InkAnnotation.X*"></a>
+  <h4 id="IronPdf_Annotations_InkAnnotation_X" data-uid="IronPdf.Annotations.InkAnnotation.X">X</h4>
+  <div class="markdown level1 summary"><p>Horizontal X position of the annotation's bounding rectangle (see class remarks).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int X { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Int32</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_Annotations_InkAnnotation_Y_" data-uid="IronPdf.Annotations.InkAnnotation.Y*"></a>
+  <h4 id="IronPdf_Annotations_InkAnnotation_Y" data-uid="IronPdf.Annotations.InkAnnotation.Y">Y</h4>
+  <div class="markdown level1 summary"><p>Vertical Y position of the annotation's bounding rectangle (see class remarks).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int Y { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Int32</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="methods">Methods
+  </h3>
+  
+  
+  <a id="IronPdf_Annotations_InkAnnotation_ToString_" data-uid="IronPdf.Annotations.InkAnnotation.ToString*"></a>
+  <h4 id="IronPdf_Annotations_InkAnnotation_ToString" data-uid="IronPdf.Annotations.InkAnnotation.ToString">ToString()</h4>
+  <div class="markdown level1 summary"><p>Returns a <span class="xref">System.String</span> that represents this ink annotation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override string ToString()</code></pre>
+  </div>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.String</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="implements">Implements</h3>
+  <div>
+      <a class="xref" href="IronPdf.Annotations.IAnnotation.html">IAnnotation</a>
+  </div>
+  
+  
+</article>
+          </div>
+           
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                </ul>
+              </div>
+              <div class="toggle-mode">
+                <div class="icon">
+                  <i aria-hidden="true">☀</i>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="switch-style">
+                  <span class="slider round"></span>
+                </label>
+                <div class="icon">
+                  <i aria-hidden="true">☾</i>
+                </div>
+                <script type="text/javascript" src="../styles/toggle-theme.js"></script>
+              </div>
+          
+                <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>Downloads</h5>
+                <ul class="api-reference-right-sidebar">
+                  <li class="api-reference-right-sidebar__list-item api-reference-right-sidebar__list-item--download-icon">
+                    <a href="https://www.nuget.org/packages/IronPdf/" target="_blank" class="api-reference-right-sidebar__link">
+                      Download with Nuget
+                    </a>
+                  </li>
+                  <li class="api-reference-right-sidebar__list-item api-reference-right-sidebar__list-item--key-icon ">
+                    <a href="#trial-license" target="_blank" class="api-reference-right-sidebar__link">Start for Free</a>
+                  </li>
+                </ul>
+                <h5>In This Article</h5>
+                <div></div>
+                </nav>
+          
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+            <div style='text-align:center'><a class='nuget-cta' href='https://www.nuget.org/packages/IronPdf' target='_blank'><i class='nuget-icon'></i> Install with Nuget</a></div>
+            
+          </div>
+        </div>
+      </footer>    </div>
+    
+    <script type="text/javascript" src="../styles/docfx.vendor.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+    <script type="text/javascript" src="../styles/iron.js"></script>
+  </body>
+</html>

@@ -1,0 +1,474 @@
+﻿<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html lang='en'>
+  
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <!-- archetype-N alt meta variants -->
+    <!--
+      v1 (algorithm) title:       LayoutPage Class - IronWord C# API Reference
+      v2 (human)     title:       LayoutPage: Inspect Rendered Pages in C#
+      v1 (algorithm) description: Use the IronWord LayoutPage class in C# to read page dimensions, page number, section index, plain text, and laid-out lines from a rendered Word document.
+      v2 (human)     description: Inspect rendered Word pages in C# with IronWord LayoutPage: access width, height, page number, section, text, lines, and blank-page detection.
+    -->
+    <!-- /archetype-N alt meta variants -->
+    <title>LayoutPage Class | IronWord C# API Reference</title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="LayoutPage Class | IronWord C# API Reference">
+    <meta name="description" content="Reference for IronWord LayoutPage in C#: read Width, Height, PageNumber, SectionIndex, Text, Lines, and IsBlank from each rendered document page.">
+    <meta name="generator" content="docfx 2.59.4.0">
+    
+    <link rel="shortcut icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../styles/docfx.vendor.css">
+    <link rel="stylesheet" href="../styles/docfx.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="https://ironsoftware.com/front/fonts/fontawesome/subset/css/all.min.css">
+        <link rel="canonical" href="https://ironsoftware.com/word/csharp/object-reference/api/IronWord.Rendering.LayoutPage.html">
+    <script src="https://ironpdf.com/front/js/jquery.min.js"></script>
+    <meta property="docfx:navrel" content="../toc.html">
+    <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+      <script type="application/ld+json" data-archetype-n="1" data-treatment="full" data-sub-variant="class">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "LayoutPage Class | IronWord C# API Reference",
+    "name": "LayoutPage class | IronWord C# API",
+    "url": "https://ironsoftware.com/csharp/word/object-reference/api/IronWord.Rendering.LayoutPage.html",
+    "abstract": "After IronWord renders a Word document, each physical page is captured as a LayoutPage object in the IronWord.Rendering namespace. Its eight read-only properties cover page geometry (Width, Height), position in the document (Index, PageNumber, SectionIndex), and content (Text, Lines, IsBlank). Iterating the collection returned by the rendering pipeline lets you extract text per page, detect blank pages, and map content to document sections.",
+    "description": "Reference for IronWord LayoutPage in C#: read Width, Height, PageNumber, SectionIndex, Text, Lines, and IsBlank from each rendered document page.",
+    "inLanguage": "en-US",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "IronWord",
+      "url": "https://ironsoftware.com/csharp/word/"
+    },
+    "hasPart": [
+      {
+        "@type": "SoftwareSourceCode",
+        "programmingLanguage": "C#",
+        "codeSampleType": "code snippet",
+        "text": "using IronWord;\nusing IronWord.Rendering;\n\nusing var doc = new WordDocument(\"report.docx\");\nIReadOnlyList<LayoutPage> pages = doc.ToLayoutPages();\n\nforeach (LayoutPage page in pages)\n{\n    if (page.IsBlank) continue;\n\n    Console.WriteLine($\"Page {page.PageNumber} (section {page.SectionIndex}): \"\n                    + $\"{page.Width:F1} x {page.Height:F1} pt, \"\n                    + $\"{page.Lines.Count} lines\");\n    Console.WriteLine(page.Text);\n}"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Where does LayoutPage live in the IronWord API?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "LayoutPage is a class in the IronWord.Rendering namespace, shipped in IronWord.dll. It derives from Object and is produced by the IronWord rendering pipeline, which returns a collection of LayoutPage instances when a WordDocument is laid out."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you get the text from a specific page of a Word document in C#?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Render the WordDocument to obtain a collection of LayoutPage objects, then read the Text property on the page you need. For line-by-line access, iterate the Lines property, which is an IReadOnlyList<LayoutLine>."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you detect blank pages in an IronWord document?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Check the IsBlank property on each LayoutPage. It returns true when the page contains no visible content, making it straightforward to skip cover pages, intentional blank pages, or section-break padding pages during text extraction or analysis."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between Index and PageNumber on LayoutPage?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Index is the zero-based position of the page in the full rendered page sequence. PageNumber is the one-based number as it would appear in a printed document footer. Use Index for list access and PageNumber when displaying or logging human-readable page references."
+        }
+      }
+    ]
+  }
+]
+    </script>
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+        
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              
+              <a class="navbar-brand" href="../api/">
+                <img id="logo" class="svg" src="../logo.svg" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search the API..." autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+        
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+        
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first="First" data-prev="Previous" data-next="Next" data-last="Last"></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+        
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="IronWord.Rendering.LayoutPage">
+  
+  
+  <h1 id="IronWord_Rendering_LayoutPage" data-uid="IronWord.Rendering.LayoutPage" class="text-break">Class LayoutPage
+  </h1>
+  <div class="markdown level0 summary"><p>A laid-out page.</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><span class="xref">System.Object</span></div>
+    <div class="level1"><span class="xref">LayoutPage</span></div>
+  </div>
+  <h6><strong>Namespace</strong>: <a class="xref" href="IronWord.Rendering.html">IronWord.Rendering</a></h6>
+  <h6><strong>Assembly</strong>: IronWord.dll</h6>
+  <h5 id="IronWord_Rendering_LayoutPage_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class LayoutPage : Object</code></pre>
+  </div>
+    <!-- archetype-N:start LayoutPage treatment=full sub_variant=class -->
+  <div class="archetype-n-overview" data-treatment="full" data-sub-variant="class">
+<p>After IronWord renders a document, each physical page is represented as a <code>LayoutPage</code> record that exposes its dimensions, position in the document, and every line of laid-out text. Inspecting these objects lets you measure page geometry, extract text page-by-page, detect blank pages, and map content to its location in the section structure, all without round-tripping through the raw XML of the underlying DOCX format.</p>
+<p><code>LayoutPage</code> lives in the rendering pipeline. When IronWord lays out a <code>WordDocument</code>, it produces a collection of <code>LayoutPage</code> instances, one per physical page. Each object is read-only: its eight properties reflect the result of layout and cannot be written back. The key properties fall into three functional groups.</p>
+<p>**Geometry:** <code>Width</code> and <code>Height</code> give the page dimensions as <code>double</code> values, typically in points, matching the page size defined in the document's section properties.</p>
+<p>**Position and identity:** <code>Index</code> is the zero-based position of the page in the full page sequence, while <code>PageNumber</code> is the one-based number as it would appear in a printed footer. <code>SectionIndex</code> identifies which document section the page belongs to, which matters when a document uses multiple sections with different headers, footers, or column layouts.</p>
+<p>**Content:** <code>Text</code> returns the full plain text of the page as a single <code>string</code>. <code>Lines</code> gives an <code>IReadOnlyList&lt;LayoutLine&gt;</code> of every laid-out line, letting you iterate individual lines and inspect their content or position. <code>IsBlank</code> is <code>true</code> when the page carries no visible content, which is useful for filtering cover pages, intentional blank pages, or padding pages at section breaks.</p>
+<div class="codewrapper"><pre><code class="lang-csharp hljs">using IronWord;
+using IronWord.Rendering;
+
+using var doc = new WordDocument(&quot;report.docx&quot;);
+IReadOnlyList&lt;LayoutPage&gt; pages = doc.ToLayoutPages();
+
+foreach (LayoutPage page in pages)
+{
+    if (page.IsBlank) continue;
+
+    Console.WriteLine($&quot;Page {page.PageNumber} (section {page.SectionIndex}): &quot;
+                    + $&quot;{page.Width:F1} x {page.Height:F1} pt, &quot;
+                    + $&quot;{page.Lines.Count} lines&quot;);
+    Console.WriteLine(page.Text);
+}</code></pre></div>
+<p>The <a href="https://ironsoftware.com/csharp/word/docs/">IronWord documentation hub</a> covers the full rendering pipeline. For extracting text from Word documents see the <a href="https://ironsoftware.com/csharp/word/how-to/extract-text-from-word/">extract text how-to</a>. Page layout and section handling are discussed in the <a href="https://ironsoftware.com/csharp/word/examples/page-layout/">page layout examples</a>. Getting started with the library is covered at the <a href="https://ironsoftware.com/csharp/word/get-started/">IronWord get-started guide</a>.</p>
+  </div>
+  <!-- archetype-N:end -->
+  <h3 id="properties">Properties
+  </h3>
+  
+  
+  <a id="IronWord_Rendering_LayoutPage_Height_" data-uid="IronWord.Rendering.LayoutPage.Height*"></a>
+  <h4 id="IronWord_Rendering_LayoutPage_Height" data-uid="IronWord.Rendering.LayoutPage.Height">Height</h4>
+  <div class="markdown level1 summary"><p>Page height in points.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public double Height { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Double</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_LayoutPage_Index_" data-uid="IronWord.Rendering.LayoutPage.Index*"></a>
+  <h4 id="IronWord_Rendering_LayoutPage_Index" data-uid="IronWord.Rendering.LayoutPage.Index">Index</h4>
+  <div class="markdown level1 summary"><p>0-based physical page index.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int Index { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Int32</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_LayoutPage_IsBlank_" data-uid="IronWord.Rendering.LayoutPage.IsBlank*"></a>
+  <h4 id="IronWord_Rendering_LayoutPage_IsBlank" data-uid="IronWord.Rendering.LayoutPage.IsBlank">IsBlank</h4>
+  <div class="markdown level1 summary"><p>True for a blank page inserted by an odd/even section break.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsBlank { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Boolean</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_LayoutPage_Lines_" data-uid="IronWord.Rendering.LayoutPage.Lines*"></a>
+  <h4 id="IronWord_Rendering_LayoutPage_Lines" data-uid="IronWord.Rendering.LayoutPage.Lines">Lines</h4>
+  <div class="markdown level1 summary"><p>Text lines on the page with their geometry (points, origin top-left).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;LayoutLine&gt; Lines { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Collections.Generic.IReadOnlyList</span>&lt;<a class="xref" href="IronWord.Rendering.LayoutLine.html">LayoutLine</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_LayoutPage_PageNumber_" data-uid="IronWord.Rendering.LayoutPage.PageNumber*"></a>
+  <h4 id="IronWord_Rendering_LayoutPage_PageNumber" data-uid="IronWord.Rendering.LayoutPage.PageNumber">PageNumber</h4>
+  <div class="markdown level1 summary"><p>The page number shown by PAGE fields (restarts per section when the document says so).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int PageNumber { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Int32</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_LayoutPage_SectionIndex_" data-uid="IronWord.Rendering.LayoutPage.SectionIndex*"></a>
+  <h4 id="IronWord_Rendering_LayoutPage_SectionIndex" data-uid="IronWord.Rendering.LayoutPage.SectionIndex">SectionIndex</h4>
+  <div class="markdown level1 summary"><p>0-based index of the document section the page belongs to.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int SectionIndex { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Int32</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_LayoutPage_Text_" data-uid="IronWord.Rendering.LayoutPage.Text*"></a>
+  <h4 id="IronWord_Rendering_LayoutPage_Text" data-uid="IronWord.Rendering.LayoutPage.Text">Text</h4>
+  <div class="markdown level1 summary"><p>The page's body text (including tables, text boxes and footnotes) in reading order.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Text { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.String</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_LayoutPage_Width_" data-uid="IronWord.Rendering.LayoutPage.Width*"></a>
+  <h4 id="IronWord_Rendering_LayoutPage_Width" data-uid="IronWord.Rendering.LayoutPage.Width">Width</h4>
+  <div class="markdown level1 summary"><p>Page width in points.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public double Width { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Double</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+</article>
+          </div>
+           
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                </ul>
+              </div>
+              <div class="toggle-mode">
+                <div class="icon">
+                  <i aria-hidden="true">☀</i>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="switch-style">
+                  <span class="slider round"></span>
+                </label>
+                <div class="icon">
+                  <i aria-hidden="true">☾</i>
+                </div>
+                <script type="text/javascript" src="../styles/toggle-theme.js"></script>
+              </div>
+          
+                <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>Downloads</h5>
+                <ul class="api-reference-right-sidebar">
+                  <li class="api-reference-right-sidebar__list-item api-reference-right-sidebar__list-item--download-icon">
+                    <a href="https://www.nuget.org/packages/IronWord/" target="_blank" class="api-reference-right-sidebar__link">
+                      Download with NuGet
+                    </a>
+                  </li>
+                  <li class="api-reference-right-sidebar__list-item api-reference-right-sidebar__list-item--key-icon ">
+                    <a href="#trial-license" target="_blank" class="api-reference-right-sidebar__link">Start for Free</a>
+                  </li>
+                </ul>
+                <h5>In This Article</h5>
+                <div></div>
+                </nav>
+          
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+            <div style='text-align:center'><a class='nuget-cta' href='https://www.nuget.org/packages/IronWord' target='_blank'><i class='nuget-icon'></i> Install with NuGet</a></div>
+            
+          </div>
+        </div>
+      </footer>    </div>
+    
+    <script type="text/javascript" src="../styles/docfx.vendor.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+    <script type="text/javascript" src="../styles/iron.js"></script>
+  </body>
+</html>

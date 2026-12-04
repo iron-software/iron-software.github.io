@@ -1,0 +1,420 @@
+﻿<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html lang='en'>
+  
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>Class X509CertificateSignatureProvider
+   | C# PDF Library Documentation | IronPDF </title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="Class X509CertificateSignatureProvider
+   | C# PDF Library Documentation | IronPDF ">
+    <meta name="generator" content="docfx 2.59.4.0">
+    
+    <link rel="shortcut icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../styles/docfx.vendor.css">
+    <link rel="stylesheet" href="../styles/docfx.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="https://ironsoftware.com/front/fonts/fontawesome/subset/css/all.min.css">
+        <link rel="canonical" href="https://ironpdf.com/object-reference/api/IronSoftware.Pdfium.Signing.X509CertificateSignatureProvider.html">
+    <script src="https://ironpdf.com/front/js/jquery.min.js"></script>
+    <meta property="docfx:navrel" content="../toc.html">
+    <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+        
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              
+              <a class="navbar-brand" href="../api/">
+                <img id="logo" class="svg" src="../logo.svg" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search the API..." autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+        
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+        
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first="First" data-prev="Previous" data-next="Next" data-last="Last"></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+        
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="IronSoftware.Pdfium.Signing.X509CertificateSignatureProvider">
+  
+  
+  <h1 id="IronSoftware_Pdfium_Signing_X509CertificateSignatureProvider" data-uid="IronSoftware.Pdfium.Signing.X509CertificateSignatureProvider" class="text-break">Class X509CertificateSignatureProvider
+  </h1>
+  <div class="markdown level0 summary"><p>Signs with the private key that belongs to an <span class="xref">System.Security.Cryptography.X509Certificates.X509Certificate2</span> by asking the key's own
+cryptographic provider to sign a hash. The private key is never exported, so this works with keys that cannot be
+exported: smart cards and tokens (CAC, PIV, YubiKey), TPM-backed and virtual smart card keys, HSM keys exposed
+through a Windows key storage provider, keys in the Windows certificate store imported as non-exportable, macOS
+Keychain keys and OpenSSL keys on Linux.</p>
+<p><code>new PdfSignature(certificate)</code> uses this provider automatically. Construct it directly to set
+<a class="xref" href="IronSoftware.Pdfium.Signing.X509CertificateSignatureProvider.html#IronSoftware_Pdfium_Signing_X509CertificateSignatureProvider_Pin">Pin</a>, to supply an explicit <a class="xref" href="IronSoftware.Pdfium.Signing.X509CertificateSignatureProvider.html#IronSoftware_Pdfium_Signing_X509CertificateSignatureProvider_CertificateChain">CertificateChain</a>, or to sign with an
+<a class="xref" href="IronSoftware.Pdfium.Signing.ExternalSigner.html">ExternalSigner</a>.</p><p>When the key requires a PIN and <a class="xref" href="IronSoftware.Pdfium.Signing.X509CertificateSignatureProvider.html#IronSoftware_Pdfium_Signing_X509CertificateSignatureProvider_Pin">Pin</a> is not set, Windows shows its own PIN prompt. That prompt
+needs an interactive desktop session; a service or IIS application pool must set <a class="xref" href="IronSoftware.Pdfium.Signing.X509CertificateSignatureProvider.html#IronSoftware_Pdfium_Signing_X509CertificateSignatureProvider_Pin">Pin</a>.</p><p>RSA (PKCS#1 v1.5) and ECDSA keys are supported.</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><span class="xref">System.Object</span></div>
+    <div class="level1"><span class="xref">X509CertificateSignatureProvider</span></div>
+  </div>
+  <div classs="implements">
+    <h5>Implements</h5>
+    <div><a class="xref" href="IronSoftware.Pdfium.Signing.IExternalSignatureProvider.html">IExternalSignatureProvider</a></div>
+  </div>
+  <h6><strong>Namespace</strong>: <a class="xref" href="IronSoftware.Pdfium.Signing.html">IronSoftware.Pdfium.Signing</a></h6>
+  <h6><strong>Assembly</strong>: IronPdf.dll</h6>
+  <h5 id="IronSoftware_Pdfium_Signing_X509CertificateSignatureProvider_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class X509CertificateSignatureProvider : Object, IExternalSignatureProvider</code></pre>
+  </div>
+  <h3 id="constructors">Constructors
+  </h3>
+  
+  
+  <a id="IronSoftware_Pdfium_Signing_X509CertificateSignatureProvider__ctor_" data-uid="IronSoftware.Pdfium.Signing.X509CertificateSignatureProvider.#ctor*"></a>
+  <h4 id="IronSoftware_Pdfium_Signing_X509CertificateSignatureProvider__ctor_System_Security_Cryptography_X509Certificates_X509Certificate2_System_Collections_Generic_IEnumerable_System_Security_Cryptography_X509Certificates_X509Certificate2__" data-uid="IronSoftware.Pdfium.Signing.X509CertificateSignatureProvider.#ctor(System.Security.Cryptography.X509Certificates.X509Certificate2,System.Collections.Generic.IEnumerable{System.Security.Cryptography.X509Certificates.X509Certificate2})">X509CertificateSignatureProvider(X509Certificate2, IEnumerable&lt;X509Certificate2&gt;)</h4>
+  <div class="markdown level1 summary"><p>Creates a provider for <code data-dev-comment-type="paramref" class="paramref">certificate</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public X509CertificateSignatureProvider(X509Certificate2 certificate, IEnumerable&lt;X509Certificate2&gt; certificateChain = null)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Security.Cryptography.X509Certificates.X509Certificate2</span></td>
+        <td><span class="parametername">certificate</span></td>
+        <td><p>A certificate with an associated private key, for example one read from an
+<span class="xref">System.Security.Cryptography.X509Certificates.X509Store</span>. The key may be non-exportable. The provider keeps its own copy, so the caller may
+dispose this instance at any time.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.Collections.Generic.IEnumerable</span>&lt;<span class="xref">System.Security.Cryptography.X509Certificates.X509Certificate2</span>&gt;</td>
+        <td><span class="parametername">certificateChain</span></td>
+        <td><p>Intermediate certificates to embed in the signature. When <code>null</code>, the chain
+is built from the machine's certificate stores (without revocation checking), matching
+<code>new PdfSignature(certificate)</code>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.ArgumentNullException</span></td>
+        <td><p><code data-dev-comment-type="paramref" class="paramref">certificate</code> is <code>null</code>.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">Org.BouncyCastle.Security.KeyException</span></td>
+        <td><p>The certificate has no associated private key.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.NotSupportedException</span></td>
+        <td><p>The certificate key is neither RSA nor ECDSA.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="properties">Properties
+  </h3>
+  
+  
+  <a id="IronSoftware_Pdfium_Signing_X509CertificateSignatureProvider_CertificateChain_" data-uid="IronSoftware.Pdfium.Signing.X509CertificateSignatureProvider.CertificateChain*"></a>
+  <h4 id="IronSoftware_Pdfium_Signing_X509CertificateSignatureProvider_CertificateChain" data-uid="IronSoftware.Pdfium.Signing.X509CertificateSignatureProvider.CertificateChain">CertificateChain</h4>
+  <div class="markdown level1 summary"><p>Optional intermediate certificates to embed in the signature. May be <code>null</code> or empty.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IEnumerable&lt;X509Certificate2&gt; CertificateChain { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Collections.Generic.IEnumerable</span>&lt;<span class="xref">System.Security.Cryptography.X509Certificates.X509Certificate2</span>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronSoftware_Pdfium_Signing_X509CertificateSignatureProvider_KeyAlgorithm_" data-uid="IronSoftware.Pdfium.Signing.X509CertificateSignatureProvider.KeyAlgorithm*"></a>
+  <h4 id="IronSoftware_Pdfium_Signing_X509CertificateSignatureProvider_KeyAlgorithm" data-uid="IronSoftware.Pdfium.Signing.X509CertificateSignatureProvider.KeyAlgorithm">KeyAlgorithm</h4>
+  <div class="markdown level1 summary"><p>The certificate's key algorithm.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public X509CertificateKeyAlgorithm KeyAlgorithm { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronSoftware.Pdfium.Signing.X509CertificateKeyAlgorithm.html">X509CertificateKeyAlgorithm</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronSoftware_Pdfium_Signing_X509CertificateSignatureProvider_Pin_" data-uid="IronSoftware.Pdfium.Signing.X509CertificateSignatureProvider.Pin*"></a>
+  <h4 id="IronSoftware_Pdfium_Signing_X509CertificateSignatureProvider_Pin" data-uid="IronSoftware.Pdfium.Signing.X509CertificateSignatureProvider.Pin">Pin</h4>
+  <div class="markdown level1 summary"><p>Optional PIN for a smart card or token key held by a Windows CNG key storage provider (for example the
+Microsoft Smart Card Key Storage Provider used by CAC and PIV cards). When set, the PIN is handed to the
+provider before signing so no PIN prompt is shown, which is required for unattended signing from a service.
+Leave <code>null</code> to let Windows prompt.</p>
+<p>Only Windows CNG keys accept a PIN this way. Signing throws <span class="xref">System.PlatformNotSupportedException</span>
+on other platforms, and <span class="xref">System.Security.Cryptography.CryptographicException</span> naming the provider and its error code when the
+key&apos;s provider does not accept a PIN (the software key storage provider, for example). A key held by a legacy
+CryptoAPI provider throws <span class="xref">System.NotSupportedException</span> on .NET Framework; on .NET 6 and later Windows
+opens such a key through CNG, so it throws that <span class="xref">System.Security.Cryptography.CryptographicException</span> instead.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Pin { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.String</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronSoftware_Pdfium_Signing_X509CertificateSignatureProvider_SigningCertificate_" data-uid="IronSoftware.Pdfium.Signing.X509CertificateSignatureProvider.SigningCertificate*"></a>
+  <h4 id="IronSoftware_Pdfium_Signing_X509CertificateSignatureProvider_SigningCertificate" data-uid="IronSoftware.Pdfium.Signing.X509CertificateSignatureProvider.SigningCertificate">SigningCertificate</h4>
+  <div class="markdown level1 summary"><p>The signing certificate. Only the public certificate is required. RSA and ECDSA keys are supported.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public X509Certificate2 SigningCertificate { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Security.Cryptography.X509Certificates.X509Certificate2</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="methods">Methods
+  </h3>
+  
+  
+  <a id="IronSoftware_Pdfium_Signing_X509CertificateSignatureProvider_SignHash_" data-uid="IronSoftware.Pdfium.Signing.X509CertificateSignatureProvider.SignHash*"></a>
+  <h4 id="IronSoftware_Pdfium_Signing_X509CertificateSignatureProvider_SignHash_System_Byte___IronPdf_Signing_SignatureHashAlgorithms_" data-uid="IronSoftware.Pdfium.Signing.X509CertificateSignatureProvider.SignHash(System.Byte[],IronPdf.Signing.SignatureHashAlgorithms)">SignHash(Byte[], SignatureHashAlgorithms)</h4>
+  <div class="markdown level1 summary"><p>Signs a hash with the private key that belongs to <a class="xref" href="IronSoftware.Pdfium.Signing.IExternalSignatureProvider.html#IronSoftware_Pdfium_Signing_IExternalSignatureProvider_SigningCertificate">SigningCertificate</a>.
+Called once per signature on the calling thread, and may block.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public byte[] SignHash(byte[] hash, SignatureHashAlgorithms hashAlgorithm)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Byte</span>[]</td>
+        <td><span class="parametername">hash</span></td>
+        <td><p>The hash to sign.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="IronPdf.Signing.SignatureHashAlgorithms.html">SignatureHashAlgorithms</a></td>
+        <td><span class="parametername">hashAlgorithm</span></td>
+        <td><p>The algorithm used to compute <code data-dev-comment-type="paramref" class="paramref">hash</code>, as set on the <a class="xref" href="IronSoftware.Pdfium.Signing.ExternalSigner.html">ExternalSigner</a>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Byte</span>[]</td>
+        <td><p>For RSA keys, a complete RSASSA-PKCS1-v1_5 signature. The provider applies the DigestInfo encoding for
+<code data-dev-comment-type="paramref" class="paramref">hashAlgorithm</code>, as Azure Key Vault RS256 and <code>RSA.SignHash</code> with PKCS#1 padding do.
+For ECDSA keys, the signature as raw <code>r||s</code> or DER-encoded.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="implements">Implements</h3>
+  <div>
+      <a class="xref" href="IronSoftware.Pdfium.Signing.IExternalSignatureProvider.html">IExternalSignatureProvider</a>
+  </div>
+  
+  
+</article>
+          </div>
+           
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                </ul>
+              </div>
+              <div class="toggle-mode">
+                <div class="icon">
+                  <i aria-hidden="true">☀</i>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="switch-style">
+                  <span class="slider round"></span>
+                </label>
+                <div class="icon">
+                  <i aria-hidden="true">☾</i>
+                </div>
+                <script type="text/javascript" src="../styles/toggle-theme.js"></script>
+              </div>
+          
+                <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>Downloads</h5>
+                <ul class="api-reference-right-sidebar">
+                  <li class="api-reference-right-sidebar__list-item api-reference-right-sidebar__list-item--download-icon">
+                    <a href="https://www.nuget.org/packages/IronPdf/" target="_blank" class="api-reference-right-sidebar__link">
+                      Download with Nuget
+                    </a>
+                  </li>
+                  <li class="api-reference-right-sidebar__list-item api-reference-right-sidebar__list-item--key-icon ">
+                    <a href="#trial-license" target="_blank" class="api-reference-right-sidebar__link">Start for Free</a>
+                  </li>
+                </ul>
+                <h5>In This Article</h5>
+                <div></div>
+                </nav>
+          
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+            <div style='text-align:center'><a class='nuget-cta' href='https://www.nuget.org/packages/IronPdf' target='_blank'><i class='nuget-icon'></i> Install with Nuget</a></div>
+            
+          </div>
+        </div>
+      </footer>    </div>
+    
+    <script type="text/javascript" src="../styles/docfx.vendor.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+    <script type="text/javascript" src="../styles/iron.js"></script>
+  </body>
+</html>

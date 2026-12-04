@@ -1,0 +1,708 @@
+﻿<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html lang='en'>
+  
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <!-- archetype-N alt meta variants -->
+    <!--
+      v1 (algorithm) title:       PdfSignatureOptions Class - IronWord C# API
+      v2 (human)     title:       PdfSignatureOptions: Sign PDFs in C# with IronWord
+      v1 (algorithm) description: Configure PAdES digital signatures in C# with IronWord PdfSignatureOptions: set certificate, reason, timestamp URL, and visible widget before exporting to PDF.
+      v2 (human)     description: Add cryptographic PDF signatures in C# with IronWord. PdfSignatureOptions controls the certificate, appearance, hash algorithm, and RFC 3161 timestamp.
+    -->
+    <!-- /archetype-N alt meta variants -->
+    <title>PdfSignatureOptions Class | IronWord C# API Reference</title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="PdfSignatureOptions Class | IronWord C# API Reference">
+    <meta name="description" content="Reference for IronWord PdfSignatureOptions in C#: configure PAdES signatures with certificate, reason, location, timestamp, and visible widget properties.">
+    <meta name="generator" content="docfx 2.59.4.0">
+    
+    <link rel="shortcut icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../styles/docfx.vendor.css">
+    <link rel="stylesheet" href="../styles/docfx.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="https://ironsoftware.com/front/fonts/fontawesome/subset/css/all.min.css">
+        <link rel="canonical" href="https://ironsoftware.com/word/csharp/object-reference/api/IronWord.Rendering.PdfSignatureOptions.html">
+    <script src="https://ironpdf.com/front/js/jquery.min.js"></script>
+    <meta property="docfx:navrel" content="../toc.html">
+    <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+      <script type="application/ld+json" data-archetype-n="1" data-treatment="full" data-sub-variant="class">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "PdfSignatureOptions Class | IronWord C# API Reference",
+    "name": "PdfSignatureOptions class | IronWord C# API",
+    "url": "https://ironsoftware.com/csharp/word/object-reference/api/IronWord.Rendering.PdfSignatureOptions.html",
+    "abstract": "Embedding a cryptographic signature in a PDF export is handled by the IronWord PdfSignatureOptions class in the IronWord.Rendering namespace. Attach an instance to PdfExportOptions.Signature and pass it to WordRenderer.ToPdf to produce a PAdES baseline signature covering the whole file. Properties group into identity and appearance (Certificate, SignerName, Reason, Location, Visible, Rectangle) and algorithm and timestamp (HashAlgorithm, Level, TimestampUrl, SigningTime). The class is compatible with PDF/A-1 through PDF/A-4, PDF/UA, encryption, and linearized output.",
+    "description": "Reference for IronWord PdfSignatureOptions in C#: configure PAdES signatures with certificate, reason, location, timestamp, and visible widget properties.",
+    "inLanguage": "en-US",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "IronWord",
+      "url": "https://ironsoftware.com/csharp/word/"
+    },
+    "hasPart": [
+      {
+        "@type": "SoftwareSourceCode",
+        "programmingLanguage": "C#",
+        "codeSampleType": "code snippet",
+        "text": "using System.Security.Cryptography.X509Certificates;\nusing IronWord;\nusing IronWord.Rendering;\n\nvar cert = new X509Certificate2(\"signer.pfx\", \"p@ssw0rd\");\n\nvar sigOptions = new PdfSignatureOptions(cert)\n{\n    Reason       = \"Approved\",\n    Location     = \"London\",\n    ContactInfo  = \"legal@example.com\",\n    Visible      = true,\n    PageNumber   = 1,\n    TimestampUrl = \"https://freetsa.org/tsr\"\n};\n\nvar exportOptions = new PdfExportOptions { Signature = sigOptions };\nnew WordRenderer().ToPdf(\"contract.docx\", \"contract-signed.pdf\", exportOptions);"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Where does PdfSignatureOptions live in the IronWord API?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "PdfSignatureOptions is a class in the IronWord.Rendering namespace, shipped in IronWord.dll. It derives from Object and is consumed by assigning it to PdfExportOptions.Signature before calling WordRenderer.ToPdf."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you add a visible digital signature to a PDF in C#?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Construct a PdfSignatureOptions with an X509Certificate2, set Visible to true, choose a PageNumber, and optionally set a Rectangle to position the widget. Assign the instance to PdfExportOptions.Signature and pass those options to WordRenderer.ToPdf."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you add an RFC 3161 timestamp to the PDF signature?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Set the TimestampUrl property to the URL of a trusted timestamp authority and, if needed, adjust TimestampTimeout. IronWord contacts the authority during export and embeds the timestamp token in the PAdES signature."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does PdfSignatureOptions work with PDF/A and encrypted documents?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. PdfSignatureOptions is compatible with PDF/A-1, PDF/A-2, PDF/A-3, PDF/A-4, PDF/UA, encrypted documents, and linearized output. Set the Level property to the required PdfSignatureLevel conformance tier when targeting archival formats."
+        }
+      }
+    ]
+  }
+]
+    </script>
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+        
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              
+              <a class="navbar-brand" href="../api/">
+                <img id="logo" class="svg" src="../logo.svg" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search the API..." autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+        
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+        
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first="First" data-prev="Previous" data-next="Next" data-last="Last"></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+        
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="IronWord.Rendering.PdfSignatureOptions">
+  
+  
+  <h1 id="IronWord_Rendering_PdfSignatureOptions" data-uid="IronWord.Rendering.PdfSignatureOptions" class="text-break">Class PdfSignatureOptions
+  </h1>
+  <div class="markdown level0 summary"><p>Digital signature applied while the PDF is written: a PAdES baseline signature (/SubFilter /ETSI.CAdES.detached)
+in a signature field, covering the whole file.
+<example><pre><code>var cert = new X509Certificate2(&quot;signer.pfx&quot;, &quot;password&quot;);
+var options = new PdfExportOptions { Signature = new PdfSignatureOptions(cert) { Reason = &quot;Approved&quot;, Visible = true } };
+new WordRenderer().ToPdf(docx, &quot;signed.pdf&quot;, options);</code></pre></example>
+Works with PDF/A-1/2/3/4, PDF/UA, encryption and <a class="xref" href="IronWord.Rendering.PdfExportOptions.html#IronWord_Rendering_PdfExportOptions_Linearize">Linearize</a>. The signature value and the
+time-stamp differ between runs; with <a class="xref" href="IronWord.Rendering.PdfExportOptions.html#IronWord_Rendering_PdfExportOptions_Deterministic">Deterministic</a> and a fixed <a class="xref" href="IronWord.Rendering.PdfSignatureOptions.html#IronWord_Rendering_PdfSignatureOptions_SigningTime">SigningTime</a>
+everything else is byte-identical (with an RSA key and no time-stamp the whole file is).</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><span class="xref">System.Object</span></div>
+    <div class="level1"><span class="xref">PdfSignatureOptions</span></div>
+  </div>
+  <h6><strong>Namespace</strong>: <a class="xref" href="IronWord.Rendering.html">IronWord.Rendering</a></h6>
+  <h6><strong>Assembly</strong>: IronWord.dll</h6>
+  <h5 id="IronWord_Rendering_PdfSignatureOptions_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class PdfSignatureOptions : Object</code></pre>
+  </div>
+    <!-- archetype-N:start PdfSignatureOptions treatment=full sub_variant=class -->
+  <div class="archetype-n-overview" data-treatment="full" data-sub-variant="class">
+<p>Embedding a cryptographic signature in a PDF export is the job of <code>PdfSignatureOptions</code>, a configuration record attached to <code>PdfExportOptions.Signature</code> before calling <code>WordRenderer.ToPdf</code>. The signature produced is a PAdES baseline signature with SubFilter <code>/ETSI.CAdES.detached</code>, placed in a named signature field and covering the entire file. It is compatible with PDF/A-1 through PDF/A-4, PDF/UA, encrypted documents, and linearized output.</p>
+<p>Construct the object with <code>new PdfSignatureOptions(certificate)</code>, supplying an <code>X509Certificate2</code> loaded from a PFX file or the system certificate store. The parameterless constructor <code>new PdfSignatureOptions()</code> is available when the certificate is assigned later through the <code>Certificate</code> property. Chain any of the 17 configurable properties to describe the signature fully before passing the options object to the renderer.</p>
+<p>**Identity and appearance properties**</p>
+<p>- <code>Certificate</code> / <code>AdditionalCertificates</code>: the signing certificate and any intermediate certificates needed to build the chain. - <code>SignerName</code>, <code>Reason</code>, <code>Location</code>, <code>ContactInfo</code>: metadata embedded in the signature dictionary and visible in PDF readers. - <code>Visible</code>, <code>PageNumber</code>, <code>Rectangle</code>: control whether a visual signature widget appears, which page hosts it, and its bounding box as a <code>PdfSignatureRectangle</code>. - <code>FieldName</code>: the name of the AcroForm signature field written into the document.</p>
+<p>**Algorithm and timestamp properties**</p>
+<p>- <code>HashAlgorithm</code>: a <code>HashAlgorithmName</code> value (for example <code>SHA256</code>) used when computing the message digest. - <code>Level</code>: a <code>PdfSignatureLevel</code> that selects the PAdES conformance tier, from baseline B through LTA. - <code>TimestampUrl</code>, <code>TimestampTimeout</code>: the RFC 3161 timestamp authority endpoint and the maximum wait before the request is abandoned. - <code>SigningTime</code>: a nullable <code>DateTimeOffset</code> stamped into the signature. When combined with <code>Deterministic</code> mode on the export options, fixing this value makes everything except the signature bytes and timestamp byte-identical across runs, which is useful for regression testing.</p>
+<div class="codewrapper"><pre><code class="lang-csharp hljs">using System.Security.Cryptography.X509Certificates;
+using IronWord;
+using IronWord.Rendering;
+
+var cert = new X509Certificate2(&quot;signer.pfx&quot;, &quot;p@ssw0rd&quot;);
+
+var sigOptions = new PdfSignatureOptions(cert)
+{
+    Reason       = &quot;Approved&quot;,
+    Location     = &quot;London&quot;,
+    ContactInfo  = &quot;legal@example.com&quot;,
+    Visible      = true,
+    PageNumber   = 1,
+    TimestampUrl = &quot;https://freetsa.org/tsr&quot;
+};
+
+var exportOptions = new PdfExportOptions { Signature = sigOptions };
+new WordRenderer().ToPdf(&quot;contract.docx&quot;, &quot;contract-signed.pdf&quot;, exportOptions);</code></pre></div>
+<p>The <a href="https://ironsoftware.com/csharp/word/how-to/export-pdf/">PDF export how-to</a> covers the full export pipeline. The <a href="https://ironsoftware.com/csharp/word/examples/pdf-digital-signature/">digital signature example</a> walks through certificate loading and visible signature placement. The <a href="https://ironsoftware.com/csharp/word/how-to/pdf-a-compliance/">PDF/A compliance how-to</a> explains how signatures interact with archival conformance levels. The <a href="https://ironsoftware.com/csharp/word/get-started/">IronWord get-started guide</a> covers installation and licensing prerequisites.</p>
+  </div>
+  <!-- archetype-N:end -->
+  <h3 id="constructors">Constructors
+  </h3>
+  
+  
+  <a id="IronWord_Rendering_PdfSignatureOptions__ctor_" data-uid="IronWord.Rendering.PdfSignatureOptions.#ctor*"></a>
+  <h4 id="IronWord_Rendering_PdfSignatureOptions__ctor" data-uid="IronWord.Rendering.PdfSignatureOptions.#ctor">PdfSignatureOptions()</h4>
+  <div class="markdown level1 summary"><p>Creates empty options; set <a class="xref" href="IronWord.Rendering.PdfSignatureOptions.html#IronWord_Rendering_PdfSignatureOptions_Certificate">Certificate</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PdfSignatureOptions()</code></pre>
+  </div>
+  
+  
+  <a id="IronWord_Rendering_PdfSignatureOptions__ctor_" data-uid="IronWord.Rendering.PdfSignatureOptions.#ctor*"></a>
+  <h4 id="IronWord_Rendering_PdfSignatureOptions__ctor_System_Security_Cryptography_X509Certificates_X509Certificate2_" data-uid="IronWord.Rendering.PdfSignatureOptions.#ctor(System.Security.Cryptography.X509Certificates.X509Certificate2)">PdfSignatureOptions(X509Certificate2)</h4>
+  <div class="markdown level1 summary"><p>Creates options for <code data-dev-comment-type="paramref" class="paramref">certificate</code> (must include the private key).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PdfSignatureOptions(X509Certificate2 certificate)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Security.Cryptography.X509Certificates.X509Certificate2</span></td>
+        <td><span class="parametername">certificate</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="properties">Properties
+  </h3>
+  
+  
+  <a id="IronWord_Rendering_PdfSignatureOptions_AdditionalCertificates_" data-uid="IronWord.Rendering.PdfSignatureOptions.AdditionalCertificates*"></a>
+  <h4 id="IronWord_Rendering_PdfSignatureOptions_AdditionalCertificates" data-uid="IronWord.Rendering.PdfSignatureOptions.AdditionalCertificates">AdditionalCertificates</h4>
+  <div class="markdown level1 summary"><p>Intermediate CA certificates embedded in the signature so that validators can build the chain.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public X509Certificate2Collection AdditionalCertificates { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Security.Cryptography.X509Certificates.X509Certificate2Collection</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_PdfSignatureOptions_Certificate_" data-uid="IronWord.Rendering.PdfSignatureOptions.Certificate*"></a>
+  <h4 id="IronWord_Rendering_PdfSignatureOptions_Certificate" data-uid="IronWord.Rendering.PdfSignatureOptions.Certificate">Certificate</h4>
+  <div class="markdown level1 summary"><p>Signing certificate with its private key (RSA or ECDSA). Required.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public X509Certificate2 Certificate { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Security.Cryptography.X509Certificates.X509Certificate2</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_PdfSignatureOptions_ContactInfo_" data-uid="IronWord.Rendering.PdfSignatureOptions.ContactInfo*"></a>
+  <h4 id="IronWord_Rendering_PdfSignatureOptions_ContactInfo" data-uid="IronWord.Rendering.PdfSignatureOptions.ContactInfo">ContactInfo</h4>
+  <div class="markdown level1 summary"><p>Contact information of the signer (/ContactInfo).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string ContactInfo { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.String</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_PdfSignatureOptions_FieldName_" data-uid="IronWord.Rendering.PdfSignatureOptions.FieldName*"></a>
+  <h4 id="IronWord_Rendering_PdfSignatureOptions_FieldName" data-uid="IronWord.Rendering.PdfSignatureOptions.FieldName">FieldName</h4>
+  <div class="markdown level1 summary"><p>Name of the signature form field. Default &quot;Signature1&quot;.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string FieldName { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.String</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_PdfSignatureOptions_HashAlgorithm_" data-uid="IronWord.Rendering.PdfSignatureOptions.HashAlgorithm*"></a>
+  <h4 id="IronWord_Rendering_PdfSignatureOptions_HashAlgorithm" data-uid="IronWord.Rendering.PdfSignatureOptions.HashAlgorithm">HashAlgorithm</h4>
+  <div class="markdown level1 summary"><p>Digest algorithm: SHA-256 (default), SHA-384 or SHA-512.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HashAlgorithmName HashAlgorithm { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Security.Cryptography.HashAlgorithmName</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_PdfSignatureOptions_Level_" data-uid="IronWord.Rendering.PdfSignatureOptions.Level*"></a>
+  <h4 id="IronWord_Rendering_PdfSignatureOptions_Level" data-uid="IronWord.Rendering.PdfSignatureOptions.Level">Level</h4>
+  <div class="markdown level1 summary"><p>Baseline level. Default <a class="xref" href="IronWord.Rendering.PdfSignatureLevel.html#IronWord_Rendering_PdfSignatureLevel_PadesBaselineB">PadesBaselineB</a>; setting <a class="xref" href="IronWord.Rendering.PdfSignatureOptions.html#IronWord_Rendering_PdfSignatureOptions_TimestampUrl">TimestampUrl</a> implies B-T.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PdfSignatureLevel Level { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.PdfSignatureLevel.html">PdfSignatureLevel</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_PdfSignatureOptions_Location_" data-uid="IronWord.Rendering.PdfSignatureOptions.Location*"></a>
+  <h4 id="IronWord_Rendering_PdfSignatureOptions_Location" data-uid="IronWord.Rendering.PdfSignatureOptions.Location">Location</h4>
+  <div class="markdown level1 summary"><p>Location of signing (/Location).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Location { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.String</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_PdfSignatureOptions_PageNumber_" data-uid="IronWord.Rendering.PdfSignatureOptions.PageNumber*"></a>
+  <h4 id="IronWord_Rendering_PdfSignatureOptions_PageNumber" data-uid="IronWord.Rendering.PdfSignatureOptions.PageNumber">PageNumber</h4>
+  <div class="markdown level1 summary"><p>1-based page (of the written pages) that carries the signature field. Default 1.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int PageNumber { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Int32</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_PdfSignatureOptions_Reason_" data-uid="IronWord.Rendering.PdfSignatureOptions.Reason*"></a>
+  <h4 id="IronWord_Rendering_PdfSignatureOptions_Reason" data-uid="IronWord.Rendering.PdfSignatureOptions.Reason">Reason</h4>
+  <div class="markdown level1 summary"><p>Reason for signing (/Reason).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Reason { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.String</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_PdfSignatureOptions_Rectangle_" data-uid="IronWord.Rendering.PdfSignatureOptions.Rectangle*"></a>
+  <h4 id="IronWord_Rendering_PdfSignatureOptions_Rectangle" data-uid="IronWord.Rendering.PdfSignatureOptions.Rectangle">Rectangle</h4>
+  <div class="markdown level1 summary"><p>Position of a visible signature. Default 36, 36, 200 x 50 points (top-left area of the page).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PdfSignatureRectangle Rectangle { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.PdfSignatureRectangle.html">PdfSignatureRectangle</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_PdfSignatureOptions_SignerName_" data-uid="IronWord.Rendering.PdfSignatureOptions.SignerName*"></a>
+  <h4 id="IronWord_Rendering_PdfSignatureOptions_SignerName" data-uid="IronWord.Rendering.PdfSignatureOptions.SignerName">SignerName</h4>
+  <div class="markdown level1 summary"><p>Name of the signer (/Name and the visible text). Default: the certificate's subject name.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string SignerName { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.String</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_PdfSignatureOptions_SigningTime_" data-uid="IronWord.Rendering.PdfSignatureOptions.SigningTime*"></a>
+  <h4 id="IronWord_Rendering_PdfSignatureOptions_SigningTime" data-uid="IronWord.Rendering.PdfSignatureOptions.SigningTime">SigningTime</h4>
+  <div class="markdown level1 summary"><p>Signing time written to the signature dictionary (/M) and the visible text. Default: the current time.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Nullable&lt;DateTimeOffset&gt; SigningTime { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Nullable</span>&lt;<span class="xref">System.DateTimeOffset</span>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_PdfSignatureOptions_TimestampTimeout_" data-uid="IronWord.Rendering.PdfSignatureOptions.TimestampTimeout*"></a>
+  <h4 id="IronWord_Rendering_PdfSignatureOptions_TimestampTimeout" data-uid="IronWord.Rendering.PdfSignatureOptions.TimestampTimeout">TimestampTimeout</h4>
+  <div class="markdown level1 summary"><p>Time-out of the time-stamp request. Default 30 seconds.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public TimeSpan TimestampTimeout { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.TimeSpan</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_PdfSignatureOptions_TimestampUrl_" data-uid="IronWord.Rendering.PdfSignatureOptions.TimestampUrl*"></a>
+  <h4 id="IronWord_Rendering_PdfSignatureOptions_TimestampUrl" data-uid="IronWord.Rendering.PdfSignatureOptions.TimestampUrl">TimestampUrl</h4>
+  <div class="markdown level1 summary"><p>URL of an RFC 3161 time-stamp authority (HTTP POST, application/timestamp-query). Required for B-T.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string TimestampUrl { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.String</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_PdfSignatureOptions_Visible_" data-uid="IronWord.Rendering.PdfSignatureOptions.Visible*"></a>
+  <h4 id="IronWord_Rendering_PdfSignatureOptions_Visible" data-uid="IronWord.Rendering.PdfSignatureOptions.Visible">Visible</h4>
+  <div class="markdown level1 summary"><p>Show the signature on the page (signer, date, reason, location in a frame). Default false (invisible signature).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Visible { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Boolean</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+</article>
+          </div>
+           
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                </ul>
+              </div>
+              <div class="toggle-mode">
+                <div class="icon">
+                  <i aria-hidden="true">☀</i>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="switch-style">
+                  <span class="slider round"></span>
+                </label>
+                <div class="icon">
+                  <i aria-hidden="true">☾</i>
+                </div>
+                <script type="text/javascript" src="../styles/toggle-theme.js"></script>
+              </div>
+          
+                <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>Downloads</h5>
+                <ul class="api-reference-right-sidebar">
+                  <li class="api-reference-right-sidebar__list-item api-reference-right-sidebar__list-item--download-icon">
+                    <a href="https://www.nuget.org/packages/IronWord/" target="_blank" class="api-reference-right-sidebar__link">
+                      Download with NuGet
+                    </a>
+                  </li>
+                  <li class="api-reference-right-sidebar__list-item api-reference-right-sidebar__list-item--key-icon ">
+                    <a href="#trial-license" target="_blank" class="api-reference-right-sidebar__link">Start for Free</a>
+                  </li>
+                </ul>
+                <h5>In This Article</h5>
+                <div></div>
+                </nav>
+          
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+            <div style='text-align:center'><a class='nuget-cta' href='https://www.nuget.org/packages/IronWord' target='_blank'><i class='nuget-icon'></i> Install with NuGet</a></div>
+            
+          </div>
+        </div>
+      </footer>    </div>
+    
+    <script type="text/javascript" src="../styles/docfx.vendor.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+    <script type="text/javascript" src="../styles/iron.js"></script>
+  </body>
+</html>

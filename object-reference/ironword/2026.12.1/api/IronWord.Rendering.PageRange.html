@@ -1,0 +1,490 @@
+﻿<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html lang='en'>
+  
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <!-- archetype-N alt meta variants -->
+    <!--
+      v1 (algorithm) title:       PageRange Class - IronWord C# API Reference
+      v2 (human)     title:       PageRange: Select Pages to Render in C#
+      v1 (algorithm) description: Use IronWord PageRange in C# to select pages for rendering. Parse range strings, build typed ranges with Of, or use All to target every page in a document.
+      v2 (human)     description: Define which Word document pages to render in C# with IronWord's PageRange: parse strings like "1-3, 5, 9-", use Of for typed ranges, or select All.
+    -->
+    <!-- /archetype-N alt meta variants -->
+    <title>PageRange Class | IronWord C# API Reference</title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="PageRange Class | IronWord C# API Reference">
+    <meta name="description" content="Reference for IronWord.Rendering.PageRange in C#: parse page-range strings, build ranges with Of or All, and check membership with Contains.">
+    <meta name="generator" content="docfx 2.59.4.0">
+    
+    <link rel="shortcut icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../styles/docfx.vendor.css">
+    <link rel="stylesheet" href="../styles/docfx.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="https://ironsoftware.com/front/fonts/fontawesome/subset/css/all.min.css">
+        <link rel="canonical" href="https://ironsoftware.com/word/csharp/object-reference/api/IronWord.Rendering.PageRange.html">
+    <script src="https://ironpdf.com/front/js/jquery.min.js"></script>
+    <meta property="docfx:navrel" content="../toc.html">
+    <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+      <script type="application/ld+json" data-archetype-n="1" data-treatment="full" data-sub-variant="class">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "PageRange Class | IronWord C# API Reference",
+    "name": "PageRange class | IronWord C# API",
+    "url": "https://ironsoftware.com/csharp/word/object-reference/api/IronWord.Rendering.PageRange.html",
+    "abstract": "Controlling which pages get rendered or exported in a Word document is the job of PageRange, a class in the IronWord.Rendering namespace (IronWord.dll) that describes a 1-based, inclusive set of page numbers. Three factory paths cover common cases: PageRange.All for every page, PageRange.Of(first, last) for a typed contiguous range, and PageRange.Parse(string) for human-readable strings such as \"1-3, 5, 9-\". Use Contains(int) to test membership and ToString() to serialize the range back to a string.",
+    "description": "Reference for IronWord.Rendering.PageRange in C#: parse page-range strings, build ranges with Of or All, and check membership with Contains.",
+    "inLanguage": "en-US",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "IronWord",
+      "url": "https://ironsoftware.com/csharp/word/"
+    },
+    "hasPart": [
+      {
+        "@type": "SoftwareSourceCode",
+        "programmingLanguage": "C#",
+        "codeSampleType": "code snippet",
+        "text": "using IronWord;\nusing IronWord.Rendering;\n\n// Parse a user-supplied range string, then render only those pages.\nPageRange range = PageRange.Parse(\"1-3, 5, 9-\");\n\nvar doc = new WordDocument(\"report.docx\");\nforeach (int page in Enumerable.Range(1, doc.PageCount))\n{\n    if (range.Contains(page))\n        doc.RenderPage(page, \"output/page_\" + page + \".png\");\n}\n\nConsole.WriteLine(\"Active range: \" + range.ToString());"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Where does PageRange live in the IronWord API?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "PageRange is a class in the IronWord.Rendering namespace, shipped in IronWord.dll. It derives from System.Object and is obtained through its static factories PageRange.All, PageRange.Of, and PageRange.Parse, or via the default constructor new PageRange()."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you target specific pages for rendering in IronWord?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Create a PageRange with PageRange.Parse for a string like \"1-3, 5, 9-\", or use PageRange.Of(first, last) when the boundaries are known as integers. Pass the instance to the rendering call, or use Contains(int pageNumber) to filter a page loop manually."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does the trailing hyphen mean in a PageRange string?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A trailing hyphen in a range string passed to PageRange.Parse means \"from this page to the end of the document\". For example, \"9-\" selects page 9 through the last page, without needing to know the total page count in advance."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you check whether a PageRange covers every page?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Read the IsAll property. It returns true when the instance was obtained from PageRange.All or otherwise represents the full document, letting you short-circuit per-page checks without inspecting the string representation."
+        }
+      }
+    ]
+  }
+]
+    </script>
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+        
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              
+              <a class="navbar-brand" href="../api/">
+                <img id="logo" class="svg" src="../logo.svg" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search the API..." autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+        
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+        
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first="First" data-prev="Previous" data-next="Next" data-last="Last"></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+        
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="IronWord.Rendering.PageRange">
+  
+  
+  <h1 id="IronWord_Rendering_PageRange" data-uid="IronWord.Rendering.PageRange" class="text-break">Class PageRange
+  </h1>
+  <div class="markdown level0 summary"><p>A set of pages, parsed from strings like &quot;1-3, 5, 9-&quot; (1-based, inclusive).</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><span class="xref">System.Object</span></div>
+    <div class="level1"><span class="xref">PageRange</span></div>
+  </div>
+  <h6><strong>Namespace</strong>: <a class="xref" href="IronWord.Rendering.html">IronWord.Rendering</a></h6>
+  <h6><strong>Assembly</strong>: IronWord.dll</h6>
+  <h5 id="IronWord_Rendering_PageRange_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class PageRange : Object</code></pre>
+  </div>
+    <!-- archetype-N:start PageRange treatment=full sub_variant=class -->
+  <div class="archetype-n-overview" data-treatment="full" data-sub-variant="class">
+<p>Controlling which pages get rendered or exported in a Word document is the job of <code>PageRange</code>, a lightweight record in the <code>IronWord.Rendering</code> namespace that describes a set of 1-based, inclusive page numbers. Rather than passing raw integers through a rendering pipeline, you hand a <code>PageRange</code> to the relevant rendering call and let it handle the selection logic cleanly.</p>
+<p>Three factory paths cover the common cases. <code>PageRange.All</code> returns the sentinel value that means every page in the document; check <code>IsAll</code> on any instance to detect this state without string comparison. <code>PageRange.Of(int first, int last)</code> builds a contiguous range from two integers, useful when the page boundaries are already known at compile time or come from user input as numbers. <code>PageRange.Parse(string ranges)</code> accepts a human-readable string such as <code>&quot;1-3, 5, 9-&quot;</code> where a trailing hyphen means &quot;to the end of the document&quot;, making it straightforward to wire up a UI text field directly to the API. The default constructor <code>new PageRange()</code> is also available for scenarios that build a range programmatically.</p>
+<p>Once you have an instance, <code>Contains(int pageNumber)</code> answers whether a specific 1-based page falls inside the set, which is handy for filtering a page-by-page loop without re-parsing the range on each iteration. <code>ToString()</code> round-trips the range back to a canonical string, useful for logging, serialization, or displaying the active selection back to the user.</p>
+<p>The three factory members cover distinct intent: <code>All</code> signals &quot;no restriction&quot;, <code>Of</code> is precise and type-safe, and <code>Parse</code> bridges user-facing strings to the typed API. Picking the right factory keeps calling code readable and avoids off-by-one errors that arise from manual integer arithmetic on page indices.</p>
+<div class="codewrapper"><pre><code class="lang-csharp hljs">using IronWord;
+using IronWord.Rendering;
+
+// Parse a user-supplied range string, then render only those pages.
+PageRange range = PageRange.Parse(&quot;1-3, 5, 9-&quot;);
+
+var doc = new WordDocument(&quot;report.docx&quot;);
+foreach (int page in Enumerable.Range(1, doc.PageCount))
+{
+    if (range.Contains(page))
+        doc.RenderPage(page, &quot;output/page_&quot; + page + &quot;.png&quot;);
+}
+
+Console.WriteLine(&quot;Active range: &quot; + range.ToString());</code></pre></div>
+<p>For a broader look at rendering options, see the <a href="https://ironsoftware.com/csharp/word/how-to/render-word-document/">IronWord rendering how-to</a>, the <a href="https://ironsoftware.com/csharp/word/examples/export-pages/">export pages example</a>, and the <a href="https://ironsoftware.com/csharp/word/get-started/">getting started guide</a>. Full API documentation lives under the <a href="https://ironsoftware.com/csharp/word/docs/">IronWord docs hub</a>.</p>
+  </div>
+  <!-- archetype-N:end -->
+  <h3 id="constructors">Constructors
+  </h3>
+  
+  
+  <a id="IronWord_Rendering_PageRange__ctor_" data-uid="IronWord.Rendering.PageRange.#ctor*"></a>
+  <h4 id="IronWord_Rendering_PageRange__ctor" data-uid="IronWord.Rendering.PageRange.#ctor">PageRange()</h4>
+  <div class="markdown level1 summary"><p>Creates a range of all pages.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PageRange()</code></pre>
+  </div>
+  <h3 id="properties">Properties
+  </h3>
+  
+  
+  <a id="IronWord_Rendering_PageRange_All_" data-uid="IronWord.Rendering.PageRange.All*"></a>
+  <h4 id="IronWord_Rendering_PageRange_All" data-uid="IronWord.Rendering.PageRange.All">All</h4>
+  <div class="markdown level1 summary"><p>All pages.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static PageRange All { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.PageRange.html">PageRange</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_PageRange_IsAll_" data-uid="IronWord.Rendering.PageRange.IsAll*"></a>
+  <h4 id="IronWord_Rendering_PageRange_IsAll" data-uid="IronWord.Rendering.PageRange.IsAll">IsAll</h4>
+  <div class="markdown level1 summary"><p>True when no restriction applies.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsAll { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Boolean</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="methods">Methods
+  </h3>
+  
+  
+  <a id="IronWord_Rendering_PageRange_Contains_" data-uid="IronWord.Rendering.PageRange.Contains*"></a>
+  <h4 id="IronWord_Rendering_PageRange_Contains_System_Int32_" data-uid="IronWord.Rendering.PageRange.Contains(System.Int32)">Contains(Int32)</h4>
+  <div class="markdown level1 summary"><p>Whether the 1-based page number is included.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Contains(int pageNumber)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Int32</span></td>
+        <td><span class="parametername">pageNumber</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Boolean</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_PageRange_Of_" data-uid="IronWord.Rendering.PageRange.Of*"></a>
+  <h4 id="IronWord_Rendering_PageRange_Of_System_Int32_System_Int32_" data-uid="IronWord.Rendering.PageRange.Of(System.Int32,System.Int32)">Of(Int32, Int32)</h4>
+  <div class="markdown level1 summary"><p>Creates a range from first to last (1-based, inclusive).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static PageRange Of(int first, int last)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Int32</span></td>
+        <td><span class="parametername">first</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.Int32</span></td>
+        <td><span class="parametername">last</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.PageRange.html">PageRange</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_PageRange_Parse_" data-uid="IronWord.Rendering.PageRange.Parse*"></a>
+  <h4 id="IronWord_Rendering_PageRange_Parse_System_String_" data-uid="IronWord.Rendering.PageRange.Parse(System.String)">Parse(String)</h4>
+  <div class="markdown level1 summary"><p>Parses &quot;1-3, 5, 9-&quot; (open-ended ranges allowed).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static PageRange Parse(string ranges)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.String</span></td>
+        <td><span class="parametername">ranges</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.PageRange.html">PageRange</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_PageRange_ToString_" data-uid="IronWord.Rendering.PageRange.ToString*"></a>
+  <h4 id="IronWord_Rendering_PageRange_ToString" data-uid="IronWord.Rendering.PageRange.ToString">ToString()</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override string ToString()</code></pre>
+  </div>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.String</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+</article>
+          </div>
+           
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                </ul>
+              </div>
+              <div class="toggle-mode">
+                <div class="icon">
+                  <i aria-hidden="true">☀</i>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="switch-style">
+                  <span class="slider round"></span>
+                </label>
+                <div class="icon">
+                  <i aria-hidden="true">☾</i>
+                </div>
+                <script type="text/javascript" src="../styles/toggle-theme.js"></script>
+              </div>
+          
+                <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>Downloads</h5>
+                <ul class="api-reference-right-sidebar">
+                  <li class="api-reference-right-sidebar__list-item api-reference-right-sidebar__list-item--download-icon">
+                    <a href="https://www.nuget.org/packages/IronWord/" target="_blank" class="api-reference-right-sidebar__link">
+                      Download with NuGet
+                    </a>
+                  </li>
+                  <li class="api-reference-right-sidebar__list-item api-reference-right-sidebar__list-item--key-icon ">
+                    <a href="#trial-license" target="_blank" class="api-reference-right-sidebar__link">Start for Free</a>
+                  </li>
+                </ul>
+                <h5>In This Article</h5>
+                <div></div>
+                </nav>
+          
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+            <div style='text-align:center'><a class='nuget-cta' href='https://www.nuget.org/packages/IronWord' target='_blank'><i class='nuget-icon'></i> Install with NuGet</a></div>
+            
+          </div>
+        </div>
+      </footer>    </div>
+    
+    <script type="text/javascript" src="../styles/docfx.vendor.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+    <script type="text/javascript" src="../styles/iron.js"></script>
+  </body>
+</html>

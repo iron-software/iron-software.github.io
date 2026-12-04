@@ -1,0 +1,318 @@
+﻿<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html lang='en'>
+  
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <!-- archetype-N alt meta variants -->
+    <!--
+      v1 (algorithm) title:       RenderProgress Class - IronWord C# API Reference
+      v2 (human)     title:       RenderProgress: Track Conversion Progress in C#
+      v1 (algorithm) description: Track Word document conversion progress in C# with IronWord's RenderProgress class: read PagesDone, TotalPages, and Stage during rendering.
+      v2 (human)     description: Monitor live conversion progress in C# with IronWord's RenderProgress: check pages done, total pages, and the current pipeline stage.
+    -->
+    <!-- /archetype-N alt meta variants -->
+    <title>RenderProgress Class | IronWord C# API Reference</title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="RenderProgress Class | IronWord C# API Reference">
+    <meta name="description" content="Reference for IronWord's RenderProgress class in C#: read PagesDone, TotalPages, and Stage to track document conversion in real time.">
+    <meta name="generator" content="docfx 2.59.4.0">
+    
+    <link rel="shortcut icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../styles/docfx.vendor.css">
+    <link rel="stylesheet" href="../styles/docfx.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="https://ironsoftware.com/front/fonts/fontawesome/subset/css/all.min.css">
+        <link rel="canonical" href="https://ironsoftware.com/word/csharp/object-reference/api/IronWord.Rendering.RenderProgress.html">
+    <script src="https://ironpdf.com/front/js/jquery.min.js"></script>
+    <meta property="docfx:navrel" content="../toc.html">
+    <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+      <script type="application/ld+json" data-archetype-n="1" data-treatment="mid" data-sub-variant="class">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "RenderProgress Class | IronWord C# API Reference",
+    "name": "RenderProgress class | IronWord C# API",
+    "url": "https://ironsoftware.com/csharp/word/object-reference/api/IronWord.Rendering.RenderProgress.html",
+    "abstract": "Monitor document conversion progress in C# with IronWord's RenderProgress class in the IronWord.Rendering namespace. Each callback delivers a snapshot with PagesDone (pages completed so far), TotalPages (full document page count), and Stage (a label for the current pipeline phase), enabling progress bars, logs, and cancellation checks during long conversions.",
+    "description": "Reference for IronWord's RenderProgress class in C#: read PagesDone, TotalPages, and Stage to track document conversion in real time.",
+    "inLanguage": "en-US",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "IronWord",
+      "url": "https://ironsoftware.com/csharp/word/"
+    },
+    "hasPart": [
+      {
+        "@type": "SoftwareSourceCode",
+        "programmingLanguage": "C#",
+        "codeSampleType": "code snippet",
+        "text": "using IronWord;\n\nvar doc = new WordDocument(\"report.docx\");\ndoc.ConvertToPdf(\"report.pdf\", progress =>\n{\n    Console.WriteLine($\"{progress.Stage}: {progress.PagesDone}/{progress.TotalPages}\");\n});"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Where does RenderProgress live in the IronWord API?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "RenderProgress is a class in the IronWord.Rendering namespace, shipped in IronWord.dll. It derives from Object and is delivered as a callback argument during document conversion operations."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you calculate a completion percentage from RenderProgress?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Divide PagesDone by TotalPages on the RenderProgress object received in the progress callback. Both are int properties, so cast one to double or decimal before dividing to get a fractional result suitable for a percentage display."
+        }
+      }
+    ]
+  }
+]
+    </script>
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+        
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              
+              <a class="navbar-brand" href="../api/">
+                <img id="logo" class="svg" src="../logo.svg" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search the API..." autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+        
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+        
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first="First" data-prev="Previous" data-next="Next" data-last="Last"></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+        
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="IronWord.Rendering.RenderProgress">
+  
+  
+  <h1 id="IronWord_Rendering_RenderProgress" data-uid="IronWord.Rendering.RenderProgress" class="text-break">Class RenderProgress
+  </h1>
+  <div class="markdown level0 summary"><p>Progress information reported during a conversion.</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><span class="xref">System.Object</span></div>
+    <div class="level1"><span class="xref">RenderProgress</span></div>
+  </div>
+  <h6><strong>Namespace</strong>: <a class="xref" href="IronWord.Rendering.html">IronWord.Rendering</a></h6>
+  <h6><strong>Assembly</strong>: IronWord.dll</h6>
+  <h5 id="IronWord_Rendering_RenderProgress_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class RenderProgress : Object</code></pre>
+  </div>
+    <!-- archetype-N:start RenderProgress treatment=mid sub_variant=class -->
+  <div class="archetype-n-overview" data-treatment="mid" data-sub-variant="class">
+<p>Track how far a document conversion has advanced by reading the three properties on a <code>RenderProgress</code> record: <code>PagesDone</code>, <code>TotalPages</code>, and <code>Stage</code>. During a long conversion, IronWord surfaces one of these objects at regular intervals so a progress bar, log entry, or cancellation check can react to real-time state rather than waiting for the operation to finish.</p>
+<p><code>PagesDone</code> gives the count of pages that have completed rendering so far, while <code>TotalPages</code> holds the total page count for the document. Dividing the two produces a straightforward completion ratio suitable for any percentage display. <code>Stage</code> carries a human-readable label describing the current phase of the pipeline, such as layout or export, which is useful when logging detailed diagnostics or surfacing status text in a UI.</p>
+<p>Because <code>RenderProgress</code> is a read-only snapshot, each callback invocation delivers a fresh object reflecting the state at that moment. There is no need to copy or lock properties before reading them. The pattern fits naturally with a lambda passed to a conversion method, keeping progress-handling code close to the call site.</p>
+<div class="codewrapper"><pre><code class="lang-csharp hljs">using IronWord;
+
+var doc = new WordDocument(&quot;report.docx&quot;);
+doc.ConvertToPdf(&quot;report.pdf&quot;, progress =&gt;
+{
+    Console.WriteLine($&quot;{progress.Stage}: {progress.PagesDone}/{progress.TotalPages}&quot;);
+});</code></pre></div>
+<p>For a broader look at conversion options, see the <a href="https://ironsoftware.com/csharp/word/docs/">IronWord docs</a> and the <a href="https://ironsoftware.com/csharp/word/how-to/convert-word-to-pdf/">convert Word to PDF how-to</a>.</p>
+  </div>
+  <!-- archetype-N:end -->
+  <h3 id="properties">Properties
+  </h3>
+  
+  
+  <a id="IronWord_Rendering_RenderProgress_PagesDone_" data-uid="IronWord.Rendering.RenderProgress.PagesDone*"></a>
+  <h4 id="IronWord_Rendering_RenderProgress_PagesDone" data-uid="IronWord.Rendering.RenderProgress.PagesDone">PagesDone</h4>
+  <div class="markdown level1 summary"><p>Pages completed in the current stage.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int PagesDone { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Int32</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_RenderProgress_Stage_" data-uid="IronWord.Rendering.RenderProgress.Stage*"></a>
+  <h4 id="IronWord_Rendering_RenderProgress_Stage" data-uid="IronWord.Rendering.RenderProgress.Stage">Stage</h4>
+  <div class="markdown level1 summary"><p>Current stage: &quot;load&quot;, &quot;layout&quot;, &quot;output&quot;.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Stage { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.String</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_RenderProgress_TotalPages_" data-uid="IronWord.Rendering.RenderProgress.TotalPages*"></a>
+  <h4 id="IronWord_Rendering_RenderProgress_TotalPages" data-uid="IronWord.Rendering.RenderProgress.TotalPages">TotalPages</h4>
+  <div class="markdown level1 summary"><p>Total pages (0 when not yet known).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int TotalPages { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Int32</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+</article>
+          </div>
+           
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                </ul>
+              </div>
+              <div class="toggle-mode">
+                <div class="icon">
+                  <i aria-hidden="true">☀</i>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="switch-style">
+                  <span class="slider round"></span>
+                </label>
+                <div class="icon">
+                  <i aria-hidden="true">☾</i>
+                </div>
+                <script type="text/javascript" src="../styles/toggle-theme.js"></script>
+              </div>
+          
+                <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>Downloads</h5>
+                <ul class="api-reference-right-sidebar">
+                  <li class="api-reference-right-sidebar__list-item api-reference-right-sidebar__list-item--download-icon">
+                    <a href="https://www.nuget.org/packages/IronWord/" target="_blank" class="api-reference-right-sidebar__link">
+                      Download with NuGet
+                    </a>
+                  </li>
+                  <li class="api-reference-right-sidebar__list-item api-reference-right-sidebar__list-item--key-icon ">
+                    <a href="#trial-license" target="_blank" class="api-reference-right-sidebar__link">Start for Free</a>
+                  </li>
+                </ul>
+                <h5>In This Article</h5>
+                <div></div>
+                </nav>
+          
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+            <div style='text-align:center'><a class='nuget-cta' href='https://www.nuget.org/packages/IronWord' target='_blank'><i class='nuget-icon'></i> Install with NuGet</a></div>
+            
+          </div>
+        </div>
+      </footer>    </div>
+    
+    <script type="text/javascript" src="../styles/docfx.vendor.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+    <script type="text/javascript" src="../styles/iron.js"></script>
+  </body>
+</html>

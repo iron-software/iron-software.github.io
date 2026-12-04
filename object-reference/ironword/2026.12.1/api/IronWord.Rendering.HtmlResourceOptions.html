@@ -1,0 +1,387 @@
+﻿<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html lang='en'>
+  
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <!-- archetype-N alt meta variants -->
+    <!--
+      v1 (algorithm) title:       HtmlResourceOptions Class - IronWord C# API
+      v2 (human)     title:       HtmlResourceOptions: Control HTML Export Assets in C#
+      v1 (algorithm) description: Configure image and font resources for HTML export in C# with IronWord HtmlResourceOptions: set Mode, Folder, UrlPrefix, EmbedFonts, and Callback.
+      v2 (human)     description: Control how IronWord exports images and fonts to HTML in C#: embed as Base64, write to a folder, set a URL prefix, or supply a custom resource callback.
+    -->
+    <!-- /archetype-N alt meta variants -->
+    <title>HtmlResourceOptions Class | IronWord C# API Reference</title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="HtmlResourceOptions Class | IronWord C# API Reference">
+    <meta name="description" content="Reference for IronWord HtmlResourceOptions in C#: configure HTML export resources with Mode, Folder, UrlPrefix, EmbedFonts, and a custom Callback.">
+    <meta name="generator" content="docfx 2.59.4.0">
+    
+    <link rel="shortcut icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../styles/docfx.vendor.css">
+    <link rel="stylesheet" href="../styles/docfx.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="https://ironsoftware.com/front/fonts/fontawesome/subset/css/all.min.css">
+        <link rel="canonical" href="https://ironsoftware.com/word/csharp/object-reference/api/IronWord.Rendering.HtmlResourceOptions.html">
+    <script src="https://ironpdf.com/front/js/jquery.min.js"></script>
+    <meta property="docfx:navrel" content="../toc.html">
+    <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+      <script type="application/ld+json" data-archetype-n="1" data-treatment="mid" data-sub-variant="class">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "HtmlResourceOptions Class | IronWord C# API Reference",
+    "name": "HtmlResourceOptions class | IronWord C# API",
+    "url": "https://ironsoftware.com/csharp/word/object-reference/api/IronWord.Rendering.HtmlResourceOptions.html",
+    "abstract": "Configure image and font handling during Word-to-HTML export in C# by setting properties on HtmlResourceOptions. Mode selects the resource strategy via HtmlResourceMode, Folder and UrlPrefix control external file output, EmbedFonts keeps fonts inline independently of other resources, and Callback supplies a Func<HtmlResource, string> delegate for custom per-resource URL resolution.",
+    "description": "Reference for IronWord HtmlResourceOptions in C#: configure HTML export resources with Mode, Folder, UrlPrefix, EmbedFonts, and a custom Callback.",
+    "inLanguage": "en-US",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "IronWord",
+      "url": "https://ironsoftware.com/csharp/word/"
+    },
+    "hasPart": [
+      {
+        "@type": "SoftwareSourceCode",
+        "programmingLanguage": "C#",
+        "codeSampleType": "code snippet",
+        "text": "using IronWord;\nusing IronWord.Rendering;\n\nvar options = new HtmlResourceOptions\n{\n    Mode       = HtmlResourceMode.ExternalFiles,\n    Folder     = \"output/assets\",\n    UrlPrefix  = \"https://cdn.example.com/assets/\",\n    EmbedFonts = true\n};\nWordDocument doc = WordDocument.FromFile(\"report.docx\");\ndoc.SaveAs(\"report.html\", options);"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Where does HtmlResourceOptions live in the IronWord API?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "HtmlResourceOptions is a class in the IronWord.Rendering namespace, shipped in IronWord.dll. It derives from Object and is passed to the HTML export method on WordDocument to control how images and fonts are resolved."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you serve exported HTML assets from a CDN using HtmlResourceOptions?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Set Mode to an external-file HtmlResourceMode value, set Folder to the local output directory, and set UrlPrefix to the CDN base URL. IronWord will write asset files to the folder and prefix every resource reference in the HTML with the given URL string."
+        }
+      }
+    ]
+  }
+]
+    </script>
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+        
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              
+              <a class="navbar-brand" href="../api/">
+                <img id="logo" class="svg" src="../logo.svg" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search the API..." autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+        
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+        
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first="First" data-prev="Previous" data-next="Next" data-last="Last"></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+        
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="IronWord.Rendering.HtmlResourceOptions">
+  
+  
+  <h1 id="IronWord_Rendering_HtmlResourceOptions" data-uid="IronWord.Rendering.HtmlResourceOptions" class="text-break">Class HtmlResourceOptions
+  </h1>
+  <div class="markdown level0 summary"><p>Image and font resource options.</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><span class="xref">System.Object</span></div>
+    <div class="level1"><span class="xref">HtmlResourceOptions</span></div>
+  </div>
+  <h6><strong>Namespace</strong>: <a class="xref" href="IronWord.Rendering.html">IronWord.Rendering</a></h6>
+  <h6><strong>Assembly</strong>: IronWord.dll</h6>
+  <h5 id="IronWord_Rendering_HtmlResourceOptions_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class HtmlResourceOptions : Object</code></pre>
+  </div>
+    <!-- archetype-N:start HtmlResourceOptions treatment=mid sub_variant=class -->
+  <div class="archetype-n-overview" data-treatment="mid" data-sub-variant="class">
+<p>Configure how IronWord handles images and fonts when exporting a Word document to HTML by setting properties on <code>HtmlResourceOptions</code> before passing it to the export call. This configuration object controls whether resources are embedded inline, written to a folder, or resolved through a custom callback, giving precise control over the shape of the generated HTML output.</p>
+<p><code>Mode</code> is the central property: it accepts an <code>HtmlResourceMode</code> value that determines the overall strategy, such as embedding resources as Base64 data URIs or saving them as external files. When external files are chosen, <code>Folder</code> sets the directory path where those files are written, and <code>UrlPrefix</code> prepends a string to every resource URL in the markup, which is useful when assets are served from a CDN or a path that differs from the output directory. <code>EmbedFonts</code> independently controls whether font files follow the same embedding strategy as images or are always inlined, letting you keep fonts self-contained even when images are external. For advanced scenarios, <code>Callback</code> accepts a <code>Func&lt;HtmlResource, string&gt;</code> delegate that receives each resource as it is processed and returns the final URL or data string, enabling custom upload logic or content-addressable naming.</p>
+<div class="codewrapper"><pre><code class="lang-csharp hljs">using IronWord;
+using IronWord.Rendering;
+
+var options = new HtmlResourceOptions
+{
+    Mode       = HtmlResourceMode.ExternalFiles,
+    Folder     = &quot;output/assets&quot;,
+    UrlPrefix  = &quot;https://cdn.example.com/assets/&quot;,
+    EmbedFonts = true
+};
+WordDocument doc = WordDocument.FromFile(&quot;report.docx&quot;);
+doc.SaveAs(&quot;report.html&quot;, options);</code></pre></div>
+<p>See the <a href="https://ironsoftware.com/csharp/word/how-to/export-word-to-html/">HTML export how-to</a> for end-to-end guidance, and the <a href="https://ironsoftware.com/csharp/word/get-started/">getting started page</a> for installation steps.</p>
+  </div>
+  <!-- archetype-N:end -->
+  <h3 id="constructors">Constructors
+  </h3>
+  
+  
+  <a id="IronWord_Rendering_HtmlResourceOptions__ctor_" data-uid="IronWord.Rendering.HtmlResourceOptions.#ctor*"></a>
+  <h4 id="IronWord_Rendering_HtmlResourceOptions__ctor" data-uid="IronWord.Rendering.HtmlResourceOptions.#ctor">HtmlResourceOptions()</h4>
+  <div class="markdown level1 summary"><p>Creates resource options with the defaults.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HtmlResourceOptions()</code></pre>
+  </div>
+  <h3 id="properties">Properties
+  </h3>
+  
+  
+  <a id="IronWord_Rendering_HtmlResourceOptions_Callback_" data-uid="IronWord.Rendering.HtmlResourceOptions.Callback*"></a>
+  <h4 id="IronWord_Rendering_HtmlResourceOptions_Callback" data-uid="IronWord.Rendering.HtmlResourceOptions.Callback">Callback</h4>
+  <div class="markdown level1 summary"><p>For <a class="xref" href="IronWord.Rendering.HtmlResourceMode.html#IronWord_Rendering_HtmlResourceMode_Callback">Callback</a>: stores a resource and returns the URL to reference.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Func&lt;HtmlResource, string&gt; Callback { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Func</span>&lt;<a class="xref" href="IronWord.Rendering.HtmlResource.html">HtmlResource</a>, <span class="xref">System.String</span>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_HtmlResourceOptions_EmbedFonts_" data-uid="IronWord.Rendering.HtmlResourceOptions.EmbedFonts*"></a>
+  <h4 id="IronWord_Rendering_HtmlResourceOptions_EmbedFonts" data-uid="IronWord.Rendering.HtmlResourceOptions.EmbedFonts">EmbedFonts</h4>
+  <div class="markdown level1 summary"><p>Embed the fonts used as web fonts (subset WOFF). Default false in flow mode (font-family stacks only), always on in fixed mode.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool EmbedFonts { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Boolean</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_HtmlResourceOptions_Folder_" data-uid="IronWord.Rendering.HtmlResourceOptions.Folder*"></a>
+  <h4 id="IronWord_Rendering_HtmlResourceOptions_Folder" data-uid="IronWord.Rendering.HtmlResourceOptions.Folder">Folder</h4>
+  <div class="markdown level1 summary"><p>For <a class="xref" href="IronWord.Rendering.HtmlResourceMode.html#IronWord_Rendering_HtmlResourceMode_ExternalFiles">ExternalFiles</a>: the folder (absolute, or relative to the HTML file) that receives the files.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Folder { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.String</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_HtmlResourceOptions_Mode_" data-uid="IronWord.Rendering.HtmlResourceOptions.Mode*"></a>
+  <h4 id="IronWord_Rendering_HtmlResourceOptions_Mode" data-uid="IronWord.Rendering.HtmlResourceOptions.Mode">Mode</h4>
+  <div class="markdown level1 summary"><p>How images are stored. Default <a class="xref" href="IronWord.Rendering.HtmlResourceMode.html#IronWord_Rendering_HtmlResourceMode_Embed">Embed</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HtmlResourceMode Mode { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.HtmlResourceMode.html">HtmlResourceMode</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_HtmlResourceOptions_UrlPrefix_" data-uid="IronWord.Rendering.HtmlResourceOptions.UrlPrefix*"></a>
+  <h4 id="IronWord_Rendering_HtmlResourceOptions_UrlPrefix" data-uid="IronWord.Rendering.HtmlResourceOptions.UrlPrefix">UrlPrefix</h4>
+  <div class="markdown level1 summary"><p>For <a class="xref" href="IronWord.Rendering.HtmlResourceMode.html#IronWord_Rendering_HtmlResourceMode_ExternalFiles">ExternalFiles</a>: URL prefix used in the HTML (default: the folder name).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string UrlPrefix { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.String</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+</article>
+          </div>
+           
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                </ul>
+              </div>
+              <div class="toggle-mode">
+                <div class="icon">
+                  <i aria-hidden="true">☀</i>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="switch-style">
+                  <span class="slider round"></span>
+                </label>
+                <div class="icon">
+                  <i aria-hidden="true">☾</i>
+                </div>
+                <script type="text/javascript" src="../styles/toggle-theme.js"></script>
+              </div>
+          
+                <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>Downloads</h5>
+                <ul class="api-reference-right-sidebar">
+                  <li class="api-reference-right-sidebar__list-item api-reference-right-sidebar__list-item--download-icon">
+                    <a href="https://www.nuget.org/packages/IronWord/" target="_blank" class="api-reference-right-sidebar__link">
+                      Download with NuGet
+                    </a>
+                  </li>
+                  <li class="api-reference-right-sidebar__list-item api-reference-right-sidebar__list-item--key-icon ">
+                    <a href="#trial-license" target="_blank" class="api-reference-right-sidebar__link">Start for Free</a>
+                  </li>
+                </ul>
+                <h5>In This Article</h5>
+                <div></div>
+                </nav>
+          
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+            <div style='text-align:center'><a class='nuget-cta' href='https://www.nuget.org/packages/IronWord' target='_blank'><i class='nuget-icon'></i> Install with NuGet</a></div>
+            
+          </div>
+        </div>
+      </footer>    </div>
+    
+    <script type="text/javascript" src="../styles/docfx.vendor.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+    <script type="text/javascript" src="../styles/iron.js"></script>
+  </body>
+</html>

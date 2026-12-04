@@ -1,0 +1,730 @@
+﻿<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html lang='en'>
+  
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <!-- archetype-N alt meta variants -->
+    <!--
+      v1 (algorithm) title:       HtmlExportOptions Class - IronWord C# API Reference
+      v2 (human)     title:       HtmlExportOptions: DOCX to HTML in C#
+      v1 (algorithm) description: Configure DOCX-to-HTML export in C# with IronWord HtmlExportOptions. Control CSS, resources, math, forms, page range, and link targets in one object.
+      v2 (human)     description: Control every detail of Word-to-HTML conversion in C# with IronWord HtmlExportOptions: CSS, math, forms, resources, page range, and more.
+    -->
+    <!-- /archetype-N alt meta variants -->
+    <title>HtmlExportOptions Class | IronWord C# API</title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="HtmlExportOptions Class | IronWord C# API">
+    <meta name="description" content="Reference for IronWord HtmlExportOptions in C#: set DocumentType, Css, Resources, MathML, InteractiveForms, and PageRange for DOCX-to-HTML export.">
+    <meta name="generator" content="docfx 2.59.4.0">
+    
+    <link rel="shortcut icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../styles/docfx.vendor.css">
+    <link rel="stylesheet" href="../styles/docfx.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="https://ironsoftware.com/front/fonts/fontawesome/subset/css/all.min.css">
+        <link rel="canonical" href="https://ironsoftware.com/word/csharp/object-reference/api/IronWord.Rendering.HtmlExportOptions.html">
+    <script src="https://ironpdf.com/front/js/jquery.min.js"></script>
+    <meta property="docfx:navrel" content="../toc.html">
+    <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+      <script type="application/ld+json" data-archetype-n="1" data-treatment="full" data-sub-variant="class">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "HtmlExportOptions Class | IronWord C# API",
+    "name": "HtmlExportOptions class | IronWord C# API",
+    "url": "https://ironsoftware.com/csharp/word/object-reference/api/IronWord.Rendering.HtmlExportOptions.html",
+    "abstract": "Fine-grained control over DOCX-to-HTML conversion in C# is handled by the IronWord HtmlExportOptions record. Construct one with new HtmlExportOptions(), set properties such as DocumentType, Title, Language, PrettyPrint, InteractiveForms, MathML, HeadersFooters, and LinkTarget, whitelist schemes via AllowedUrlSchemes, and pass the object to the export call. The Css and Resources properties return dedicated option handles for stylesheet and asset control. HtmlExportOptions extends RenderOptions and lives in the IronWord.Rendering namespace in IronWord.dll.",
+    "description": "Reference for IronWord HtmlExportOptions in C#: set DocumentType, Css, Resources, MathML, InteractiveForms, and PageRange for DOCX-to-HTML export.",
+    "inLanguage": "en-US",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "IronWord",
+      "url": "https://ironsoftware.com/csharp/word/"
+    },
+    "hasPart": [
+      {
+        "@type": "SoftwareSourceCode",
+        "programmingLanguage": "C#",
+        "codeSampleType": "code snippet",
+        "text": "using IronWord;\nusing IronWord.Rendering;\n\nusing var doc = new WordDocument(\"report.docx\");\n\nvar options = new HtmlExportOptions\n{\n    DocumentType   = HtmlDocumentType.Html5,\n    Title          = \"Quarterly Report\",\n    Language       = \"en\",\n    PrettyPrint    = true,\n    InteractiveForms = false,\n    HeadersFooters = HtmlHeaderFooterMode.Default,\n    MathML         = true,\n    LinkTarget     = \"_blank\"\n};\noptions.AllowedUrlSchemes.Add(\"https\");\n\ndoc.ExportToHtml(\"report.html\", options);"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Where does HtmlExportOptions live in the IronWord API?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "HtmlExportOptions is a class in the IronWord.Rendering namespace, shipped in IronWord.dll. It extends the RenderOptions base class. Construct it with new HtmlExportOptions() and pass it to the HTML export method on your WordDocument."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you export only certain pages to HTML with IronWord?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Set the Pages property on HtmlExportOptions to a PageRange value that specifies the desired page subset. The export call will then render only those pages into the HTML output."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you control CSS and resource embedding during DOCX-to-HTML export?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "HtmlExportOptions exposes a Css property of type HtmlCssOptions and a Resources property of type HtmlResourceOptions. Configure those handles to choose between embedded and linked stylesheets and to control how images and other assets are written out."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you restrict which URL schemes appear in the exported HTML?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Add permitted scheme strings such as 'https' to the AllowedUrlSchemes list on HtmlExportOptions before calling the export method. Any URL in the source document whose scheme is not in the list will be excluded from the output."
+        }
+      }
+    ]
+  }
+]
+    </script>
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+        
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              
+              <a class="navbar-brand" href="../api/">
+                <img id="logo" class="svg" src="../logo.svg" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search the API..." autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+        
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+        
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first="First" data-prev="Previous" data-next="Next" data-last="Last"></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+        
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="IronWord.Rendering.HtmlExportOptions">
+  
+  
+  <h1 id="IronWord_Rendering_HtmlExportOptions" data-uid="IronWord.Rendering.HtmlExportOptions" class="text-break">Class HtmlExportOptions
+  </h1>
+  <div class="markdown level0 summary"><p>Options for DOCX → HTML conversion.</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><span class="xref">System.Object</span></div>
+    <div class="level1"><a class="xref" href="IronWord.Rendering.RenderOptions.html">RenderOptions</a></div>
+    <div class="level2"><span class="xref">HtmlExportOptions</span></div>
+  </div>
+  <div class="inheritedMembers">
+    <h5>Inherited Members</h5>
+    <div>
+      <a class="xref" href="IronWord.Rendering.RenderOptions.html#IronWord_Rendering_RenderOptions_Fonts">RenderOptions.Fonts</a>
+    </div>
+    <div>
+      <a class="xref" href="IronWord.Rendering.RenderOptions.html#IronWord_Rendering_RenderOptions_Content">RenderOptions.Content</a>
+    </div>
+    <div>
+      <a class="xref" href="IronWord.Rendering.RenderOptions.html#IronWord_Rendering_RenderOptions_Limits">RenderOptions.Limits</a>
+    </div>
+    <div>
+      <a class="xref" href="IronWord.Rendering.RenderOptions.html#IronWord_Rendering_RenderOptions_PageSetup">RenderOptions.PageSetup</a>
+    </div>
+    <div>
+      <a class="xref" href="IronWord.Rendering.RenderOptions.html#IronWord_Rendering_RenderOptions_FirstPageNumber">RenderOptions.FirstPageNumber</a>
+    </div>
+    <div>
+      <a class="xref" href="IronWord.Rendering.RenderOptions.html#IronWord_Rendering_RenderOptions_NumPagesIncludesPrecedingPages">RenderOptions.NumPagesIncludesPrecedingPages</a>
+    </div>
+    <div>
+      <a class="xref" href="IronWord.Rendering.RenderOptions.html#IronWord_Rendering_RenderOptions_WarningCallback">RenderOptions.WarningCallback</a>
+    </div>
+    <div>
+      <a class="xref" href="IronWord.Rendering.RenderOptions.html#IronWord_Rendering_RenderOptions_Progress">RenderOptions.Progress</a>
+    </div>
+  </div>
+  <h6><strong>Namespace</strong>: <a class="xref" href="IronWord.Rendering.html">IronWord.Rendering</a></h6>
+  <h6><strong>Assembly</strong>: IronWord.dll</h6>
+  <h5 id="IronWord_Rendering_HtmlExportOptions_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class HtmlExportOptions : RenderOptions</code></pre>
+  </div>
+    <!-- archetype-N:start HtmlExportOptions treatment=full sub_variant=class -->
+  <div class="archetype-n-overview" data-treatment="full" data-sub-variant="class">
+<p>Fine-grained control over every aspect of a DOCX-to-HTML conversion is the job of <code>HtmlExportOptions</code>. Construct one with <code>new HtmlExportOptions()</code>, configure its properties, and pass it to the export call to produce HTML that matches the structure, styling, and resource-handling requirements of the target environment. The object extends <code>RenderOptions</code> and lives in the <code>IronWord.Rendering</code> namespace inside <code>IronWord.dll</code>.</p>
+<p>The sixteen properties divide naturally into four functional areas:</p>
+<p>**Document structure and identity:** <code>DocumentType</code> selects the HTML variant (full document, fragment, and so on). <code>Title</code> sets the <code>&lt;title&gt;</code> element. <code>Language</code> writes the <code>lang</code> attribute on the root element. <code>Toc</code> controls whether a table of contents is injected via <code>HtmlTocMode</code>. <code>Pages</code> accepts a <code>PageRange</code> to export only a subset of the document.</p>
+<p>**Presentation and formatting:** <code>Css</code> exposes an <code>HtmlCssOptions</code> handle for controlling how stylesheets are embedded or linked. <code>PrettyPrint</code> enables human-readable indented output. <code>Mode</code> selects the overall rendering strategy through <code>HtmlMode</code>. <code>HeadersFooters</code> determines how page headers and footers are handled via <code>HtmlHeaderFooterMode</code>.</p>
+<p>**Math and interactivity:** <code>MathML</code> toggles MathML output for equations. <code>MathOutput</code> refines the math rendering strategy through <code>HtmlMathOutput</code>. <code>InteractiveForms</code> preserves form fields as interactive HTML input elements rather than flattening them.</p>
+<p>**Resources and links:** <code>Resources</code> returns an <code>HtmlResourceOptions</code> handle that governs how images and other embedded assets are written out. <code>AllowedUrlSchemes</code> is a <code>List&lt;string&gt;</code> that whitelists the URL schemes permitted in the output. <code>LinkTarget</code> sets the <code>target</code> attribute applied to hyperlinks.</p>
+<p>Because <code>HtmlExportOptions</code> inherits from <code>RenderOptions</code>, any base-class settings you configure are respected alongside the HTML-specific ones, so the two layers compose cleanly.</p>
+<div class="codewrapper"><pre><code class="lang-csharp hljs">using IronWord;
+using IronWord.Rendering;
+
+using var doc = new WordDocument(&quot;report.docx&quot;);
+
+var options = new HtmlExportOptions
+{
+    DocumentType   = HtmlDocumentType.Html5,
+    Title          = &quot;Quarterly Report&quot;,
+    Language       = &quot;en&quot;,
+    PrettyPrint    = true,
+    InteractiveForms = false,
+    HeadersFooters = HtmlHeaderFooterMode.Default,
+    MathML         = true,
+    LinkTarget     = &quot;_blank&quot;
+};
+options.AllowedUrlSchemes.Add(&quot;https&quot;);
+
+doc.ExportToHtml(&quot;report.html&quot;, options);</code></pre></div>
+<p>The <a href="https://ironsoftware.com/csharp/word/get-started/">get started guide</a> covers installation and licensing. The <a href="https://ironsoftware.com/csharp/word/how-to/export-word-to-html/">export Word to HTML how-to</a> walks through a full conversion workflow. The <a href="https://ironsoftware.com/csharp/word/examples/html-export-options/">HTML export options example</a> demonstrates resource embedding and CSS control. The <a href="https://ironsoftware.com/csharp/word/docs/">IronWord docs index</a> lists all rendering topics.</p>
+  </div>
+  <!-- archetype-N:end -->
+  <h3 id="constructors">Constructors
+  </h3>
+  
+  
+  <a id="IronWord_Rendering_HtmlExportOptions__ctor_" data-uid="IronWord.Rendering.HtmlExportOptions.#ctor*"></a>
+  <h4 id="IronWord_Rendering_HtmlExportOptions__ctor" data-uid="IronWord.Rendering.HtmlExportOptions.#ctor">HtmlExportOptions()</h4>
+  <div class="markdown level1 summary"><p>Creates HTML options with the defaults.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HtmlExportOptions()</code></pre>
+  </div>
+  <h3 id="properties">Properties
+  </h3>
+  
+  
+  <a id="IronWord_Rendering_HtmlExportOptions_AllowedUrlSchemes_" data-uid="IronWord.Rendering.HtmlExportOptions.AllowedUrlSchemes*"></a>
+  <h4 id="IronWord_Rendering_HtmlExportOptions_AllowedUrlSchemes" data-uid="IronWord.Rendering.HtmlExportOptions.AllowedUrlSchemes">AllowedUrlSchemes</h4>
+  <div class="markdown level1 summary"><p>URL schemes allowed in links. Everything else is removed. Default http, https, mailto, tel.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public List&lt;string&gt; AllowedUrlSchemes { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Collections.Generic.List</span>&lt;<span class="xref">System.String</span>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_HtmlExportOptions_Css_" data-uid="IronWord.Rendering.HtmlExportOptions.Css*"></a>
+  <h4 id="IronWord_Rendering_HtmlExportOptions_Css" data-uid="IronWord.Rendering.HtmlExportOptions.Css">Css</h4>
+  <div class="markdown level1 summary"><p>CSS options.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HtmlCssOptions Css { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.HtmlCssOptions.html">HtmlCssOptions</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_HtmlExportOptions_DocumentType_" data-uid="IronWord.Rendering.HtmlExportOptions.DocumentType*"></a>
+  <h4 id="IronWord_Rendering_HtmlExportOptions_DocumentType" data-uid="IronWord.Rendering.HtmlExportOptions.DocumentType">DocumentType</h4>
+  <div class="markdown level1 summary"><p>Whole document or fragment. Default <a class="xref" href="IronWord.Rendering.HtmlDocumentType.html#IronWord_Rendering_HtmlDocumentType_Html5">Html5</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HtmlDocumentType DocumentType { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.HtmlDocumentType.html">HtmlDocumentType</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_HtmlExportOptions_HeadersFooters_" data-uid="IronWord.Rendering.HtmlExportOptions.HeadersFooters*"></a>
+  <h4 id="IronWord_Rendering_HtmlExportOptions_HeadersFooters" data-uid="IronWord.Rendering.HtmlExportOptions.HeadersFooters">HeadersFooters</h4>
+  <div class="markdown level1 summary"><p>Headers and footers in flow mode. Default <a class="xref" href="IronWord.Rendering.HtmlHeaderFooterMode.html#IronWord_Rendering_HtmlHeaderFooterMode_None">None</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HtmlHeaderFooterMode HeadersFooters { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.HtmlHeaderFooterMode.html">HtmlHeaderFooterMode</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_HtmlExportOptions_InteractiveForms_" data-uid="IronWord.Rendering.HtmlExportOptions.InteractiveForms*"></a>
+  <h4 id="IronWord_Rendering_HtmlExportOptions_InteractiveForms" data-uid="IronWord.Rendering.HtmlExportOptions.InteractiveForms">InteractiveForms</h4>
+  <div class="markdown level1 summary"><p>Render content controls and legacy form fields as interactive HTML inputs. Default false (static text).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool InteractiveForms { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Boolean</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_HtmlExportOptions_Language_" data-uid="IronWord.Rendering.HtmlExportOptions.Language*"></a>
+  <h4 id="IronWord_Rendering_HtmlExportOptions_Language" data-uid="IronWord.Rendering.HtmlExportOptions.Language">Language</h4>
+  <div class="markdown level1 summary"><p>Language of the document (default: from the document).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Language { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.String</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_HtmlExportOptions_LinkTarget_" data-uid="IronWord.Rendering.HtmlExportOptions.LinkTarget*"></a>
+  <h4 id="IronWord_Rendering_HtmlExportOptions_LinkTarget" data-uid="IronWord.Rendering.HtmlExportOptions.LinkTarget">LinkTarget</h4>
+  <div class="markdown level1 summary"><p>Target for external links (e.g. &quot;_blank&quot;). Default none.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string LinkTarget { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.String</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_HtmlExportOptions_MathML_" data-uid="IronWord.Rendering.HtmlExportOptions.MathML*"></a>
+  <h4 id="IronWord_Rendering_HtmlExportOptions_MathML" data-uid="IronWord.Rendering.HtmlExportOptions.MathML">MathML</h4>
+  <div class="markdown level1 summary"><p>Render equations as MathML (true, default) or plain text (false).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool MathML { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Boolean</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_HtmlExportOptions_MathOutput_" data-uid="IronWord.Rendering.HtmlExportOptions.MathOutput*"></a>
+  <h4 id="IronWord_Rendering_HtmlExportOptions_MathOutput" data-uid="IronWord.Rendering.HtmlExportOptions.MathOutput">MathOutput</h4>
+  <div class="markdown level1 summary"><p>Equation rendering in flow mode: MathML (default), an SVG drawing, or both. See <a class="xref" href="IronWord.Rendering.HtmlMathOutput.html">HtmlMathOutput</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HtmlMathOutput MathOutput { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.HtmlMathOutput.html">HtmlMathOutput</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_HtmlExportOptions_Mode_" data-uid="IronWord.Rendering.HtmlExportOptions.Mode*"></a>
+  <h4 id="IronWord_Rendering_HtmlExportOptions_Mode" data-uid="IronWord.Rendering.HtmlExportOptions.Mode">Mode</h4>
+  <div class="markdown level1 summary"><p>Flow (semantic) or fixed (page-faithful) HTML. Default <a class="xref" href="IronWord.Rendering.HtmlMode.html#IronWord_Rendering_HtmlMode_Flow">Flow</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HtmlMode Mode { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.HtmlMode.html">HtmlMode</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_HtmlExportOptions_Pages_" data-uid="IronWord.Rendering.HtmlExportOptions.Pages*"></a>
+  <h4 id="IronWord_Rendering_HtmlExportOptions_Pages" data-uid="IronWord.Rendering.HtmlExportOptions.Pages">Pages</h4>
+  <div class="markdown level1 summary"><p>Fixed mode: pages to include. Default all.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PageRange Pages { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.PageRange.html">PageRange</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_HtmlExportOptions_PrettyPrint_" data-uid="IronWord.Rendering.HtmlExportOptions.PrettyPrint*"></a>
+  <h4 id="IronWord_Rendering_HtmlExportOptions_PrettyPrint" data-uid="IronWord.Rendering.HtmlExportOptions.PrettyPrint">PrettyPrint</h4>
+  <div class="markdown level1 summary"><p>Indent the output. Default false.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool PrettyPrint { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Boolean</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_HtmlExportOptions_Resources_" data-uid="IronWord.Rendering.HtmlExportOptions.Resources*"></a>
+  <h4 id="IronWord_Rendering_HtmlExportOptions_Resources" data-uid="IronWord.Rendering.HtmlExportOptions.Resources">Resources</h4>
+  <div class="markdown level1 summary"><p>Image and font resources.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HtmlResourceOptions Resources { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.HtmlResourceOptions.html">HtmlResourceOptions</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_HtmlExportOptions_Title_" data-uid="IronWord.Rendering.HtmlExportOptions.Title*"></a>
+  <h4 id="IronWord_Rendering_HtmlExportOptions_Title" data-uid="IronWord.Rendering.HtmlExportOptions.Title">Title</h4>
+  <div class="markdown level1 summary"><p>Document title (default: the document's title property, else the first heading).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Title { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.String</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_HtmlExportOptions_Toc_" data-uid="IronWord.Rendering.HtmlExportOptions.Toc*"></a>
+  <h4 id="IronWord_Rendering_HtmlExportOptions_Toc" data-uid="IronWord.Rendering.HtmlExportOptions.Toc">Toc</h4>
+  <div class="markdown level1 summary"><p>Table of contents entries. Default <a class="xref" href="IronWord.Rendering.HtmlTocMode.html#IronWord_Rendering_HtmlTocMode_Links">Links</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HtmlTocMode Toc { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.HtmlTocMode.html">HtmlTocMode</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  <div class="inheritance">
+    <h3>Inherited members</h3>
+    <div class="level">
+      <a class="xref" href="IronWord.Rendering.RenderOptions.html#IronWord_Rendering_RenderOptions_Fonts">Fonts</a>
+    </div>
+    <div class="level">
+      <a class="xref" href="IronWord.Rendering.RenderOptions.html#IronWord_Rendering_RenderOptions_Content">Content</a>
+    </div>
+    <div class="level">
+      <a class="xref" href="IronWord.Rendering.RenderOptions.html#IronWord_Rendering_RenderOptions_Limits">Limits</a>
+    </div>
+    <div class="level">
+      <a class="xref" href="IronWord.Rendering.RenderOptions.html#IronWord_Rendering_RenderOptions_PageSetup">PageSetup</a>
+    </div>
+    <div class="level">
+      <a class="xref" href="IronWord.Rendering.RenderOptions.html#IronWord_Rendering_RenderOptions_FirstPageNumber">FirstPageNumber</a>
+    </div>
+    <div class="level">
+      <a class="xref" href="IronWord.Rendering.RenderOptions.html#IronWord_Rendering_RenderOptions_NumPagesIncludesPrecedingPages">NumPagesIncludesPrecedingPages</a>
+    </div>
+    <div class="level">
+      <a class="xref" href="IronWord.Rendering.RenderOptions.html#IronWord_Rendering_RenderOptions_WarningCallback">WarningCallback</a>
+    </div>
+    <div class="level">
+      <a class="xref" href="IronWord.Rendering.RenderOptions.html#IronWord_Rendering_RenderOptions_Progress">Progress</a>
+    </div>
+  </div>
+  
+</article>
+          </div>
+           
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                </ul>
+              </div>
+              <div class="toggle-mode">
+                <div class="icon">
+                  <i aria-hidden="true">☀</i>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="switch-style">
+                  <span class="slider round"></span>
+                </label>
+                <div class="icon">
+                  <i aria-hidden="true">☾</i>
+                </div>
+                <script type="text/javascript" src="../styles/toggle-theme.js"></script>
+              </div>
+          
+                <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>Downloads</h5>
+                <ul class="api-reference-right-sidebar">
+                  <li class="api-reference-right-sidebar__list-item api-reference-right-sidebar__list-item--download-icon">
+                    <a href="https://www.nuget.org/packages/IronWord/" target="_blank" class="api-reference-right-sidebar__link">
+                      Download with NuGet
+                    </a>
+                  </li>
+                  <li class="api-reference-right-sidebar__list-item api-reference-right-sidebar__list-item--key-icon ">
+                    <a href="#trial-license" target="_blank" class="api-reference-right-sidebar__link">Start for Free</a>
+                  </li>
+                </ul>
+                <h5>In This Article</h5>
+                <div></div>
+                </nav>
+          
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+            <div style='text-align:center'><a class='nuget-cta' href='https://www.nuget.org/packages/IronWord' target='_blank'><i class='nuget-icon'></i> Install with NuGet</a></div>
+            
+          </div>
+        </div>
+      </footer>    </div>
+    
+    <script type="text/javascript" src="../styles/docfx.vendor.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+    <script type="text/javascript" src="../styles/iron.js"></script>
+  </body>
+</html>

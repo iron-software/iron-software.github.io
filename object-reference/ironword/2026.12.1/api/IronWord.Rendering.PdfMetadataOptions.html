@@ -1,0 +1,461 @@
+﻿<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html lang='en'>
+  
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <!-- archetype-N alt meta variants -->
+    <!--
+      v1 (algorithm) title:       PdfMetadataOptions Class - IronWord C# API
+      v2 (human)     title:       PdfMetadataOptions: Set PDF Metadata in C#
+      v1 (algorithm) description: Use PdfMetadataOptions in IronWord C# to set PDF title, author, subject, keywords, language, and creation date when exporting Word documents to PDF.
+      v2 (human)     description: Control PDF document metadata in C# with IronWord's PdfMetadataOptions: set title, author, keywords, language, and creation date before export.
+    -->
+    <!-- /archetype-N alt meta variants -->
+    <title>PdfMetadataOptions Class | IronWord C# API</title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="PdfMetadataOptions Class | IronWord C# API">
+    <meta name="description" content="Reference for IronWord PdfMetadataOptions in C#: override PDF title, author, subject, keywords, language, and CreationDate on Word-to-PDF export.">
+    <meta name="generator" content="docfx 2.59.4.0">
+    
+    <link rel="shortcut icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../styles/docfx.vendor.css">
+    <link rel="stylesheet" href="../styles/docfx.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="https://ironsoftware.com/front/fonts/fontawesome/subset/css/all.min.css">
+        <link rel="canonical" href="https://ironsoftware.com/word/csharp/object-reference/api/IronWord.Rendering.PdfMetadataOptions.html">
+    <script src="https://ironpdf.com/front/js/jquery.min.js"></script>
+    <meta property="docfx:navrel" content="../toc.html">
+    <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+      <script type="application/ld+json" data-archetype-n="1" data-treatment="full" data-sub-variant="class">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "PdfMetadataOptions Class | IronWord C# API",
+    "name": "PdfMetadataOptions class | IronWord C# API",
+    "url": "https://ironsoftware.com/csharp/word/object-reference/api/IronWord.Rendering.PdfMetadataOptions.html",
+    "abstract": "Precise control over the PDF document information dictionary is what PdfMetadataOptions in IronWord.Rendering provides. Construct one with the default constructor, assign any combination of Title, Author, Subject, Keywords, Language, Creator, and the nullable CreationDate, then pass the object to the PDF export method. Fields left null fall back to the DOCX core properties, so overrides can be selective. The class is shipped in IronWord.dll and extends Object.",
+    "description": "Reference for IronWord PdfMetadataOptions in C#: override PDF title, author, subject, keywords, language, and CreationDate on Word-to-PDF export.",
+    "inLanguage": "en-US",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "IronWord",
+      "url": "https://ironsoftware.com/csharp/word/"
+    },
+    "hasPart": [
+      {
+        "@type": "SoftwareSourceCode",
+        "programmingLanguage": "C#",
+        "codeSampleType": "code snippet",
+        "text": "using IronWord;\nusing IronWord.Rendering;\n\nvar doc = WordDocument.FromFile(\"report.docx\");\n\nvar meta = new PdfMetadataOptions\n{\n    Title    = \"Q2 Financial Report\",\n    Author   = \"Finance Team\",\n    Subject  = \"Quarterly earnings summary\",\n    Keywords = \"finance, earnings, Q2\",\n    Language = \"en-US\",\n    CreationDate = new DateTime(2024, 7, 1)\n};\n\ndoc.ExportToPdf(\"report.pdf\", new PdfSaveOptions { MetadataOptions = meta });"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Where does PdfMetadataOptions live in the IronWord API?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "PdfMetadataOptions is a class in the IronWord.Rendering namespace, shipped in IronWord.dll. It extends Object directly and is constructed with new PdfMetadataOptions() before being passed to the PDF export method on WordDocument."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you override PDF metadata when exporting a Word document with IronWord?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Construct a PdfMetadataOptions object, set whichever string properties you need (Title, Author, Subject, Keywords, Language, Creator) and optionally assign CreationDate as a DateTime, then supply the object to the PDF export call via PdfSaveOptions.MetadataOptions."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What happens to metadata fields left null on PdfMetadataOptions?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Any property left at its default null value is not overridden; IronWord falls back to the corresponding core property already stored in the DOCX file. This allows selective overrides without clearing all existing document information."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why would you set CreationDate explicitly on PdfMetadataOptions?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Setting CreationDate is useful when the export runs on a build server whose system clock differs from the document's authoring date, or when regenerating a PDF that must carry the same creation timestamp as a previously issued version for archival or compliance purposes."
+        }
+      }
+    ]
+  }
+]
+    </script>
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+        
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              
+              <a class="navbar-brand" href="../api/">
+                <img id="logo" class="svg" src="../logo.svg" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search the API..." autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+        
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+        
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first="First" data-prev="Previous" data-next="Next" data-last="Last"></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+        
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="IronWord.Rendering.PdfMetadataOptions">
+  
+  
+  <h1 id="IronWord_Rendering_PdfMetadataOptions" data-uid="IronWord.Rendering.PdfMetadataOptions" class="text-break">Class PdfMetadataOptions
+  </h1>
+  <div class="markdown level0 summary"><p>Document information written to the PDF (defaults come from the DOCX core properties).</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><span class="xref">System.Object</span></div>
+    <div class="level1"><span class="xref">PdfMetadataOptions</span></div>
+  </div>
+  <h6><strong>Namespace</strong>: <a class="xref" href="IronWord.Rendering.html">IronWord.Rendering</a></h6>
+  <h6><strong>Assembly</strong>: IronWord.dll</h6>
+  <h5 id="IronWord_Rendering_PdfMetadataOptions_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class PdfMetadataOptions : Object</code></pre>
+  </div>
+    <!-- archetype-N:start PdfMetadataOptions treatment=full sub_variant=class -->
+  <div class="archetype-n-overview" data-treatment="full" data-sub-variant="class">
+<p>Precise control over the PDF document information dictionary is what <code>PdfMetadataOptions</code> delivers. When IronWord exports a Word document to PDF, the output file carries metadata fields such as title, author, and subject that PDF viewers, search indexers, and document management systems read. By default those fields are populated from the DOCX core properties, but constructing a <code>PdfMetadataOptions</code> object and assigning its properties lets you override every field independently before the export call.</p>
+<p>The class lives in <code>IronWord.Rendering</code> and extends <code>Object</code> directly. All eight members are straightforward: a default constructor <code>PdfMetadataOptions()</code> and seven string or nullable properties. <code>Title</code> and <code>Subject</code> describe the document content; <code>Author</code> and <code>Creator</code> record who wrote it and which application produced it; <code>Keywords</code> supplies a comma-separated tag list for search; <code>Language</code> accepts a BCP 47 language tag such as <code>&quot;en-US&quot;</code>; and <code>CreationDate</code>, typed <code>Nullable&lt;DateTime&gt;</code>, stamps the document with an explicit creation timestamp rather than the export moment.</p>
+<p>A typical workflow constructs the object, sets whichever fields matter for the target system, and passes it to the PDF export method on the <code>WordDocument</code>. Fields left at their default <code>null</code> value fall back to whatever the DOCX core properties contain, so you can override selectively without clearing the rest.</p>
+<div class="codewrapper"><pre><code class="lang-csharp hljs">using IronWord;
+using IronWord.Rendering;
+
+var doc = WordDocument.FromFile(&quot;report.docx&quot;);
+
+var meta = new PdfMetadataOptions
+{
+    Title    = &quot;Q2 Financial Report&quot;,
+    Author   = &quot;Finance Team&quot;,
+    Subject  = &quot;Quarterly earnings summary&quot;,
+    Keywords = &quot;finance, earnings, Q2&quot;,
+    Language = &quot;en-US&quot;,
+    CreationDate = new DateTime(2024, 7, 1)
+};
+
+doc.ExportToPdf(&quot;report.pdf&quot;, new PdfSaveOptions { MetadataOptions = meta });</code></pre></div>
+<p>Keeping metadata accurate matters beyond cosmetics: PDF/A archival standards require a populated title and language tag, and enterprise content management platforms index documents by author and keyword. Setting <code>CreationDate</code> explicitly is useful when the export pipeline runs on a build server whose clock differs from the document's authoring date, or when regenerating a PDF that must match a previously issued version.</p>
+<p>Explore related topics in the <a href="https://ironsoftware.com/csharp/word/how-to/export-pdf/">IronWord PDF export how-to</a>, the <a href="https://ironsoftware.com/csharp/word/examples/export-to-pdf/">Word to PDF examples</a>, the <a href="https://ironsoftware.com/csharp/word/how-to/document-properties/">document properties guide</a>, and the <a href="https://ironsoftware.com/csharp/word/get-started/">getting started page</a>.</p>
+  </div>
+  <!-- archetype-N:end -->
+  <h3 id="constructors">Constructors
+  </h3>
+  
+  
+  <a id="IronWord_Rendering_PdfMetadataOptions__ctor_" data-uid="IronWord.Rendering.PdfMetadataOptions.#ctor*"></a>
+  <h4 id="IronWord_Rendering_PdfMetadataOptions__ctor" data-uid="IronWord.Rendering.PdfMetadataOptions.#ctor">PdfMetadataOptions()</h4>
+  <div class="markdown level1 summary"><p>Creates empty metadata options (the document's own properties are used).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PdfMetadataOptions()</code></pre>
+  </div>
+  <h3 id="properties">Properties
+  </h3>
+  
+  
+  <a id="IronWord_Rendering_PdfMetadataOptions_Author_" data-uid="IronWord.Rendering.PdfMetadataOptions.Author*"></a>
+  <h4 id="IronWord_Rendering_PdfMetadataOptions_Author" data-uid="IronWord.Rendering.PdfMetadataOptions.Author">Author</h4>
+  <div class="markdown level1 summary"><p>Author.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Author { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.String</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_PdfMetadataOptions_CreationDate_" data-uid="IronWord.Rendering.PdfMetadataOptions.CreationDate*"></a>
+  <h4 id="IronWord_Rendering_PdfMetadataOptions_CreationDate" data-uid="IronWord.Rendering.PdfMetadataOptions.CreationDate">CreationDate</h4>
+  <div class="markdown level1 summary"><p>Creation date (default: the document's created date).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Nullable&lt;DateTime&gt; CreationDate { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Nullable</span>&lt;<span class="xref">System.DateTime</span>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_PdfMetadataOptions_Creator_" data-uid="IronWord.Rendering.PdfMetadataOptions.Creator*"></a>
+  <h4 id="IronWord_Rendering_PdfMetadataOptions_Creator" data-uid="IronWord.Rendering.PdfMetadataOptions.Creator">Creator</h4>
+  <div class="markdown level1 summary"><p>Creating application.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Creator { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.String</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_PdfMetadataOptions_Keywords_" data-uid="IronWord.Rendering.PdfMetadataOptions.Keywords*"></a>
+  <h4 id="IronWord_Rendering_PdfMetadataOptions_Keywords" data-uid="IronWord.Rendering.PdfMetadataOptions.Keywords">Keywords</h4>
+  <div class="markdown level1 summary"><p>Keywords.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Keywords { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.String</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_PdfMetadataOptions_Language_" data-uid="IronWord.Rendering.PdfMetadataOptions.Language*"></a>
+  <h4 id="IronWord_Rendering_PdfMetadataOptions_Language" data-uid="IronWord.Rendering.PdfMetadataOptions.Language">Language</h4>
+  <div class="markdown level1 summary"><p>Natural language of the document (BCP 47, e.g. &quot;en-US&quot;).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Language { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.String</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_PdfMetadataOptions_Subject_" data-uid="IronWord.Rendering.PdfMetadataOptions.Subject*"></a>
+  <h4 id="IronWord_Rendering_PdfMetadataOptions_Subject" data-uid="IronWord.Rendering.PdfMetadataOptions.Subject">Subject</h4>
+  <div class="markdown level1 summary"><p>Subject.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Subject { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.String</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_PdfMetadataOptions_Title_" data-uid="IronWord.Rendering.PdfMetadataOptions.Title*"></a>
+  <h4 id="IronWord_Rendering_PdfMetadataOptions_Title" data-uid="IronWord.Rendering.PdfMetadataOptions.Title">Title</h4>
+  <div class="markdown level1 summary"><p>Title (default: the document's title property).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Title { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.String</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+</article>
+          </div>
+           
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                </ul>
+              </div>
+              <div class="toggle-mode">
+                <div class="icon">
+                  <i aria-hidden="true">☀</i>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="switch-style">
+                  <span class="slider round"></span>
+                </label>
+                <div class="icon">
+                  <i aria-hidden="true">☾</i>
+                </div>
+                <script type="text/javascript" src="../styles/toggle-theme.js"></script>
+              </div>
+          
+                <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>Downloads</h5>
+                <ul class="api-reference-right-sidebar">
+                  <li class="api-reference-right-sidebar__list-item api-reference-right-sidebar__list-item--download-icon">
+                    <a href="https://www.nuget.org/packages/IronWord/" target="_blank" class="api-reference-right-sidebar__link">
+                      Download with NuGet
+                    </a>
+                  </li>
+                  <li class="api-reference-right-sidebar__list-item api-reference-right-sidebar__list-item--key-icon ">
+                    <a href="#trial-license" target="_blank" class="api-reference-right-sidebar__link">Start for Free</a>
+                  </li>
+                </ul>
+                <h5>In This Article</h5>
+                <div></div>
+                </nav>
+          
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+            <div style='text-align:center'><a class='nuget-cta' href='https://www.nuget.org/packages/IronWord' target='_blank'><i class='nuget-icon'></i> Install with NuGet</a></div>
+            
+          </div>
+        </div>
+      </footer>    </div>
+    
+    <script type="text/javascript" src="../styles/docfx.vendor.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+    <script type="text/javascript" src="../styles/iron.js"></script>
+  </body>
+</html>
