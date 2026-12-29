@@ -1,0 +1,447 @@
+﻿<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html lang='en'>
+  
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <!-- archetype-N alt meta variants -->
+    <!--
+      v1 (algorithm) title:       LayoutLine Class - IronWord C# API Reference
+      v2 (human)     title:       LayoutLine: Rendered Line Data in C# IronWord
+      v1 (algorithm) description: Use the IronWord LayoutLine class in C# to read rendered text line geometry: X, Y, Width, Height, Baseline, Text, and BodyParagraphIndex per line.
+      v2 (human)     description: Inspect every rendered text line in C# with IronWord LayoutLine: position, size, baseline, decoded text, and source paragraph index, all in one record.
+    -->
+    <!-- /archetype-N alt meta variants -->
+    <title>LayoutLine Class | IronWord C# API Reference</title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="LayoutLine Class | IronWord C# API Reference">
+    <meta name="description" content="Reference for IronWord LayoutLine in C#: access X, Y, Width, Height, Baseline, Text, and BodyParagraphIndex for each laid-out text line.">
+    <meta name="generator" content="docfx 2.59.4.0">
+    
+    <link rel="shortcut icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../styles/docfx.vendor.css">
+    <link rel="stylesheet" href="../styles/docfx.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="https://ironsoftware.com/front/fonts/fontawesome/subset/css/all.min.css">
+        <link rel="canonical" href="https://ironsoftware.com/word/csharp/object-reference/api/IronWord.Rendering.LayoutLine.html">
+    <script src="https://ironpdf.com/front/js/jquery.min.js"></script>
+    <meta property="docfx:navrel" content="../toc.html">
+    <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+      <script type="application/ld+json" data-archetype-n="1" data-treatment="full" data-sub-variant="class">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "LayoutLine Class | IronWord C# API Reference",
+    "name": "LayoutLine class | IronWord C# API",
+    "url": "https://ironsoftware.com/csharp/word/object-reference/api/IronWord.Rendering.LayoutLine.html",
+    "abstract": "Precise line-level rendering data for a Word document is available through the IronWord LayoutLine class in the IronWord.Rendering namespace, shipped in IronWord.dll. Each instance exposes the line's position (X, Y), bounding size (Width, Height), typographic Baseline offset, decoded Text content, and the BodyParagraphIndex that links the line back to its source paragraph. All properties are read-only; LayoutLine is a pure observation record produced by the layout engine, not constructed directly by application code.",
+    "description": "Reference for IronWord LayoutLine in C#: access X, Y, Width, Height, Baseline, Text, and BodyParagraphIndex for each laid-out text line.",
+    "inLanguage": "en-US",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "IronWord",
+      "url": "https://ironsoftware.com/csharp/word/"
+    },
+    "hasPart": [
+      {
+        "@type": "SoftwareSourceCode",
+        "programmingLanguage": "C#",
+        "codeSampleType": "code snippet",
+        "text": "using IronWord;\nusing IronWord.Rendering;\n\nusing var doc = new WordDocument(\"report.docx\");\nforeach (LayoutLine line in doc.GetLayoutLines())\n{\n    if (line.BodyParagraphIndex == 2)\n        Console.WriteLine(\n            $\"Para 2 | '{line.Text}' at ({line.X:F1}, {line.Y:F1}) \" +\n            $\"size {line.Width:F1}x{line.Height:F1} baseline+{line.Baseline:F1}\");\n}"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Where does LayoutLine live in the IronWord API?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "LayoutLine is a class in the IronWord.Rendering namespace, shipped in IronWord.dll. It derives from System.Object and is a read-only record produced by IronWord's layout engine; you do not construct it directly."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does BodyParagraphIndex tell you on a LayoutLine?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "BodyParagraphIndex is a zero-based integer that identifies which body paragraph in the document the rendered line belongs to. Use it to group LayoutLine instances by paragraph or to correlate layout output back to the source document structure."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you use LayoutLine geometry to draw a highlight rectangle in C#?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Read the X and Y properties for the top-left origin, then Width and Height for the bounding rectangle. Combine those four values to define the highlight box. Use Baseline when you need to align a custom underline or annotation with the actual text baseline rather than the top of the line."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does LayoutLine differ from a paragraph or run in IronWord?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A paragraph or run represents the logical document structure before layout. LayoutLine is a post-layout record that reflects how the text was actually broken into lines and positioned on the page, including pixel-level geometry. One paragraph can produce multiple LayoutLine instances depending on line wrapping."
+        }
+      }
+    ]
+  }
+]
+    </script>
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+        
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              
+              <a class="navbar-brand" href="../api/">
+                <img id="logo" class="svg" src="../logo.svg" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search the API..." autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+        
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+        
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first="First" data-prev="Previous" data-next="Next" data-last="Last"></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+        
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="IronWord.Rendering.LayoutLine">
+  
+  
+  <h1 id="IronWord_Rendering_LayoutLine" data-uid="IronWord.Rendering.LayoutLine" class="text-break">Class LayoutLine
+  </h1>
+  <div class="markdown level0 summary"><p>A laid-out text line.</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><span class="xref">System.Object</span></div>
+    <div class="level1"><span class="xref">LayoutLine</span></div>
+  </div>
+  <h6><strong>Namespace</strong>: <a class="xref" href="IronWord.Rendering.html">IronWord.Rendering</a></h6>
+  <h6><strong>Assembly</strong>: IronWord.dll</h6>
+  <h5 id="IronWord_Rendering_LayoutLine_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class LayoutLine : Object</code></pre>
+  </div>
+    <!-- archetype-N:start LayoutLine treatment=full sub_variant=class -->
+  <div class="archetype-n-overview" data-treatment="full" data-sub-variant="class">
+<p>A precise, read-only record of a single rendered text line, <code>LayoutLine</code> gives you every geometric and textual detail needed to map document content onto a canvas, a PDF overlay, or a custom annotation layer. After IronWord lays out a document, each line of body text is represented as a <code>LayoutLine</code> carrying its decoded string, its position, its dimensions, and its baseline offset, so you can work with rendered output at line-level granularity rather than at the raw paragraph level.</p>
+<p>**Geometry and content at a glance**</p>
+<p>The seven properties divide naturally into three groups:</p>
+<p>- Position: <code>X</code> and <code>Y</code> give the top-left origin of the line in document units, locating it precisely within the page coordinate system. - Size: <code>Width</code> and <code>Height</code> describe the bounding rectangle of the line, which you use to draw highlight boxes, detect overlaps, or compute line spacing. - Typography: <code>Baseline</code> is the vertical offset from <code>Y</code> to the text baseline, essential for aligning custom glyphs or underlines with the rendered characters. - Content and source: <code>Text</code> is the decoded string for the line, and <code>BodyParagraphIndex</code> identifies which body paragraph in the document the line belongs to, letting you correlate layout output back to the source structure.</p>
+<p>Because all properties are read-only, <code>LayoutLine</code> is a pure observation record. You consume it from the layout engine's output; you do not construct one directly.</p>
+<p>**Working with layout lines**</p>
+<p>A common task is scanning every rendered line to find those that belong to a specific paragraph, then computing a highlight rectangle from <code>X</code>, <code>Y</code>, <code>Width</code>, and <code>Height</code>. The <code>Baseline</code> property is equally useful when you want to draw a custom underline that sits exactly where the font renderer places it, rather than at an arbitrary offset below <code>Y</code>.</p>
+<div class="codewrapper"><pre><code class="lang-csharp hljs">using IronWord;
+using IronWord.Rendering;
+
+using var doc = new WordDocument(&quot;report.docx&quot;);
+foreach (LayoutLine line in doc.GetLayoutLines())
+{
+    if (line.BodyParagraphIndex == 2)
+        Console.WriteLine(
+            $&quot;Para 2 | '{line.Text}' at ({line.X:F1}, {line.Y:F1}) &quot; +
+            $&quot;size {line.Width:F1}x{line.Height:F1} baseline+{line.Baseline:F1}&quot;);
+}</code></pre></div>
+<p><code>BodyParagraphIndex</code> makes it straightforward to group lines by paragraph, and the geometry properties give you everything required to build a bounding box per paragraph in a single pass.</p>
+<p>Explore related capabilities through the <a href="https://ironsoftware.com/csharp/word/docs/">IronWord documentation hub</a>, the <a href="https://ironsoftware.com/csharp/word/how-to/render-word-document/">rendering how-to guide</a>, the <a href="https://ironsoftware.com/csharp/word/examples/extract-text/">text extraction examples</a>, and the <a href="https://ironsoftware.com/csharp/word/get-started/">get-started guide</a>.</p>
+  </div>
+  <!-- archetype-N:end -->
+  <h3 id="properties">Properties
+  </h3>
+  
+  
+  <a id="IronWord_Rendering_LayoutLine_Baseline_" data-uid="IronWord.Rendering.LayoutLine.Baseline*"></a>
+  <h4 id="IronWord_Rendering_LayoutLine_Baseline" data-uid="IronWord.Rendering.LayoutLine.Baseline">Baseline</h4>
+  <div class="markdown level1 summary"><p>Baseline position (points from the top of the page).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public double Baseline { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Double</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_LayoutLine_BodyParagraphIndex_" data-uid="IronWord.Rendering.LayoutLine.BodyParagraphIndex*"></a>
+  <h4 id="IronWord_Rendering_LayoutLine_BodyParagraphIndex" data-uid="IronWord.Rendering.LayoutLine.BodyParagraphIndex">BodyParagraphIndex</h4>
+  <div class="markdown level1 summary"><p>Index of the top-level body paragraph the line belongs to, or -1 (tables, headers, notes).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int BodyParagraphIndex { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Int32</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_LayoutLine_Height_" data-uid="IronWord.Rendering.LayoutLine.Height*"></a>
+  <h4 id="IronWord_Rendering_LayoutLine_Height" data-uid="IronWord.Rendering.LayoutLine.Height">Height</h4>
+  <div class="markdown level1 summary"><p>Height of the line (points).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public double Height { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Double</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_LayoutLine_Text_" data-uid="IronWord.Rendering.LayoutLine.Text*"></a>
+  <h4 id="IronWord_Rendering_LayoutLine_Text" data-uid="IronWord.Rendering.LayoutLine.Text">Text</h4>
+  <div class="markdown level1 summary"><p>The line's text.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Text { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.String</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_LayoutLine_Width_" data-uid="IronWord.Rendering.LayoutLine.Width*"></a>
+  <h4 id="IronWord_Rendering_LayoutLine_Width" data-uid="IronWord.Rendering.LayoutLine.Width">Width</h4>
+  <div class="markdown level1 summary"><p>Width of the line box (points).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public double Width { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Double</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_LayoutLine_X_" data-uid="IronWord.Rendering.LayoutLine.X*"></a>
+  <h4 id="IronWord_Rendering_LayoutLine_X" data-uid="IronWord.Rendering.LayoutLine.X">X</h4>
+  <div class="markdown level1 summary"><p>Left edge (points).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public double X { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Double</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_LayoutLine_Y_" data-uid="IronWord.Rendering.LayoutLine.Y*"></a>
+  <h4 id="IronWord_Rendering_LayoutLine_Y" data-uid="IronWord.Rendering.LayoutLine.Y">Y</h4>
+  <div class="markdown level1 summary"><p>Top edge (points).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public double Y { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Double</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+</article>
+          </div>
+           
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                </ul>
+              </div>
+              <div class="toggle-mode">
+                <div class="icon">
+                  <i aria-hidden="true">☀</i>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="switch-style">
+                  <span class="slider round"></span>
+                </label>
+                <div class="icon">
+                  <i aria-hidden="true">☾</i>
+                </div>
+                <script type="text/javascript" src="../styles/toggle-theme.js"></script>
+              </div>
+          
+                <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>Downloads</h5>
+                <ul class="api-reference-right-sidebar">
+                  <li class="api-reference-right-sidebar__list-item api-reference-right-sidebar__list-item--download-icon">
+                    <a href="https://www.nuget.org/packages/IronWord/" target="_blank" class="api-reference-right-sidebar__link">
+                      Download with NuGet
+                    </a>
+                  </li>
+                  <li class="api-reference-right-sidebar__list-item api-reference-right-sidebar__list-item--key-icon ">
+                    <a href="#trial-license" target="_blank" class="api-reference-right-sidebar__link">Start for Free</a>
+                  </li>
+                </ul>
+                <h5>In This Article</h5>
+                <div></div>
+                </nav>
+          
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+            <div style='text-align:center'><a class='nuget-cta' href='https://www.nuget.org/packages/IronWord' target='_blank'><i class='nuget-icon'></i> Install with NuGet</a></div>
+            
+          </div>
+        </div>
+      </footer>    </div>
+    
+    <script type="text/javascript" src="../styles/docfx.vendor.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+    <script type="text/javascript" src="../styles/iron.js"></script>
+  </body>
+</html>

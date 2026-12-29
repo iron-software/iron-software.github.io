@@ -1,0 +1,389 @@
+﻿<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html lang='en'>
+  
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <!-- archetype-N alt meta variants -->
+    <!--
+      v1 (algorithm) title:       PdfSecurityOptions Class - IronWord C# API
+      v2 (human)     title:       PdfSecurityOptions: Password-Protect PDFs in C#
+      v1 (algorithm) description: Configure PDF password protection in C# with IronWord's PdfSecurityOptions: set UserPassword, OwnerPassword, Algorithm, Permissions, and EncryptMetadata.
+      v2 (human)     description: Lock PDF exports in C# using IronWord's PdfSecurityOptions: add open and owner passwords, choose an encryption algorithm, and restrict user permissions.
+    -->
+    <!-- /archetype-N alt meta variants -->
+    <title>PdfSecurityOptions Class | IronWord C# API Reference</title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="PdfSecurityOptions Class | IronWord C# API Reference">
+    <meta name="description" content="Reference for IronWord's PdfSecurityOptions in C#: set user and owner passwords, pick an encryption algorithm, and control PDF permissions per export.">
+    <meta name="generator" content="docfx 2.59.4.0">
+    
+    <link rel="shortcut icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../styles/docfx.vendor.css">
+    <link rel="stylesheet" href="../styles/docfx.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="https://ironsoftware.com/front/fonts/fontawesome/subset/css/all.min.css">
+        <link rel="canonical" href="https://ironsoftware.com/word/csharp/object-reference/api/IronWord.Rendering.PdfSecurityOptions.html">
+    <script src="https://ironpdf.com/front/js/jquery.min.js"></script>
+    <meta property="docfx:navrel" content="../toc.html">
+    <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+      <script type="application/ld+json" data-archetype-n="1" data-treatment="mid" data-sub-variant="class">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "PdfSecurityOptions Class | IronWord C# API Reference",
+    "name": "PdfSecurityOptions class | IronWord C# API",
+    "url": "https://ironsoftware.com/csharp/word/object-reference/api/IronWord.Rendering.PdfSecurityOptions.html",
+    "abstract": "Configuring password protection and permissions for a PDF export in C# is handled through PdfSecurityOptions in the IronWord.Rendering namespace. Set UserPassword and OwnerPassword to control access levels, choose a PdfEncryptionAlgorithm via Algorithm, toggle metadata encryption with EncryptMetadata, and restrict operations using the PdfPermissions value in Permissions.",
+    "description": "Reference for IronWord's PdfSecurityOptions in C#: set user and owner passwords, pick an encryption algorithm, and control PDF permissions per export.",
+    "inLanguage": "en-US",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "IronWord",
+      "url": "https://ironsoftware.com/csharp/word/"
+    },
+    "hasPart": [
+      {
+        "@type": "SoftwareSourceCode",
+        "programmingLanguage": "C#",
+        "codeSampleType": "code snippet",
+        "text": "using IronWord;\nusing IronWord.Rendering;\n\nvar security = new PdfSecurityOptions\n{\n    UserPassword    = \"open123\",\n    OwnerPassword   = \"admin456\",\n    Algorithm       = PdfEncryptionAlgorithm.AES256,\n    EncryptMetadata = true,\n    Permissions     = PdfPermissions.PrintHighResolution\n};\n\nnew WordDocument(\"report.docx\").SaveAsPdf(\"report.pdf\", pdfSecurityOptions: security);"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Where does PdfSecurityOptions live in the IronWord API?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "PdfSecurityOptions is a class in the IronWord.Rendering namespace, shipped in IronWord.dll. It derives from Object and is passed to the PDF export method to apply password protection and permission restrictions."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you restrict what a PDF reader can do after export in C#?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Assign a PdfPermissions value to the Permissions property of a PdfSecurityOptions instance before passing it to the export call. Combine this with UserPassword to ensure restrictions are enforced on users who open the file with the user password."
+        }
+      }
+    ]
+  }
+]
+    </script>
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+        
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              
+              <a class="navbar-brand" href="../api/">
+                <img id="logo" class="svg" src="../logo.svg" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search the API..." autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+        
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+        
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first="First" data-prev="Previous" data-next="Next" data-last="Last"></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+        
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="IronWord.Rendering.PdfSecurityOptions">
+  
+  
+  <h1 id="IronWord_Rendering_PdfSecurityOptions" data-uid="IronWord.Rendering.PdfSecurityOptions" class="text-break">Class PdfSecurityOptions
+  </h1>
+  <div class="markdown level0 summary"><p>Password protection.</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><span class="xref">System.Object</span></div>
+    <div class="level1"><span class="xref">PdfSecurityOptions</span></div>
+  </div>
+  <h6><strong>Namespace</strong>: <a class="xref" href="IronWord.Rendering.html">IronWord.Rendering</a></h6>
+  <h6><strong>Assembly</strong>: IronWord.dll</h6>
+  <h5 id="IronWord_Rendering_PdfSecurityOptions_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class PdfSecurityOptions : Object</code></pre>
+  </div>
+    <!-- archetype-N:start PdfSecurityOptions treatment=mid sub_variant=class -->
+  <div class="archetype-n-overview" data-treatment="mid" data-sub-variant="class">
+<p>Locking a PDF export against unauthorized printing, copying, or editing starts with configuring a <code>PdfSecurityOptions</code> object and passing it to the export call. This record-like class collects every protection setting in one place: passwords, an encryption algorithm, metadata visibility, and a fine-grained permissions set.</p>
+<p><code>UserPassword</code> gates document opening, while <code>OwnerPassword</code> controls permission overrides for privileged readers. <code>Algorithm</code> selects the <code>PdfEncryptionAlgorithm</code> applied to the file bytes, letting you choose between compatibility and stronger encryption depending on the target reader. <code>EncryptMetadata</code> determines whether document metadata (title, author, keywords) is included in the encrypted payload or left readable by search tools. <code>Permissions</code> accepts a <code>PdfPermissions</code> value that specifies exactly which operations a user-password holder may perform, such as printing at full resolution, filling forms, or extracting content. All six members are settable after construction, so a base configuration can be cloned and adjusted per export without rebuilding from scratch.</p>
+<div class="codewrapper"><pre><code class="lang-csharp hljs">using IronWord;
+using IronWord.Rendering;
+
+var security = new PdfSecurityOptions
+{
+    UserPassword    = &quot;open123&quot;,
+    OwnerPassword   = &quot;admin456&quot;,
+    Algorithm       = PdfEncryptionAlgorithm.AES256,
+    EncryptMetadata = true,
+    Permissions     = PdfPermissions.PrintHighResolution
+};
+
+new WordDocument(&quot;report.docx&quot;).SaveAsPdf(&quot;report.pdf&quot;, pdfSecurityOptions: security);</code></pre></div>
+<p>The <a href="https://ironsoftware.com/csharp/word/how-to/export-pdf/">PDF export how-to</a> covers the full export pipeline, and the <a href="https://ironsoftware.com/csharp/word/get-started/">getting-started guide</a> walks through setting up IronWord in a .NET project.</p>
+  </div>
+  <!-- archetype-N:end -->
+  <h3 id="constructors">Constructors
+  </h3>
+  
+  
+  <a id="IronWord_Rendering_PdfSecurityOptions__ctor_" data-uid="IronWord.Rendering.PdfSecurityOptions.#ctor*"></a>
+  <h4 id="IronWord_Rendering_PdfSecurityOptions__ctor" data-uid="IronWord.Rendering.PdfSecurityOptions.#ctor">PdfSecurityOptions()</h4>
+  <div class="markdown level1 summary"><p>Creates security options with the defaults (no encryption).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PdfSecurityOptions()</code></pre>
+  </div>
+  <h3 id="properties">Properties
+  </h3>
+  
+  
+  <a id="IronWord_Rendering_PdfSecurityOptions_Algorithm_" data-uid="IronWord.Rendering.PdfSecurityOptions.Algorithm*"></a>
+  <h4 id="IronWord_Rendering_PdfSecurityOptions_Algorithm" data-uid="IronWord.Rendering.PdfSecurityOptions.Algorithm">Algorithm</h4>
+  <div class="markdown level1 summary"><p>Encryption algorithm. Default AES-256.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PdfEncryptionAlgorithm Algorithm { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.PdfEncryptionAlgorithm.html">PdfEncryptionAlgorithm</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_PdfSecurityOptions_EncryptMetadata_" data-uid="IronWord.Rendering.PdfSecurityOptions.EncryptMetadata*"></a>
+  <h4 id="IronWord_Rendering_PdfSecurityOptions_EncryptMetadata" data-uid="IronWord.Rendering.PdfSecurityOptions.EncryptMetadata">EncryptMetadata</h4>
+  <div class="markdown level1 summary"><p>Encrypt the document's XMP metadata stream too. Default true. Set false to leave the metadata readable without
+the password (for example for search indexing); the page content, strings and attachments stay encrypted.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool EncryptMetadata { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Boolean</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_PdfSecurityOptions_OwnerPassword_" data-uid="IronWord.Rendering.PdfSecurityOptions.OwnerPassword*"></a>
+  <h4 id="IronWord_Rendering_PdfSecurityOptions_OwnerPassword" data-uid="IronWord.Rendering.PdfSecurityOptions.OwnerPassword">OwnerPassword</h4>
+  <div class="markdown level1 summary"><p>Password that grants full access. Required to enable encryption.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string OwnerPassword { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.String</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_PdfSecurityOptions_Permissions_" data-uid="IronWord.Rendering.PdfSecurityOptions.Permissions*"></a>
+  <h4 id="IronWord_Rendering_PdfSecurityOptions_Permissions" data-uid="IronWord.Rendering.PdfSecurityOptions.Permissions">Permissions</h4>
+  <div class="markdown level1 summary"><p>Permissions for users who open with the user password. Default all.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PdfPermissions Permissions { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.PdfPermissions.html">PdfPermissions</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_PdfSecurityOptions_UserPassword_" data-uid="IronWord.Rendering.PdfSecurityOptions.UserPassword*"></a>
+  <h4 id="IronWord_Rendering_PdfSecurityOptions_UserPassword" data-uid="IronWord.Rendering.PdfSecurityOptions.UserPassword">UserPassword</h4>
+  <div class="markdown level1 summary"><p>Password required to open the document (empty = anyone can open it).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string UserPassword { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.String</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+</article>
+          </div>
+           
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                </ul>
+              </div>
+              <div class="toggle-mode">
+                <div class="icon">
+                  <i aria-hidden="true">☀</i>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="switch-style">
+                  <span class="slider round"></span>
+                </label>
+                <div class="icon">
+                  <i aria-hidden="true">☾</i>
+                </div>
+                <script type="text/javascript" src="../styles/toggle-theme.js"></script>
+              </div>
+          
+                <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>Downloads</h5>
+                <ul class="api-reference-right-sidebar">
+                  <li class="api-reference-right-sidebar__list-item api-reference-right-sidebar__list-item--download-icon">
+                    <a href="https://www.nuget.org/packages/IronWord/" target="_blank" class="api-reference-right-sidebar__link">
+                      Download with NuGet
+                    </a>
+                  </li>
+                  <li class="api-reference-right-sidebar__list-item api-reference-right-sidebar__list-item--key-icon ">
+                    <a href="#trial-license" target="_blank" class="api-reference-right-sidebar__link">Start for Free</a>
+                  </li>
+                </ul>
+                <h5>In This Article</h5>
+                <div></div>
+                </nav>
+          
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+            <div style='text-align:center'><a class='nuget-cta' href='https://www.nuget.org/packages/IronWord' target='_blank'><i class='nuget-icon'></i> Install with NuGet</a></div>
+            
+          </div>
+        </div>
+      </footer>    </div>
+    
+    <script type="text/javascript" src="../styles/docfx.vendor.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+    <script type="text/javascript" src="../styles/iron.js"></script>
+  </body>
+</html>

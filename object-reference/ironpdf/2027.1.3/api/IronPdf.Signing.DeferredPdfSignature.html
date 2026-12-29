@@ -1,0 +1,944 @@
+﻿<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html lang='en'>
+  
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <!-- archetype-N alt meta variants -->
+    <!--
+      v1 (algorithm) title:       DeferredPdfSignature Class - IronPDF C# API
+      v2 (human)     title:       DeferredPdfSignature: Two-Phase PDF Signing in C#
+      v1 (algorithm) description: Use DeferredPdfSignature in IronPDF to split PDF signing across two phases: send HashToSign to an external signer, then call Complete to finish the PDF.
+      v2 (human)     description: Implement two-phase PDF signing in C# with DeferredPdfSignature: serialise the pending signature, send the hash to a smart card or service, then complete it.
+    -->
+    <!-- /archetype-N alt meta variants -->
+    <title>DeferredPdfSignature Class | IronPDF C# API Reference</title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="DeferredPdfSignature Class | IronPDF C# API Reference">
+    <meta name="description" content="Reference for IronPDF DeferredPdfSignature in C#: prepare a PDF for deferred signing, transport the hash securely, and call Complete to produce the signed file.">
+    <meta name="generator" content="docfx 2.59.4.0">
+    
+    <link rel="shortcut icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../styles/docfx.vendor.css">
+    <link rel="stylesheet" href="../styles/docfx.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="https://ironsoftware.com/front/fonts/fontawesome/subset/css/all.min.css">
+        <link rel="canonical" href="https://ironpdf.com/object-reference/api/IronPdf.Signing.DeferredPdfSignature.html">
+    <script src="https://ironpdf.com/front/js/jquery.min.js"></script>
+    <meta property="docfx:navrel" content="../toc.html">
+    <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+      <script type="application/ld+json" data-archetype-n="1" data-treatment="full" data-sub-variant="class">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "DeferredPdfSignature Class | IronPDF C# API Reference",
+    "name": "DeferredPdfSignature class | IronPDF C# API",
+    "url": "https://ironpdf.com/object-reference/api/IronPdf.Signing.DeferredPdfSignature.html",
+    "abstract": "Splitting PDF signing into two phases so that a private key stays on a smart card, HSM, or remote service is the purpose of the DeferredPdfSignature class in the IronPdf.Signing namespace. Obtain one from PdfDocument.PrepareForDeferredSigning, send HashToSign or DataToSign to the external signer, then call Complete with the returned signature bytes to produce the finished PDF. ToBytes and FromBytes, with optional authenticationKey encryption, allow the pending state to cross process or network boundaries safely.",
+    "description": "Reference for IronPDF DeferredPdfSignature in C#: prepare a PDF for deferred signing, transport the hash securely, and call Complete to produce the signed file.",
+    "inLanguage": "en-US",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "IronPDF",
+      "url": "https://ironpdf.com/"
+    },
+    "hasPart": [
+      {
+        "@type": "SoftwareSourceCode",
+        "programmingLanguage": "C#",
+        "codeSampleType": "code snippet",
+        "text": "using IronPdf;\nusing IronPdf.Signing;\nusing System.Security.Cryptography.X509Certificates;\n\n// Phase 1: prepare the PDF and obtain the deferred signature object.\nusing var pdf = PdfDocument.FromFile(\"contract.pdf\");\nvar cert = new X509Certificate2(\"signer.pfx\", \"password\");\nvar sig = PdfSignature.ForDeferredSigning(cert, cert.GetCertificateChain());\nDeferredPdfSignature deferred = pdf.PrepareForDeferredSigning(sig);\n\n// Serialise for transport to the signing service.\nbyte[] payload = deferred.ToBytes(authenticationKey: mySecretKey);\n\n// ... send payload to the external signer, receive signatureBytes back ...\n\n// Phase 2: reconstruct and complete.\nDeferredPdfSignature restored = DeferredPdfSignature.FromBytes(payload, mySecretKey);\nbyte[] signedPdf = restored.Complete(signatureBytes);\nFile.WriteAllBytes(\"contract_signed.pdf\", signedPdf);"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Where does DeferredPdfSignature live in the IronPDF API?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "DeferredPdfSignature is a class in the IronPdf.Signing namespace, shipped in IronPdf.dll. It derives from Object and is obtained by calling PdfDocument.PrepareForDeferredSigning rather than constructed directly."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you send the hash to an external signing service and complete the PDF?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Read the HashToSign property (or DataToSign for signers that hash themselves) from the DeferredPdfSignature, transmit those bytes to the signing service, then pass the returned signature bytes to Complete(byte[]) or Complete(IExternalSignatureProvider) to get the finished PDF as a byte array."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you safely transport a DeferredPdfSignature across a process or network boundary?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Call ToBytes(authenticationKey) to serialise and encrypt the object, then reconstruct it on the other side with DeferredPdfSignature.FromBytes(state, authenticationKey). The authenticationKey protects the payload from tampering in transit."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you add an RFC 3161 timestamp to a deferred signature?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Set the TimeStampUrl, TimeStampUsername, and TimeStampPassword properties on the DeferredPdfSignature before calling Complete. IronPDF will contact the timestamp authority and embed the token in the finished signature."
+        }
+      }
+    ]
+  }
+]
+    </script>
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+        
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              
+              <a class="navbar-brand" href="../api/">
+                <img id="logo" class="svg" src="../logo.svg" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search the API..." autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+        
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+        
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first="First" data-prev="Previous" data-next="Next" data-last="Last"></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+        
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="IronPdf.Signing.DeferredPdfSignature">
+  
+  
+  <h1 id="IronPdf_Signing_DeferredPdfSignature" data-uid="IronPdf.Signing.DeferredPdfSignature" class="text-break">Class DeferredPdfSignature
+  </h1>
+  <div class="markdown level0 summary"><p>A PDF whose digital signature has been reserved but not yet computed: the first half of two-phase (deferred)
+signing. Obtain one from <code>PdfDocument.PrepareForDeferredSigning</code> with a signature created by
+<a class="xref" href="IronPdf.Signing.PdfSignature.html#IronPdf_Signing_PdfSignature_ForDeferredSigning_System_Security_Cryptography_X509Certificates_X509Certificate2_System_Collections_Generic_IEnumerable_System_Security_Cryptography_X509Certificates_X509Certificate2__">ForDeferredSigning(X509Certificate2, IEnumerable&lt;X509Certificate2&gt;)</a>.</p>
+<p>Send <a class="xref" href="IronPdf.Signing.DeferredPdfSignature.html#IronPdf_Signing_DeferredPdfSignature_HashToSign">HashToSign</a> (or <a class="xref" href="IronPdf.Signing.DeferredPdfSignature.html#IronPdf_Signing_DeferredPdfSignature_DataToSign">DataToSign</a>, for signers that hash the data themselves) to
+whoever holds the private key, for example a desktop helper that signs with the user&apos;s smart card, a browser
+extension, or a remote signing service. Then pass the signature they return to <a class="xref" href="IronPdf.Signing.DeferredPdfSignature.html#IronPdf_Signing_DeferredPdfSignature_Complete_System_Byte___">Complete(Byte[])</a> to
+get the signed PDF.</p><p>The pending signature can be stored between the two steps, for example across web requests, with
+<a class="xref" href="IronPdf.Signing.DeferredPdfSignature.html#IronPdf_Signing_DeferredPdfSignature_ToBytes_System_Byte___">ToBytes(Byte[])</a> and <a class="xref" href="IronPdf.Signing.DeferredPdfSignature.html#IronPdf_Signing_DeferredPdfSignature_FromBytes_System_Byte___System_Byte___">FromBytes(Byte[], Byte[])</a>, which authenticate it with a server-side
+key so a stored state cannot be altered (the unauthenticated <a class="xref" href="IronPdf.Signing.DeferredPdfSignature.html#IronPdf_Signing_DeferredPdfSignature_ToBytes">ToBytes()</a> is for storage only the
+server can write). Completing needs no license key, rendering engine or IronPdfEngine: it only assembles the
+signature and writes it into <a class="xref" href="IronPdf.Signing.DeferredPdfSignature.html#IronPdf_Signing_DeferredPdfSignature_PreparedPdf">PreparedPdf</a>.</p><pre><code>// Server: reserve the signature
+var signature = PdfSignature.ForDeferredSigning(userCertificate);
+signature.SigningReason = &quot;Approved&quot;;
+DeferredPdfSignature pending = pdf.PrepareForDeferredSigning(signature);
+byte[] state = pending.ToBytes(stateKey);  // stateKey: a server-side secret, e.g. 32 random bytes
+<p>// Client: sign the hash with the smart card
+byte[] value = cardRsa.SignHash(pending.HashToSign, HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1);</p>
+<p>// Server: finish
+byte[] signedPdf = DeferredPdfSignature.FromBytes(state, stateKey).Complete(value);</code></pre><p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><span class="xref">System.Object</span></div>
+    <div class="level1"><span class="xref">DeferredPdfSignature</span></div>
+  </div>
+  <h6><strong>Namespace</strong>: <a class="xref" href="IronPdf.Signing.html">IronPdf.Signing</a></h6>
+  <h6><strong>Assembly</strong>: IronPdf.dll</h6>
+  <h5 id="IronPdf_Signing_DeferredPdfSignature_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class DeferredPdfSignature : Object</code></pre>
+  </div>
+    <!-- archetype-N:start DeferredPdfSignature treatment=full sub_variant=class -->
+  <div class="archetype-n-overview" data-treatment="full" data-sub-variant="class">
+<p>Splitting PDF signing into two phases, so that the private key never has to leave a smart card, HSM, or remote signing service, is exactly what <code>DeferredPdfSignature</code> makes possible. The object holds everything produced during the first phase: the reserved signature slot in the PDF, the certificate chain, the hash (or raw data) that the external signer must process, and the timestamp configuration. Once an external party returns the computed signature bytes, calling <code>Complete</code> on this object closes the loop and produces the final, signed PDF.</p>
+<p>Obtain a <code>DeferredPdfSignature</code> by calling <code>PdfDocument.PrepareForDeferredSigning</code> with a signature object created through <code>ForDeferredSigning(X509Certificate2, IEnumerable&lt;X509Certificate2&gt;)</code>. The resulting instance exposes two properties for the external signer: <code>HashToSign</code>, a pre-hashed byte array suitable for signers that accept a digest, and <code>DataToSign</code>, the raw bytes for signers that perform their own hashing. <code>HashAlgorithm</code> and <code>TimestampHashAlgorithm</code> identify which algorithms were used, so the remote service can select the correct signing operation. <code>SigningCertificate</code> and <code>CertificateChain</code> carry the leaf certificate and its chain, and <code>SigningTimeUtc</code> records the moment the placeholder was created.</p>
+<p>Because the signing workflow often crosses process or machine boundaries, the object can be serialised with <code>ToBytes()</code> and reconstructed later with <code>FromBytes(byte[])</code>. Both methods have overloads that accept an <code>authenticationKey</code> byte array, which encrypts the serialised state so that the intermediate payload cannot be tampered with in transit. This makes it straightforward to pass the pending signature through a message queue, a browser extension, or a desktop helper that communicates with a smart card reader, then deserialise it on the other side before calling <code>Complete</code>.</p>
+<p><code>Complete</code> has two overloads: one accepts a raw <code>byte[]</code> signature value returned by the external signer, and one accepts an <code>IExternalSignatureProvider</code> for a more structured integration. Both return the finished PDF as a <code>byte[]</code> ready to save or stream. Timestamp support is built in: set <code>TimeStampUrl</code>, <code>TimeStampUsername</code>, and <code>TimeStampPassword</code> before calling <code>Complete</code> to embed an RFC 3161 timestamp alongside the signature.</p>
+<div class="codewrapper"><pre><code class="lang-csharp hljs">using IronPdf;
+using IronPdf.Signing;
+using System.Security.Cryptography.X509Certificates;
+
+// Phase 1: prepare the PDF and obtain the deferred signature object.
+using var pdf = PdfDocument.FromFile(&quot;contract.pdf&quot;);
+var cert = new X509Certificate2(&quot;signer.pfx&quot;, &quot;password&quot;);
+var sig = PdfSignature.ForDeferredSigning(cert, cert.GetCertificateChain());
+DeferredPdfSignature deferred = pdf.PrepareForDeferredSigning(sig);
+
+// Serialise for transport to the signing service.
+byte[] payload = deferred.ToBytes(authenticationKey: mySecretKey);
+
+// ... send payload to the external signer, receive signatureBytes back ...
+
+// Phase 2: reconstruct and complete.
+DeferredPdfSignature restored = DeferredPdfSignature.FromBytes(payload, mySecretKey);
+byte[] signedPdf = restored.Complete(signatureBytes);
+File.WriteAllBytes(&quot;contract_signed.pdf&quot;, signedPdf);</code></pre></div>
+<p>For background on the full deferred-signing workflow, see the <a href="https://ironpdf.com/how-to/signing/">digital signatures how-to</a>, the <a href="https://ironpdf.com/how-to/deferred-signing/">deferred signing guide</a>, and the <a href="https://ironpdf.com/examples/digitally-sign-a-pdf/">PDF signing examples</a>. The <a href="https://ironpdf.com/get-started/">IronPDF get-started page</a> covers licensing and installation.</p>
+  </div>
+  <!-- archetype-N:end -->
+  <h3 id="properties">Properties
+  </h3>
+  
+  
+  <a id="IronPdf_Signing_DeferredPdfSignature_CertificateChain_" data-uid="IronPdf.Signing.DeferredPdfSignature.CertificateChain*"></a>
+  <h4 id="IronPdf_Signing_DeferredPdfSignature_CertificateChain" data-uid="IronPdf.Signing.DeferredPdfSignature.CertificateChain">CertificateChain</h4>
+  <div class="markdown level1 summary"><p>The signing certificate followed by the chain certificates embedded in the signature.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;X509Certificate2&gt; CertificateChain { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Collections.Generic.IReadOnlyList</span>&lt;<span class="xref">System.Security.Cryptography.X509Certificates.X509Certificate2</span>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_Signing_DeferredPdfSignature_DataToSign_" data-uid="IronPdf.Signing.DeferredPdfSignature.DataToSign*"></a>
+  <h4 id="IronPdf_Signing_DeferredPdfSignature_DataToSign" data-uid="IronPdf.Signing.DeferredPdfSignature.DataToSign">DataToSign</h4>
+  <div class="markdown level1 summary"><p>The bytes the signature is computed over: the DER-encoded CMS signed attributes, which bind the PDF digest and
+<a class="xref" href="IronPdf.Signing.DeferredPdfSignature.html#IronPdf_Signing_DeferredPdfSignature_SigningTimeUtc">SigningTimeUtc</a>. Give this to signers that hash their input themselves (for example Web Crypto
+<code>sign</code>, <code>RSA.SignData</code> or <code>ECDsa.SignData</code> with <a class="xref" href="IronPdf.Signing.DeferredPdfSignature.html#IronPdf_Signing_DeferredPdfSignature_HashAlgorithm">HashAlgorithm</a>).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public byte[] DataToSign { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Byte</span>[]</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_Signing_DeferredPdfSignature_HashAlgorithm_" data-uid="IronPdf.Signing.DeferredPdfSignature.HashAlgorithm*"></a>
+  <h4 id="IronPdf_Signing_DeferredPdfSignature_HashAlgorithm" data-uid="IronPdf.Signing.DeferredPdfSignature.HashAlgorithm">HashAlgorithm</h4>
+  <div class="markdown level1 summary"><p>The hash algorithm of the signature, taken from <a class="xref" href="IronPdf.Signing.PdfSignature.html#IronPdf_Signing_PdfSignature_SignatureHashAlgorithm">SignatureHashAlgorithm</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SignatureHashAlgorithms HashAlgorithm { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronPdf.Signing.SignatureHashAlgorithms.html">SignatureHashAlgorithms</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_Signing_DeferredPdfSignature_HashToSign_" data-uid="IronPdf.Signing.DeferredPdfSignature.HashToSign*"></a>
+  <h4 id="IronPdf_Signing_DeferredPdfSignature_HashToSign" data-uid="IronPdf.Signing.DeferredPdfSignature.HashToSign">HashToSign</h4>
+  <div class="markdown level1 summary"><p>The <a class="xref" href="IronPdf.Signing.DeferredPdfSignature.html#IronPdf_Signing_DeferredPdfSignature_HashAlgorithm">HashAlgorithm</a> digest of <a class="xref" href="IronPdf.Signing.DeferredPdfSignature.html#IronPdf_Signing_DeferredPdfSignature_DataToSign">DataToSign</a>. Give this to signers that sign a precomputed
+hash (for example <code>RSA.SignHash</code> with PKCS#1 padding, <code>ECDsa.SignHash</code>, a smart card minidriver, a
+PKCS#11 token or a cloud key service).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public byte[] HashToSign { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Byte</span>[]</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_Signing_DeferredPdfSignature_PreparedPdf_" data-uid="IronPdf.Signing.DeferredPdfSignature.PreparedPdf*"></a>
+  <h4 id="IronPdf_Signing_DeferredPdfSignature_PreparedPdf" data-uid="IronPdf.Signing.DeferredPdfSignature.PreparedPdf">PreparedPdf</h4>
+  <div class="markdown level1 summary"><p>The PDF with the signature reserved but empty. Do not modify it: the signature covers these exact bytes.</p>
+<p>Each read returns a new copy, so the pending signature cannot be altered through it. Read it once and
+keep the array when you need the bytes more than once; <a class="xref" href="IronPdf.Signing.DeferredPdfSignature.html#IronPdf_Signing_DeferredPdfSignature_Complete_System_Byte___">Complete(Byte[])</a> also works on its own
+copy.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public byte[] PreparedPdf { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Byte</span>[]</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_Signing_DeferredPdfSignature_SigningCertificate_" data-uid="IronPdf.Signing.DeferredPdfSignature.SigningCertificate*"></a>
+  <h4 id="IronPdf_Signing_DeferredPdfSignature_SigningCertificate" data-uid="IronPdf.Signing.DeferredPdfSignature.SigningCertificate">SigningCertificate</h4>
+  <div class="markdown level1 summary"><p>The certificate whose private key must produce the signature.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public X509Certificate2 SigningCertificate { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Security.Cryptography.X509Certificates.X509Certificate2</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_Signing_DeferredPdfSignature_SigningTimeUtc_" data-uid="IronPdf.Signing.DeferredPdfSignature.SigningTimeUtc*"></a>
+  <h4 id="IronPdf_Signing_DeferredPdfSignature_SigningTimeUtc" data-uid="IronPdf.Signing.DeferredPdfSignature.SigningTimeUtc">SigningTimeUtc</h4>
+  <div class="markdown level1 summary"><p>The signing time recorded in the signature.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DateTime SigningTimeUtc { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.DateTime</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_Signing_DeferredPdfSignature_TimestampHashAlgorithm_" data-uid="IronPdf.Signing.DeferredPdfSignature.TimestampHashAlgorithm*"></a>
+  <h4 id="IronPdf_Signing_DeferredPdfSignature_TimestampHashAlgorithm" data-uid="IronPdf.Signing.DeferredPdfSignature.TimestampHashAlgorithm">TimestampHashAlgorithm</h4>
+  <div class="markdown level1 summary"><p>Hash algorithm requested from the Time Stamp Authority, taken from
+<a class="xref" href="IronPdf.Signing.PdfSignature.html#IronPdf_Signing_PdfSignature_TimestampHashAlgorithm">TimestampHashAlgorithm</a> when the signature was prepared.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public TimestampHashAlgorithms TimestampHashAlgorithm { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronPdf.Signing.TimestampHashAlgorithms.html">TimestampHashAlgorithms</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_Signing_DeferredPdfSignature_TimeStampPassword_" data-uid="IronPdf.Signing.DeferredPdfSignature.TimeStampPassword*"></a>
+  <h4 id="IronPdf_Signing_DeferredPdfSignature_TimeStampPassword" data-uid="IronPdf.Signing.DeferredPdfSignature.TimeStampPassword">TimeStampPassword</h4>
+  <div class="markdown level1 summary"><p>Password for HTTP Basic authentication to <a class="xref" href="IronPdf.Signing.DeferredPdfSignature.html#IronPdf_Signing_DeferredPdfSignature_TimeStampUrl">TimeStampUrl</a>. Used only when
+<a class="xref" href="IronPdf.Signing.DeferredPdfSignature.html#IronPdf_Signing_DeferredPdfSignature_TimeStampUsername">TimeStampUsername</a> is set. Like the user name, it is not serialized.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string TimeStampPassword { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.String</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_Signing_DeferredPdfSignature_TimeStampUrl_" data-uid="IronPdf.Signing.DeferredPdfSignature.TimeStampUrl*"></a>
+  <h4 id="IronPdf_Signing_DeferredPdfSignature_TimeStampUrl" data-uid="IronPdf.Signing.DeferredPdfSignature.TimeStampUrl">TimeStampUrl</h4>
+  <div class="markdown level1 summary"><p>Time Stamp Authority contacted by <a class="xref" href="IronPdf.Signing.DeferredPdfSignature.html#IronPdf_Signing_DeferredPdfSignature_Complete_System_Byte___">Complete(Byte[])</a> to embed an RFC 3161 timestamp, taken from
+<a class="xref" href="IronPdf.Signing.PdfSignature.html#IronPdf_Signing_PdfSignature_TimeStampUrl">TimeStampUrl</a> when the signature was prepared; <code>null</code> adds no timestamp.</p>
+<p>It cannot be changed here: the space reserved in <a class="xref" href="IronPdf.Signing.DeferredPdfSignature.html#IronPdf_Signing_DeferredPdfSignature_PreparedPdf">PreparedPdf</a> was sized for this TSA&apos;s token
+when the signature was prepared, and a different (or newly added) TSA could return a token that no longer
+fits. Set <a class="xref" href="IronPdf.Signing.PdfSignature.html#IronPdf_Signing_PdfSignature_TimeStampUrl">TimeStampUrl</a> before preparing instead.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string TimeStampUrl { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.String</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_Signing_DeferredPdfSignature_TimeStampUsername_" data-uid="IronPdf.Signing.DeferredPdfSignature.TimeStampUsername*"></a>
+  <h4 id="IronPdf_Signing_DeferredPdfSignature_TimeStampUsername" data-uid="IronPdf.Signing.DeferredPdfSignature.TimeStampUsername">TimeStampUsername</h4>
+  <div class="markdown level1 summary"><p>User name for HTTP Basic authentication to <a class="xref" href="IronPdf.Signing.DeferredPdfSignature.html#IronPdf_Signing_DeferredPdfSignature_TimeStampUrl">TimeStampUrl</a>, taken from
+<a class="xref" href="IronPdf.Signing.PdfSignature.html#IronPdf_Signing_PdfSignature_TimeStampUsername">TimeStampUsername</a> when the signature was prepared.</p>
+<p>It is not written by <a class="xref" href="IronPdf.Signing.DeferredPdfSignature.html#IronPdf_Signing_DeferredPdfSignature_ToBytes">ToBytes()</a> or <a class="xref" href="IronPdf.Signing.DeferredPdfSignature.html#IronPdf_Signing_DeferredPdfSignature_ToBytes_System_Byte___">ToBytes(Byte[])</a>, because that state is not
+encrypted. Set it again on a signature restored with <code>FromBytes</code> before calling
+<a class="xref" href="IronPdf.Signing.DeferredPdfSignature.html#IronPdf_Signing_DeferredPdfSignature_Complete_System_Byte___">Complete(Byte[])</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string TimeStampUsername { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.String</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="methods">Methods
+  </h3>
+  
+  
+  <a id="IronPdf_Signing_DeferredPdfSignature_Complete_" data-uid="IronPdf.Signing.DeferredPdfSignature.Complete*"></a>
+  <h4 id="IronPdf_Signing_DeferredPdfSignature_Complete_IronSoftware_Pdfium_Signing_IExternalSignatureProvider_" data-uid="IronPdf.Signing.DeferredPdfSignature.Complete(IronSoftware.Pdfium.Signing.IExternalSignatureProvider)">Complete(IExternalSignatureProvider)</h4>
+  <div class="markdown level1 summary"><p>Signs <a class="xref" href="IronPdf.Signing.DeferredPdfSignature.html#IronPdf_Signing_DeferredPdfSignature_HashToSign">HashToSign</a> with <code data-dev-comment-type="paramref" class="paramref">signatureProvider</code> and returns the signed PDF. Useful when
+the key becomes reachable from this process later, for example after an approval step.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public byte[] Complete(IExternalSignatureProvider signatureProvider)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronSoftware.Pdfium.Signing.IExternalSignatureProvider.html">IExternalSignatureProvider</a></td>
+        <td><span class="parametername">signatureProvider</span></td>
+        <td><p>A provider for the private key of <a class="xref" href="IronPdf.Signing.DeferredPdfSignature.html#IronPdf_Signing_DeferredPdfSignature_SigningCertificate">SigningCertificate</a>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Byte</span>[]</td>
+        <td><p>The signed PDF.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_Signing_DeferredPdfSignature_Complete_" data-uid="IronPdf.Signing.DeferredPdfSignature.Complete*"></a>
+  <h4 id="IronPdf_Signing_DeferredPdfSignature_Complete_System_Byte___" data-uid="IronPdf.Signing.DeferredPdfSignature.Complete(System.Byte[])">Complete(Byte[])</h4>
+  <div class="markdown level1 summary"><p>Embeds the signature value and returns the signed PDF. <a class="xref" href="IronPdf.Signing.DeferredPdfSignature.html#IronPdf_Signing_DeferredPdfSignature_PreparedPdf">PreparedPdf</a> is not changed, so a failed
+attempt can be retried.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public byte[] Complete(byte[] signatureValue)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Byte</span>[]</td>
+        <td><span class="parametername">signatureValue</span></td>
+        <td><p>The signature over <a class="xref" href="IronPdf.Signing.DeferredPdfSignature.html#IronPdf_Signing_DeferredPdfSignature_DataToSign">DataToSign</a> (equivalently, of
+<a class="xref" href="IronPdf.Signing.DeferredPdfSignature.html#IronPdf_Signing_DeferredPdfSignature_HashToSign">HashToSign</a>) made with the private key of <a class="xref" href="IronPdf.Signing.DeferredPdfSignature.html#IronPdf_Signing_DeferredPdfSignature_SigningCertificate">SigningCertificate</a>: an RSASSA-PKCS1-v1_5
+signature for an RSA key, or an ECDSA signature as raw <code>r||s</code> or DER for an ECDSA key.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Byte</span>[]</td>
+        <td><p>The signed PDF.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.ArgumentNullException</span></td>
+        <td><p><code data-dev-comment-type="paramref" class="paramref">signatureValue</code> is <code>null</code>.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.InvalidOperationException</span></td>
+        <td><p>The signature does not verify against
+<a class="xref" href="IronPdf.Signing.DeferredPdfSignature.html#IronPdf_Signing_DeferredPdfSignature_SigningCertificate">SigningCertificate</a>, or the result does not fit the reserved space.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_Signing_DeferredPdfSignature_FromBytes_" data-uid="IronPdf.Signing.DeferredPdfSignature.FromBytes*"></a>
+  <h4 id="IronPdf_Signing_DeferredPdfSignature_FromBytes_System_Byte___" data-uid="IronPdf.Signing.DeferredPdfSignature.FromBytes(System.Byte[])">FromBytes(Byte[])</h4>
+  <div class="markdown level1 summary"><p>Restores a pending signature serialized with <a class="xref" href="IronPdf.Signing.DeferredPdfSignature.html#IronPdf_Signing_DeferredPdfSignature_ToBytes">ToBytes()</a>.</p>
+<p>The state is not authenticated, so treat <a class="xref" href="IronPdf.Signing.DeferredPdfSignature.html#IronPdf_Signing_DeferredPdfSignature_SigningCertificate">SigningCertificate</a> and <a class="xref" href="IronPdf.Signing.DeferredPdfSignature.html#IronPdf_Signing_DeferredPdfSignature_TimeStampUrl">TimeStampUrl</a>
+as untrusted input when it may have been altered (see <a class="xref" href="IronPdf.Signing.DeferredPdfSignature.html#IronPdf_Signing_DeferredPdfSignature_ToBytes">ToBytes()</a>), or use
+<a class="xref" href="IronPdf.Signing.DeferredPdfSignature.html#IronPdf_Signing_DeferredPdfSignature_FromBytes_System_Byte___System_Byte___">FromBytes(Byte[], Byte[])</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static DeferredPdfSignature FromBytes(byte[] state)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Byte</span>[]</td>
+        <td><span class="parametername">state</span></td>
+        <td><p>The serialized state.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronPdf.Signing.DeferredPdfSignature.html">DeferredPdfSignature</a></td>
+        <td><p>The pending signature.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.ArgumentException</span></td>
+        <td><p><code data-dev-comment-type="paramref" class="paramref">state</code> is not a serialized pending signature, or it is
+an authenticated state, which must be read with <a class="xref" href="IronPdf.Signing.DeferredPdfSignature.html#IronPdf_Signing_DeferredPdfSignature_FromBytes_System_Byte___System_Byte___">FromBytes(Byte[], Byte[])</a>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_Signing_DeferredPdfSignature_FromBytes_" data-uid="IronPdf.Signing.DeferredPdfSignature.FromBytes*"></a>
+  <h4 id="IronPdf_Signing_DeferredPdfSignature_FromBytes_System_Byte___System_Byte___" data-uid="IronPdf.Signing.DeferredPdfSignature.FromBytes(System.Byte[],System.Byte[])">FromBytes(Byte[], Byte[])</h4>
+  <div class="markdown level1 summary"><p>Restores a pending signature serialized with <a class="xref" href="IronPdf.Signing.DeferredPdfSignature.html#IronPdf_Signing_DeferredPdfSignature_ToBytes_System_Byte___">ToBytes(Byte[])</a>, after checking that it was produced
+with the same <code data-dev-comment-type="paramref" class="paramref">authenticationKey</code> and has not been altered since.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static DeferredPdfSignature FromBytes(byte[] state, byte[] authenticationKey)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Byte</span>[]</td>
+        <td><span class="parametername">state</span></td>
+        <td><p>The authenticated serialized state.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.Byte</span>[]</td>
+        <td><span class="parametername">authenticationKey</span></td>
+        <td><p>The key passed to <a class="xref" href="IronPdf.Signing.DeferredPdfSignature.html#IronPdf_Signing_DeferredPdfSignature_ToBytes_System_Byte___">ToBytes(Byte[])</a>.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronPdf.Signing.DeferredPdfSignature.html">DeferredPdfSignature</a></td>
+        <td><p>The pending signature.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.ArgumentException</span></td>
+        <td><p><code data-dev-comment-type="paramref" class="paramref">state</code> is not an authenticated pending signature, was
+produced with a different key, or was altered.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_Signing_DeferredPdfSignature_ToBytes_" data-uid="IronPdf.Signing.DeferredPdfSignature.ToBytes*"></a>
+  <h4 id="IronPdf_Signing_DeferredPdfSignature_ToBytes" data-uid="IronPdf.Signing.DeferredPdfSignature.ToBytes">ToBytes()</h4>
+  <div class="markdown level1 summary"><p>Serializes the pending signature, including <a class="xref" href="IronPdf.Signing.DeferredPdfSignature.html#IronPdf_Signing_DeferredPdfSignature_PreparedPdf">PreparedPdf</a>, so it can be completed later or in
+another process with <a class="xref" href="IronPdf.Signing.DeferredPdfSignature.html#IronPdf_Signing_DeferredPdfSignature_FromBytes_System_Byte___">FromBytes(Byte[])</a>.</p>
+<p>This state is neither encrypted nor authenticated. Whoever can alter it can change every value it
+carries, including <a class="xref" href="IronPdf.Signing.DeferredPdfSignature.html#IronPdf_Signing_DeferredPdfSignature_SigningCertificate">SigningCertificate</a> and <a class="xref" href="IronPdf.Signing.DeferredPdfSignature.html#IronPdf_Signing_DeferredPdfSignature_TimeStampUrl">TimeStampUrl</a>: <a class="xref" href="IronPdf.Signing.DeferredPdfSignature.html#IronPdf_Signing_DeferredPdfSignature_Complete_System_Byte___">Complete(Byte[])</a>
+sends an HTTP request to that URL, so a state held by the signer (a hidden form field, a cookie, a client-side
+blob) would let them make the server call any host. Keep it where the signer cannot alter it, or use
+<a class="xref" href="IronPdf.Signing.DeferredPdfSignature.html#IronPdf_Signing_DeferredPdfSignature_ToBytes_System_Byte___">ToBytes(Byte[])</a> and <a class="xref" href="IronPdf.Signing.DeferredPdfSignature.html#IronPdf_Signing_DeferredPdfSignature_FromBytes_System_Byte___System_Byte___">FromBytes(Byte[], Byte[])</a>, which authenticate it.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public byte[] ToBytes()</code></pre>
+  </div>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Byte</span>[]</td>
+        <td><p>The serialized state.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_Signing_DeferredPdfSignature_ToBytes_" data-uid="IronPdf.Signing.DeferredPdfSignature.ToBytes*"></a>
+  <h4 id="IronPdf_Signing_DeferredPdfSignature_ToBytes_System_Byte___" data-uid="IronPdf.Signing.DeferredPdfSignature.ToBytes(System.Byte[])">ToBytes(Byte[])</h4>
+  <div class="markdown level1 summary"><p>Serializes the pending signature like <a class="xref" href="IronPdf.Signing.DeferredPdfSignature.html#IronPdf_Signing_DeferredPdfSignature_ToBytes">ToBytes()</a> and authenticates it with HMAC-SHA256 under
+<code data-dev-comment-type="paramref" class="paramref">authenticationKey</code>, so <a class="xref" href="IronPdf.Signing.DeferredPdfSignature.html#IronPdf_Signing_DeferredPdfSignature_FromBytes_System_Byte___System_Byte___">FromBytes(Byte[], Byte[])</a> with the same key rejects any
+altered state (certificate, Time Stamp Authority URL, prepared PDF or signing time). Use it whenever the state
+passes through a party that could change it. The state is still not encrypted.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public byte[] ToBytes(byte[] authenticationKey)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Byte</span>[]</td>
+        <td><span class="parametername">authenticationKey</span></td>
+        <td><p>A secret of at least 16 bytes, for example 32 random bytes kept by the server.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Byte</span>[]</td>
+        <td><p>The authenticated serialized state.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.ArgumentNullException</span></td>
+        <td><p><code data-dev-comment-type="paramref" class="paramref">authenticationKey</code> is <code>null</code>.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.ArgumentException</span></td>
+        <td><p><code data-dev-comment-type="paramref" class="paramref">authenticationKey</code> is shorter than 16 bytes.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+</article>
+          </div>
+           
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                </ul>
+              </div>
+              <div class="toggle-mode">
+                <div class="icon">
+                  <i aria-hidden="true">☀</i>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="switch-style">
+                  <span class="slider round"></span>
+                </label>
+                <div class="icon">
+                  <i aria-hidden="true">☾</i>
+                </div>
+                <script type="text/javascript" src="../styles/toggle-theme.js"></script>
+              </div>
+          
+                <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>Downloads</h5>
+                <ul class="api-reference-right-sidebar">
+                  <li class="api-reference-right-sidebar__list-item api-reference-right-sidebar__list-item--download-icon">
+                    <a href="https://www.nuget.org/packages/IronPdf/" target="_blank" class="api-reference-right-sidebar__link">
+                      Download with Nuget
+                    </a>
+                  </li>
+                  <li class="api-reference-right-sidebar__list-item api-reference-right-sidebar__list-item--key-icon ">
+                    <a href="#trial-license" target="_blank" class="api-reference-right-sidebar__link">Start for Free</a>
+                  </li>
+                </ul>
+                <h5>In This Article</h5>
+                <div></div>
+                </nav>
+          
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+            <div style='text-align:center'><a class='nuget-cta' href='https://www.nuget.org/packages/IronPdf' target='_blank'><i class='nuget-icon'></i> Install with Nuget</a></div>
+            
+          </div>
+        </div>
+      </footer>    </div>
+    
+    <script type="text/javascript" src="../styles/docfx.vendor.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+    <script type="text/javascript" src="../styles/iron.js"></script>
+  </body>
+</html>

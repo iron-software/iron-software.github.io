@@ -1,0 +1,398 @@
+﻿<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html lang='en'>
+  
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <!-- archetype-N alt meta variants -->
+    <!--
+      v1 (algorithm) title:       LimitOptions Class - IronWord C# API Reference
+      v2 (human)     title:       LimitOptions: Safe Document Rendering Limits in C#
+      v1 (algorithm) description: Set size, page, and timeout limits for Word document rendering in C# with IronWord's LimitOptions: MaxPackageBytes, MaxExpandedBytes, MaxPages, Timeout.
+      v2 (human)     description: Guard servers from oversized or malicious Word documents in C# using IronWord LimitOptions to cap file size, expanded bytes, page count, and render time.
+    -->
+    <!-- /archetype-N alt meta variants -->
+    <title>LimitOptions Class | IronWord C# API Reference</title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="LimitOptions Class | IronWord C# API Reference">
+    <meta name="description" content="Reference for IronWord LimitOptions in C#: cap package size, expanded bytes, page count, and rendering timeout to protect against problematic documents.">
+    <meta name="generator" content="docfx 2.59.4.0">
+    
+    <link rel="shortcut icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../styles/docfx.vendor.css">
+    <link rel="stylesheet" href="../styles/docfx.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="https://ironsoftware.com/front/fonts/fontawesome/subset/css/all.min.css">
+        <link rel="canonical" href="https://ironsoftware.com/word/csharp/object-reference/api/IronWord.Rendering.LimitOptions.html">
+    <script src="https://ironpdf.com/front/js/jquery.min.js"></script>
+    <meta property="docfx:navrel" content="../toc.html">
+    <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+      <script type="application/ld+json" data-archetype-n="1" data-treatment="mid" data-sub-variant="class">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "LimitOptions Class | IronWord C# API Reference",
+    "name": "LimitOptions class | IronWord C# API",
+    "url": "https://ironsoftware.com/csharp/word/object-reference/api/IronWord.Rendering.LimitOptions.html",
+    "abstract": "Configure rendering safety limits for IronWord document processing in C# using LimitOptions. MaxPackageBytes and MaxExpandedBytes cap compressed and decompressed file sizes, MaxPages restricts page count, and Timeout cancels long-running renders. DefaultTimeout exposes the built-in fallback value.",
+    "description": "Reference for IronWord LimitOptions in C#: cap package size, expanded bytes, page count, and rendering timeout to protect against problematic documents.",
+    "inLanguage": "en-US",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "IronWord",
+      "url": "https://ironsoftware.com/csharp/word/"
+    },
+    "hasPart": [
+      {
+        "@type": "SoftwareSourceCode",
+        "programmingLanguage": "C#",
+        "codeSampleType": "code snippet",
+        "text": "using IronWord.Rendering;\n\nvar limits = new LimitOptions\n{\n    MaxPackageBytes  = 10 * 1024 * 1024,   // 10 MB compressed\n    MaxExpandedBytes = 50 * 1024 * 1024,   // 50 MB expanded\n    MaxPages         = 200,\n    Timeout          = TimeSpan.FromSeconds(30)\n};"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Where does LimitOptions live in the IronWord API?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "LimitOptions is a class in the IronWord.Rendering namespace, shipped in IronWord.dll. It derives from Object and is constructed directly with new LimitOptions() before being passed to the rendering pipeline."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you prevent a large or malicious document from consuming too many resources during rendering?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Create a LimitOptions instance and set MaxPackageBytes to cap the compressed file size, MaxExpandedBytes to limit decompressed content, MaxPages to restrict page count, and Timeout to a TimeSpan to cancel rendering that runs too long. DefaultTimeout holds the built-in fallback duration if you need a reference value."
+        }
+      }
+    ]
+  }
+]
+    </script>
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+        
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              
+              <a class="navbar-brand" href="../api/">
+                <img id="logo" class="svg" src="../logo.svg" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search the API..." autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+        
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+        
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first="First" data-prev="Previous" data-next="Next" data-last="Last"></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+        
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="IronWord.Rendering.LimitOptions">
+  
+  
+  <h1 id="IronWord_Rendering_LimitOptions" data-uid="IronWord.Rendering.LimitOptions" class="text-break">Class LimitOptions
+  </h1>
+  <div class="markdown level0 summary"><p>Safety and resource limits (protects servers from malicious or huge documents).</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><span class="xref">System.Object</span></div>
+    <div class="level1"><span class="xref">LimitOptions</span></div>
+  </div>
+  <h6><strong>Namespace</strong>: <a class="xref" href="IronWord.Rendering.html">IronWord.Rendering</a></h6>
+  <h6><strong>Assembly</strong>: IronWord.dll</h6>
+  <h5 id="IronWord_Rendering_LimitOptions_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class LimitOptions : Object</code></pre>
+  </div>
+    <!-- archetype-N:start LimitOptions treatment=mid sub_variant=class -->
+  <div class="archetype-n-overview" data-treatment="mid" data-sub-variant="class">
+<p>Protect a server or desktop application from runaway processing by configuring a <code>LimitOptions</code> object and passing it to the rendering pipeline. When documents arrive from untrusted sources, setting hard ceilings on file size, expanded content, page count, and processing time prevents a single malformed or oversized file from exhausting memory or blocking a thread indefinitely.</p>
+<p>Four properties cover the practical risk surface. <code>MaxPackageBytes</code> caps the raw compressed size of the DOCX package before it is opened, stopping obviously oversized uploads at the earliest possible point. <code>MaxExpandedBytes</code> limits how large the decompressed content may grow, guarding against zip-bomb-style documents that are small on disk but enormous in memory. <code>MaxPages</code> restricts how many pages the renderer will process, useful for enforcing document-length policies in document-generation workflows. <code>Timeout</code>, a nullable <code>TimeSpan</code>, cancels rendering if it runs longer than the specified duration; when left <code>null</code>, no time limit is applied. The static field <code>DefaultTimeout</code> exposes the built-in fallback value so code can read or reference it without hard-coding a magic number.</p>
+<div class="codewrapper"><pre><code class="lang-csharp hljs">using IronWord.Rendering;
+
+var limits = new LimitOptions
+{
+    MaxPackageBytes  = 10 * 1024 * 1024,   // 10 MB compressed
+    MaxExpandedBytes = 50 * 1024 * 1024,   // 50 MB expanded
+    MaxPages         = 200,
+    Timeout          = TimeSpan.FromSeconds(30)
+};</code></pre></div>
+<p>The <a href="https://ironsoftware.com/csharp/word/docs/">IronWord documentation hub</a> covers rendering configuration in depth, and the <a href="https://ironsoftware.com/csharp/word/get-started/">getting-started guide</a> shows how to integrate these limits into a typical document-processing setup.</p>
+  </div>
+  <!-- archetype-N:end -->
+  <h3 id="constructors">Constructors
+  </h3>
+  
+  
+  <a id="IronWord_Rendering_LimitOptions__ctor_" data-uid="IronWord.Rendering.LimitOptions.#ctor*"></a>
+  <h4 id="IronWord_Rendering_LimitOptions__ctor" data-uid="IronWord.Rendering.LimitOptions.#ctor">LimitOptions()</h4>
+  <div class="markdown level1 summary"><p>Creates limit options with the defaults.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public LimitOptions()</code></pre>
+  </div>
+  <h3 id="fields">Fields
+  </h3>
+  
+  
+  <h4 id="IronWord_Rendering_LimitOptions_DefaultTimeout" data-uid="IronWord.Rendering.LimitOptions.DefaultTimeout">DefaultTimeout</h4>
+  <div class="markdown level1 summary"><p>The default <a class="xref" href="IronWord.Rendering.LimitOptions.html#IronWord_Rendering_LimitOptions_Timeout">Timeout</a>: 30 minutes. Layout and output run at roughly 10 ms per page (a 6,104-page
+document converts in about a minute), so a document at the <a class="xref" href="IronWord.Rendering.LimitOptions.html#IronWord_Rendering_LimitOptions_MaxPages">MaxPages</a> limit needs about 17 minutes;
+the default leaves room for slower machines and still stops a runaway conversion.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static readonly TimeSpan DefaultTimeout</code></pre>
+  </div>
+  <h5 class="fieldValue">Field Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.TimeSpan</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="properties">Properties
+  </h3>
+  
+  
+  <a id="IronWord_Rendering_LimitOptions_MaxExpandedBytes_" data-uid="IronWord.Rendering.LimitOptions.MaxExpandedBytes*"></a>
+  <h4 id="IronWord_Rendering_LimitOptions_MaxExpandedBytes" data-uid="IronWord.Rendering.LimitOptions.MaxExpandedBytes">MaxExpandedBytes</h4>
+  <div class="markdown level1 summary"><p>Maximum total expanded size of the package parts in bytes (zip-bomb protection). Default 2 GB.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long MaxExpandedBytes { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Int64</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_LimitOptions_MaxPackageBytes_" data-uid="IronWord.Rendering.LimitOptions.MaxPackageBytes*"></a>
+  <h4 id="IronWord_Rendering_LimitOptions_MaxPackageBytes" data-uid="IronWord.Rendering.LimitOptions.MaxPackageBytes">MaxPackageBytes</h4>
+  <div class="markdown level1 summary"><p>Maximum size of the DOCX package in bytes. Default 512 MB.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long MaxPackageBytes { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Int64</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_LimitOptions_MaxPages_" data-uid="IronWord.Rendering.LimitOptions.MaxPages*"></a>
+  <h4 id="IronWord_Rendering_LimitOptions_MaxPages" data-uid="IronWord.Rendering.LimitOptions.MaxPages">MaxPages</h4>
+  <div class="markdown level1 summary"><p>Maximum number of pages to lay out. Default 100 000.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int MaxPages { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Int32</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_LimitOptions_Timeout_" data-uid="IronWord.Rendering.LimitOptions.Timeout*"></a>
+  <h4 id="IronWord_Rendering_LimitOptions_Timeout" data-uid="IronWord.Rendering.LimitOptions.Timeout">Timeout</h4>
+  <div class="markdown level1 summary"><p>Maximum time for one conversion; when it is exceeded the conversion stops with a <span class="xref">System.TimeoutException</span>.
+Default <a class="xref" href="IronWord.Rendering.LimitOptions.html#IronWord_Rendering_LimitOptions_DefaultTimeout">DefaultTimeout</a> (30 minutes); null for no limit.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Nullable&lt;TimeSpan&gt; Timeout { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Nullable</span>&lt;<span class="xref">System.TimeSpan</span>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="IronWord_Rendering_LimitOptions_Timeout_remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>The limit (and a cancellation token) is checked throughout the conversion: while the first conversion in the
+process waits for the system font scan, per block, line, table row, fragment and page, within text shaping
+(every few thousand characters of a run), zlib inflation (every 80 KB), raster painting (per drawing command
+and band of scanlines), PNG encoding, and PDF writing and linearisation (per object). Decoding a JPEG, GIF, TIFF,
+BMP or WebP image is done by a third-party decoder that cannot be interrupted, so the limit is checked just
+before and just after each such decode, and a single very large image can overrun the limit by the time it takes
+to decode. Stopping a conversion that waits for the shared system font scan does not stop the scan itself;
+other conversions keep waiting for it and reuse its result.</p>
+</div>
+  
+  
+</article>
+          </div>
+           
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                </ul>
+              </div>
+              <div class="toggle-mode">
+                <div class="icon">
+                  <i aria-hidden="true">☀</i>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="switch-style">
+                  <span class="slider round"></span>
+                </label>
+                <div class="icon">
+                  <i aria-hidden="true">☾</i>
+                </div>
+                <script type="text/javascript" src="../styles/toggle-theme.js"></script>
+              </div>
+          
+                <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>Downloads</h5>
+                <ul class="api-reference-right-sidebar">
+                  <li class="api-reference-right-sidebar__list-item api-reference-right-sidebar__list-item--download-icon">
+                    <a href="https://www.nuget.org/packages/IronWord/" target="_blank" class="api-reference-right-sidebar__link">
+                      Download with NuGet
+                    </a>
+                  </li>
+                  <li class="api-reference-right-sidebar__list-item api-reference-right-sidebar__list-item--key-icon ">
+                    <a href="#trial-license" target="_blank" class="api-reference-right-sidebar__link">Start for Free</a>
+                  </li>
+                </ul>
+                <h5>In This Article</h5>
+                <div></div>
+                </nav>
+          
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+            <div style='text-align:center'><a class='nuget-cta' href='https://www.nuget.org/packages/IronWord' target='_blank'><i class='nuget-icon'></i> Install with NuGet</a></div>
+            
+          </div>
+        </div>
+      </footer>    </div>
+    
+    <script type="text/javascript" src="../styles/docfx.vendor.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+    <script type="text/javascript" src="../styles/iron.js"></script>
+  </body>
+</html>
