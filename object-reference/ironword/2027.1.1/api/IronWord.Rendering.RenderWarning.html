@@ -1,0 +1,395 @@
+﻿<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html lang='en'>
+  
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <!-- archetype-N alt meta variants -->
+    <!--
+      v1 (algorithm) title:       RenderWarning Class - IronWord C# API Reference
+      v2 (human)     title:       RenderWarning: Inspect Conversion Warnings in C#
+      v1 (algorithm) description: Inspect IronWord conversion warnings in C# with RenderWarning: read Code, Severity, Feature, Location, and Message to handle rendering diagnostics.
+      v2 (human)     description: Use IronWord's RenderWarning class in C# to capture and filter document conversion warnings by severity, feature, location, and diagnostic code.
+    -->
+    <!-- /archetype-N alt meta variants -->
+    <title>RenderWarning Class | IronWord C# API Reference</title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="RenderWarning Class | IronWord C# API Reference">
+    <meta name="description" content="Reference for IronWord's RenderWarning class in C#: read Code, Severity, Feature, Location, and Message to handle document conversion diagnostics.">
+    <meta name="generator" content="docfx 2.59.4.0">
+    
+    <link rel="shortcut icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../styles/docfx.vendor.css">
+    <link rel="stylesheet" href="../styles/docfx.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="https://ironsoftware.com/front/fonts/fontawesome/subset/css/all.min.css">
+        <link rel="canonical" href="https://ironsoftware.com/word/csharp/object-reference/api/IronWord.Rendering.RenderWarning.html">
+    <script src="https://ironpdf.com/front/js/jquery.min.js"></script>
+    <meta property="docfx:navrel" content="../toc.html">
+    <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+      <script type="application/ld+json" data-archetype-n="1" data-treatment="mid" data-sub-variant="class">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "RenderWarning Class | IronWord C# API Reference",
+    "name": "RenderWarning class | IronWord C# API",
+    "url": "https://ironsoftware.com/csharp/word/object-reference/api/IronWord.Rendering.RenderWarning.html",
+    "abstract": "Capture document conversion diagnostics in C# with RenderWarning from IronWord. Each instance exposes a RenderWarningCode via Code, a RenderWarningSeverity via Severity, the affected Feature and Location, and a human-readable Message. ToString returns the same formatted text for logging. Iterating the warnings collection returned by a rendering call and filtering by Severity or Code lets pipelines act on critical issues without treating every notice as a blocker.",
+    "description": "Reference for IronWord's RenderWarning class in C#: read Code, Severity, Feature, Location, and Message to handle document conversion diagnostics.",
+    "inLanguage": "en-US",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "IronWord",
+      "url": "https://ironsoftware.com/csharp/word/"
+    },
+    "hasPart": [
+      {
+        "@type": "SoftwareSourceCode",
+        "programmingLanguage": "C#",
+        "codeSampleType": "code snippet",
+        "text": "foreach (RenderWarning warning in conversionResult.Warnings)\n{\n    if (warning.Severity == RenderWarningSeverity.Critical)\n        Console.WriteLine($\"[{warning.Code}] {warning.Feature} at {warning.Location}: {warning.Message}\");\n}"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Where does RenderWarning live in the IronWord API?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "RenderWarning is a class in the IronWord.Rendering namespace, shipped in IronWord.dll. It derives from Object and is produced by IronWord's rendering pipeline to describe a diagnostic that occurred during document conversion."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you filter RenderWarning objects by severity in C#?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Read the Severity property on each RenderWarning in the warnings collection returned by a conversion call. It holds a RenderWarningSeverity value you can compare in a conditional or switch statement to separate critical failures from informational notices. Use Code to further categorize by warning type, and Message or ToString() to log the full diagnostic text."
+        }
+      }
+    ]
+  }
+]
+    </script>
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+        
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              
+              <a class="navbar-brand" href="../api/">
+                <img id="logo" class="svg" src="../logo.svg" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search the API..." autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+        
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+        
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first="First" data-prev="Previous" data-next="Next" data-last="Last"></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+        
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="IronWord.Rendering.RenderWarning">
+  
+  
+  <h1 id="IronWord_Rendering_RenderWarning" data-uid="IronWord.Rendering.RenderWarning" class="text-break">Class RenderWarning
+  </h1>
+  <div class="markdown level0 summary"><p>A warning produced during conversion.</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><span class="xref">System.Object</span></div>
+    <div class="level1"><span class="xref">RenderWarning</span></div>
+  </div>
+  <h6><strong>Namespace</strong>: <a class="xref" href="IronWord.Rendering.html">IronWord.Rendering</a></h6>
+  <h6><strong>Assembly</strong>: IronWord.dll</h6>
+  <h5 id="IronWord_Rendering_RenderWarning_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class RenderWarning : Object</code></pre>
+  </div>
+    <!-- archetype-N:start RenderWarning treatment=mid sub_variant=class -->
+  <div class="archetype-n-overview" data-treatment="mid" data-sub-variant="class">
+<p>Capture and inspect conversion diagnostics with <code>RenderWarning</code>, a record produced by IronWord whenever a document feature cannot be fully represented during rendering. Each instance describes exactly what happened, where it happened, and how serious it is, giving conversion pipelines the detail needed to decide whether to proceed, log, or abort.</p>
+<p>Four properties cover the diagnostic payload. <code>Code</code> carries a <code>RenderWarningCode</code> enum value that identifies the category of the problem in a machine-readable way, suitable for switch-based handling. <code>Severity</code> pairs with it as a <code>RenderWarningSeverity</code> value that signals urgency, letting code filter out informational notices and act only on critical failures. <code>Feature</code> names the document feature involved, such as a font, table style, or embedded object, while <code>Location</code> pinpoints where in the document the issue was detected. <code>Message</code> provides a human-readable explanation that combines all of that context into a single string. <code>ToString()</code> returns the same formatted string, convenient for logging frameworks that call it implicitly.</p>
+<p>In practice, a rendering call returns a collection of <code>RenderWarning</code> objects alongside the output file. Iterating that collection and grouping by <code>Severity</code> or <code>Code</code> lets a pipeline surface only the warnings that matter for a given use case, rather than treating every notice as a blocker.</p>
+<div class="codewrapper"><pre><code class="lang-csharp hljs">foreach (RenderWarning warning in conversionResult.Warnings)
+{
+    if (warning.Severity == RenderWarningSeverity.Critical)
+        Console.WriteLine($&quot;[{warning.Code}] {warning.Feature} at {warning.Location}: {warning.Message}&quot;);
+}</code></pre></div>
+<p>The <a href="https://ironsoftware.com/csharp/word/docs/">IronWord documentation</a> and the <a href="https://ironsoftware.com/csharp/word/how-to/convert-word-to-pdf/">Word-to-PDF conversion how-to</a> explain how warnings surface during export.</p>
+  </div>
+  <!-- archetype-N:end -->
+  <h3 id="properties">Properties
+  </h3>
+  
+  
+  <a id="IronWord_Rendering_RenderWarning_Code_" data-uid="IronWord.Rendering.RenderWarning.Code*"></a>
+  <h4 id="IronWord_Rendering_RenderWarning_Code" data-uid="IronWord.Rendering.RenderWarning.Code">Code</h4>
+  <div class="markdown level1 summary"><p>The warning kind.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public RenderWarningCode Code { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.RenderWarningCode.html">RenderWarningCode</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_RenderWarning_Feature_" data-uid="IronWord.Rendering.RenderWarning.Feature*"></a>
+  <h4 id="IronWord_Rendering_RenderWarning_Feature" data-uid="IronWord.Rendering.RenderWarning.Feature">Feature</h4>
+  <div class="markdown level1 summary"><p>The document feature involved (for example &quot;chart&quot; or &quot;wrapTight&quot;).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Feature { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.String</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_RenderWarning_Location_" data-uid="IronWord.Rendering.RenderWarning.Location*"></a>
+  <h4 id="IronWord_Rendering_RenderWarning_Location" data-uid="IronWord.Rendering.RenderWarning.Location">Location</h4>
+  <div class="markdown level1 summary"><p>Where in the document the issue occurred (story and paragraph index), if known.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Location { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.String</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_RenderWarning_Message_" data-uid="IronWord.Rendering.RenderWarning.Message*"></a>
+  <h4 id="IronWord_Rendering_RenderWarning_Message" data-uid="IronWord.Rendering.RenderWarning.Message">Message</h4>
+  <div class="markdown level1 summary"><p>Human readable description.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Message { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.String</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronWord_Rendering_RenderWarning_Severity_" data-uid="IronWord.Rendering.RenderWarning.Severity*"></a>
+  <h4 id="IronWord_Rendering_RenderWarning_Severity" data-uid="IronWord.Rendering.RenderWarning.Severity">Severity</h4>
+  <div class="markdown level1 summary"><p>The severity.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public RenderWarningSeverity Severity { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronWord.Rendering.RenderWarningSeverity.html">RenderWarningSeverity</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="methods">Methods
+  </h3>
+  
+  
+  <a id="IronWord_Rendering_RenderWarning_ToString_" data-uid="IronWord.Rendering.RenderWarning.ToString*"></a>
+  <h4 id="IronWord_Rendering_RenderWarning_ToString" data-uid="IronWord.Rendering.RenderWarning.ToString">ToString()</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override string ToString()</code></pre>
+  </div>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.String</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+</article>
+          </div>
+           
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                </ul>
+              </div>
+              <div class="toggle-mode">
+                <div class="icon">
+                  <i aria-hidden="true">☀</i>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="switch-style">
+                  <span class="slider round"></span>
+                </label>
+                <div class="icon">
+                  <i aria-hidden="true">☾</i>
+                </div>
+                <script type="text/javascript" src="../styles/toggle-theme.js"></script>
+              </div>
+          
+                <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>Downloads</h5>
+                <ul class="api-reference-right-sidebar">
+                  <li class="api-reference-right-sidebar__list-item api-reference-right-sidebar__list-item--download-icon">
+                    <a href="https://www.nuget.org/packages/IronWord/" target="_blank" class="api-reference-right-sidebar__link">
+                      Download with NuGet
+                    </a>
+                  </li>
+                  <li class="api-reference-right-sidebar__list-item api-reference-right-sidebar__list-item--key-icon ">
+                    <a href="#trial-license" target="_blank" class="api-reference-right-sidebar__link">Start for Free</a>
+                  </li>
+                </ul>
+                <h5>In This Article</h5>
+                <div></div>
+                </nav>
+          
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+            <div style='text-align:center'><a class='nuget-cta' href='https://www.nuget.org/packages/IronWord' target='_blank'><i class='nuget-icon'></i> Install with NuGet</a></div>
+            
+          </div>
+        </div>
+      </footer>    </div>
+    
+    <script type="text/javascript" src="../styles/docfx.vendor.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+    <script type="text/javascript" src="../styles/iron.js"></script>
+  </body>
+</html>

@@ -1,0 +1,1083 @@
+﻿<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html lang='en'>
+  
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <!-- archetype-N alt meta variants -->
+    <!--
+      v1 (algorithm) title:       DocxRenderOptions Class - IronPDF C# API Reference
+      v2 (human)     title:       DocxRenderOptions: DOCX to PDF Options in C#
+      v1 (algorithm) description: Configure DOCX to PDF rendering in C# with IronPDF DocxRenderOptions: set paper size, margins, bookmarks, fonts, forms, and accessibility options.
+      v2 (human)     description: Fine-tune Word-to-PDF conversion in C# with DocxRenderOptions: control page layout, bookmarks, fonts, fields, and tagged PDF output in IronPDF.
+    -->
+    <!-- /archetype-N alt meta variants -->
+    <title>DocxRenderOptions Class | IronPDF C# API Reference</title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="DocxRenderOptions Class | IronPDF C# API Reference">
+    <meta name="description" content="Reference for IronPDF DocxRenderOptions in C#: configure paper size, margins, fonts, bookmarks, and PDF forms when rendering DOCX files to PDF.">
+    <meta name="generator" content="docfx 2.59.4.0">
+    
+    <link rel="shortcut icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../styles/docfx.vendor.css">
+    <link rel="stylesheet" href="../styles/docfx.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="https://ironsoftware.com/front/fonts/fontawesome/subset/css/all.min.css">
+        <link rel="canonical" href="https://ironpdf.com/object-reference/api/IronPdf.DocxRenderOptions.html">
+    <script src="https://ironpdf.com/front/js/jquery.min.js"></script>
+    <meta property="docfx:navrel" content="../toc.html">
+    <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+      <script type="application/ld+json" data-archetype-n="1" data-treatment="full" data-sub-variant="class">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "DocxRenderOptions Class | IronPDF C# API Reference",
+    "name": "DocxRenderOptions class | IronPDF C# API",
+    "url": "https://ironpdf.com/object-reference/api/IronPdf.DocxRenderOptions.html",
+    "abstract": "Fine-tuning a Word-to-PDF conversion in C# is handled through the IronPDF DocxRenderOptions class. Construct one, configure page geometry with PaperSize, PaperOrientation, and the four margin properties, then control content with UpdateFields, Comments, Revisions, and CreatePdfFormsFromContentControls. Navigation and accessibility are governed by BookmarkHeadingLevels, IncludeWordBookmarks, Hyperlinks, and TaggedPdf. Register custom typeface directories through the Fonts property and assign a WarningCallback to capture render-time diagnostics. Pass the configured object to DocxRenderer.RenderDocxAsPdf to produce the final PDF.",
+    "description": "Reference for IronPDF DocxRenderOptions in C#: configure paper size, margins, fonts, bookmarks, and PDF forms when rendering DOCX files to PDF.",
+    "inLanguage": "en-US",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "IronPDF",
+      "url": "https://ironpdf.com/"
+    },
+    "hasPart": [
+      {
+        "@type": "SoftwareSourceCode",
+        "programmingLanguage": "C#",
+        "codeSampleType": "code snippet",
+        "text": "using IronPdf;\nusing System.Globalization;\n\nvar options = new DocxRenderOptions\n{\n    PaperSize       = PdfPaperSize.A4,\n    MarginTop       = 20,\n    MarginBottom    = 20,\n    BookmarkHeadingLevels = 2,\n    Hyperlinks      = true,\n    TaggedPdf       = true,\n    Culture         = new CultureInfo(\"en-GB\"),\n    WarningCallback = w => Console.WriteLine($\"Render warning: {w}\"),\n};\noptions.Fonts.FontFolders.Add(\"/app/fonts\");\n\nusing var pdf = new DocxRenderer().RenderDocxAsPdf(\"report.docx\", options);\npdf.SaveAs(\"report.pdf\");"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Where does DocxRenderOptions live in the IronPDF API?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "DocxRenderOptions is a class in the IronPdf namespace, shipped in IronPdf.dll. It derives from Object and is passed directly to DocxRenderer.RenderDocxAsPdf to control every aspect of the Word-to-PDF conversion."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you set a custom page size when converting DOCX to PDF in C#?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Assign a standard size to the PaperSize property, or call one of the SetCustomPaperSizeInMillimeters, SetCustomPaperSizeInCentimeters, SetCustomPaperSizeInInches, or SetCustomPaperSizeInPoints methods with explicit width and height values. Leaving PaperSize null preserves each section's own size from the Word document."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you add custom fonts when rendering a DOCX file with IronPDF?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Access the Fonts property on DocxRenderOptions, which returns a DocxFontOptions object, and call Fonts.FontFolders.Add with the path to the directory containing the font files. IronPDF will search those folders during rendering."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you capture render warnings during DOCX to PDF conversion?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Assign an Action<DocxRenderWarning> delegate to the WarningCallback property of DocxRenderOptions before calling RenderDocxAsPdf. The callback is invoked for each warning, such as a missing font or an unsupported Word feature, without interrupting the conversion."
+        }
+      }
+    ]
+  }
+]
+    </script>
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+        
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              
+              <a class="navbar-brand" href="../api/">
+                <img id="logo" class="svg" src="../logo.svg" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search the API..." autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+        
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+        
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first="First" data-prev="Previous" data-next="Next" data-last="Last"></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+        
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="IronPdf.DocxRenderOptions">
+  
+  
+  <h1 id="IronPdf_DocxRenderOptions" data-uid="IronPdf.DocxRenderOptions" class="text-break">Class DocxRenderOptions
+  </h1>
+  <div class="markdown level0 summary"><p>Options for <a class="xref" href="IronPdf.DocxRenderer.html">DocxRenderer</a>: page setup, content, the PDF features created at render time, and fonts.</p>
+<p>Page setup is left unset by default, so each section of the document keeps the page size, orientation and
+margins it has in Word. Set a value to override the document.</p><pre><code>var options = new DocxRenderOptions
+{
+    PaperSize = PdfPaperSize.A4,           // every page on A4
+    MarginTop = 20, MarginBottom = 20,     // millimetres
+    BookmarkHeadingLevels = 2,
+};
+options.Fonts.FontFolders.Add(&quot;/app/fonts&quot;);
+var pdf = new DocxRenderer().RenderDocxAsPdf(&quot;report.docx&quot;, options);</code></pre>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><span class="xref">System.Object</span></div>
+    <div class="level1"><span class="xref">DocxRenderOptions</span></div>
+  </div>
+  <h6><strong>Namespace</strong>: <a class="xref" href="IronPdf.html">IronPdf</a></h6>
+  <h6><strong>Assembly</strong>: IronPdf.dll</h6>
+  <h5 id="IronPdf_DocxRenderOptions_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class DocxRenderOptions : Object</code></pre>
+  </div>
+    <!-- archetype-N:start DocxRenderOptions treatment=full sub_variant=class -->
+  <div class="archetype-n-overview" data-treatment="full" data-sub-variant="class">
+<p>Controlling how a Word document becomes a PDF starts with <code>DocxRenderOptions</code>. Construct one, set the properties that matter for the job, and pass it to <code>DocxRenderer.RenderDocxAsPdf</code>. Every property is optional: leaving a property at its default lets each section of the source document keep the page size, orientation, and margins it already has in Word, which is the right behavior for mixed-format reports.</p>
+<p>With 29 members, the options divide into clear functional groups:</p>
+<p>**Page geometry:** <code>PaperSize</code>, <code>PaperOrientation</code>, <code>MarginTop</code>, <code>MarginBottom</code>, <code>MarginLeft</code>, and <code>MarginRight</code> (all nullable, in millimetres) override the document's own layout. When a standard size is not enough, <code>SetCustomPaperSizeInMillimeters</code>, <code>SetCustomPaperSizeInCentimeters</code>, <code>SetCustomPaperSizeInInches</code>, and <code>SetCustomPaperSizeInPoints</code> accept exact dimensions.</p>
+<p>**Content and fields:** <code>UpdateFields</code> controls how Word field codes (dates, page counts, cross-references) are evaluated before rendering. <code>CreatePdfFormsFromContentControls</code> promotes Word content controls to interactive PDF form fields. <code>Comments</code> and <code>Revisions</code> determine whether tracked changes and annotations appear in the output. <code>ShowHiddenText</code> surfaces text marked hidden in the source.</p>
+<p>**Navigation and accessibility:** <code>BookmarkHeadingLevels</code> sets how many heading levels become PDF bookmarks. <code>IncludeWordBookmarks</code> carries named Word bookmarks into the PDF. <code>Hyperlinks</code> preserves clickable links. <code>TaggedPdf</code> emits a tagged PDF structure for screen-reader accessibility.</p>
+<p>**Rendering quality and output:** <code>GrayScale</code> converts the output to monochrome. <code>RenderPageBackground</code> controls whether page background colors and watermarks are painted. <code>FirstPageNumber</code> sets the starting page number for fields. <code>MaxPages</code> caps the output length. <code>Timeout</code> limits the render duration in seconds.</p>
+<p>**Fonts and culture:** The <code>Fonts</code> property returns a <code>DocxFontOptions</code> object; call <code>Fonts.FontFolders.Add(path)</code> to register directories containing custom or corporate typefaces. <code>Culture</code> supplies a <code>CultureInfo</code> that governs locale-sensitive field formatting such as dates and number separators.</p>
+<p>**Diagnostics:** Assign a callback to <code>WarningCallback</code> to receive <code>DocxRenderWarning</code> objects at render time, useful for detecting missing fonts or unsupported features without aborting the conversion. <code>Clone</code> produces a deep copy of the options object, handy when generating several PDFs from the same base configuration with small per-document variations.</p>
+<div class="codewrapper"><pre><code class="lang-csharp hljs">using IronPdf;
+using System.Globalization;
+
+var options = new DocxRenderOptions
+{
+    PaperSize       = PdfPaperSize.A4,
+    MarginTop       = 20,
+    MarginBottom    = 20,
+    BookmarkHeadingLevels = 2,
+    Hyperlinks      = true,
+    TaggedPdf       = true,
+    Culture         = new CultureInfo(&quot;en-GB&quot;),
+    WarningCallback = w =&gt; Console.WriteLine($&quot;Render warning: {w}&quot;),
+};
+options.Fonts.FontFolders.Add(&quot;/app/fonts&quot;);
+
+using var pdf = new DocxRenderer().RenderDocxAsPdf(&quot;report.docx&quot;, options);
+pdf.SaveAs(&quot;report.pdf&quot;);</code></pre></div>
+<p>For a quick start, see the <a href="https://ironpdf.com/get-started/">IronPDF get-started guide</a>. The <a href="https://ironpdf.com/how-to/docx-to-pdf/">DOCX to PDF how-to</a> covers the full rendering pipeline, and the <a href="https://ironpdf.com/examples/pdf-form-creation/">PDF forms example</a> shows how content controls become interactive fields. Accessibility tagging is covered in the <a href="https://ironpdf.com/how-to/tagged-pdf/">tagged PDF how-to</a>.</p>
+  </div>
+  <!-- archetype-N:end -->
+  <h3 id="constructors">Constructors
+  </h3>
+  
+  
+  <a id="IronPdf_DocxRenderOptions__ctor_" data-uid="IronPdf.DocxRenderOptions.#ctor*"></a>
+  <h4 id="IronPdf_DocxRenderOptions__ctor" data-uid="IronPdf.DocxRenderOptions.#ctor">DocxRenderOptions()</h4>
+  <div class="markdown level1 summary"><p>Creates options with the defaults: the document's own page setup, final text (no tracked changes), heading bookmarks, tagged PDF.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DocxRenderOptions()</code></pre>
+  </div>
+  <h3 id="properties">Properties
+  </h3>
+  
+  
+  <a id="IronPdf_DocxRenderOptions_BookmarkHeadingLevels_" data-uid="IronPdf.DocxRenderOptions.BookmarkHeadingLevels*"></a>
+  <h4 id="IronPdf_DocxRenderOptions_BookmarkHeadingLevels" data-uid="IronPdf.DocxRenderOptions.BookmarkHeadingLevels">BookmarkHeadingLevels</h4>
+  <div class="markdown level1 summary"><p>Heading levels that become PDF bookmarks. Default 3; 0 for no heading bookmarks.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int BookmarkHeadingLevels { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Int32</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_DocxRenderOptions_Comments_" data-uid="IronPdf.DocxRenderOptions.Comments*"></a>
+  <h4 id="IronPdf_DocxRenderOptions_Comments" data-uid="IronPdf.DocxRenderOptions.Comments">Comments</h4>
+  <div class="markdown level1 summary"><p>How Word comments are shown. Default <a class="xref" href="IronPdf.DocxCommentRendering.html#IronPdf_DocxCommentRendering_None">None</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DocxCommentRendering Comments { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronPdf.DocxCommentRendering.html">DocxCommentRendering</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_DocxRenderOptions_CreatePdfFormsFromContentControls_" data-uid="IronPdf.DocxRenderOptions.CreatePdfFormsFromContentControls*"></a>
+  <h4 id="IronPdf_DocxRenderOptions_CreatePdfFormsFromContentControls" data-uid="IronPdf.DocxRenderOptions.CreatePdfFormsFromContentControls">CreatePdfFormsFromContentControls</h4>
+  <div class="markdown level1 summary"><p>Turns Word content controls and legacy form fields into PDF form fields. Default false (they are printed as text).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool CreatePdfFormsFromContentControls { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Boolean</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_DocxRenderOptions_Culture_" data-uid="IronPdf.DocxRenderOptions.Culture*"></a>
+  <h4 id="IronPdf_DocxRenderOptions_Culture" data-uid="IronPdf.DocxRenderOptions.Culture">Culture</h4>
+  <div class="markdown level1 summary"><p>Culture for updated fields (dates, numbers). Default null: the document's language, then the current culture.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CultureInfo Culture { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Globalization.CultureInfo</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_DocxRenderOptions_FirstPageNumber_" data-uid="IronPdf.DocxRenderOptions.FirstPageNumber*"></a>
+  <h4 id="IronPdf_DocxRenderOptions_FirstPageNumber" data-uid="IronPdf.DocxRenderOptions.FirstPageNumber">FirstPageNumber</h4>
+  <div class="markdown level1 summary"><p>The number of the first page, as Word's &quot;Start at&quot; for the first section. Default null: as the document.
+NUMPAGES still counts the pages of this PDF.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Nullable&lt;int&gt; FirstPageNumber { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Nullable</span>&lt;<span class="xref">System.Int32</span>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.ArgumentOutOfRangeException</span></td>
+        <td><p>The value is less than 1.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_DocxRenderOptions_Fonts_" data-uid="IronPdf.DocxRenderOptions.Fonts*"></a>
+  <h4 id="IronPdf_DocxRenderOptions_Fonts" data-uid="IronPdf.DocxRenderOptions.Fonts">Fonts</h4>
+  <div class="markdown level1 summary"><p>Fonts to use in addition to, or instead of, the installed fonts. Never null.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DocxFontOptions Fonts { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronPdf.DocxFontOptions.html">DocxFontOptions</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_DocxRenderOptions_GrayScale_" data-uid="IronPdf.DocxRenderOptions.GrayScale*"></a>
+  <h4 id="IronPdf_DocxRenderOptions_GrayScale" data-uid="IronPdf.DocxRenderOptions.GrayScale">GrayScale</h4>
+  <div class="markdown level1 summary"><p>Outputs a black-and-white PDF. Default false.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool GrayScale { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Boolean</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_DocxRenderOptions_Hyperlinks_" data-uid="IronPdf.DocxRenderOptions.Hyperlinks*"></a>
+  <h4 id="IronPdf_DocxRenderOptions_Hyperlinks" data-uid="IronPdf.DocxRenderOptions.Hyperlinks">Hyperlinks</h4>
+  <div class="markdown level1 summary"><p>Keeps hyperlinks and cross-references as PDF links. Default true.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Hyperlinks { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Boolean</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_DocxRenderOptions_IncludeWordBookmarks_" data-uid="IronPdf.DocxRenderOptions.IncludeWordBookmarks*"></a>
+  <h4 id="IronPdf_DocxRenderOptions_IncludeWordBookmarks" data-uid="IronPdf.DocxRenderOptions.IncludeWordBookmarks">IncludeWordBookmarks</h4>
+  <div class="markdown level1 summary"><p>Also adds the document's own Word bookmarks as PDF bookmarks. Default false.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IncludeWordBookmarks { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Boolean</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_DocxRenderOptions_MarginBottom_" data-uid="IronPdf.DocxRenderOptions.MarginBottom*"></a>
+  <h4 id="IronPdf_DocxRenderOptions_MarginBottom" data-uid="IronPdf.DocxRenderOptions.MarginBottom">MarginBottom</h4>
+  <div class="markdown level1 summary"><p>Bottom margin of every page in millimetres. Default null: each section keeps its margin from the document.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Nullable&lt;double&gt; MarginBottom { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Nullable</span>&lt;<span class="xref">System.Double</span>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_DocxRenderOptions_MarginLeft_" data-uid="IronPdf.DocxRenderOptions.MarginLeft*"></a>
+  <h4 id="IronPdf_DocxRenderOptions_MarginLeft" data-uid="IronPdf.DocxRenderOptions.MarginLeft">MarginLeft</h4>
+  <div class="markdown level1 summary"><p>Left margin of every page in millimetres. Default null: each section keeps its margin from the document.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Nullable&lt;double&gt; MarginLeft { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Nullable</span>&lt;<span class="xref">System.Double</span>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_DocxRenderOptions_MarginRight_" data-uid="IronPdf.DocxRenderOptions.MarginRight*"></a>
+  <h4 id="IronPdf_DocxRenderOptions_MarginRight" data-uid="IronPdf.DocxRenderOptions.MarginRight">MarginRight</h4>
+  <div class="markdown level1 summary"><p>Right margin of every page in millimetres. Default null: each section keeps its margin from the document.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Nullable&lt;double&gt; MarginRight { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Nullable</span>&lt;<span class="xref">System.Double</span>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_DocxRenderOptions_MarginTop_" data-uid="IronPdf.DocxRenderOptions.MarginTop*"></a>
+  <h4 id="IronPdf_DocxRenderOptions_MarginTop" data-uid="IronPdf.DocxRenderOptions.MarginTop">MarginTop</h4>
+  <div class="markdown level1 summary"><p>Top margin of every page in millimetres. Default null: each section keeps its margin from the document.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Nullable&lt;double&gt; MarginTop { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Nullable</span>&lt;<span class="xref">System.Double</span>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_DocxRenderOptions_MaxPages_" data-uid="IronPdf.DocxRenderOptions.MaxPages*"></a>
+  <h4 id="IronPdf_DocxRenderOptions_MaxPages" data-uid="IronPdf.DocxRenderOptions.MaxPages">MaxPages</h4>
+  <div class="markdown level1 summary"><p>The most pages to lay out; the rest of the document is left out, with a warning. Default 100000.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int MaxPages { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Int32</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_DocxRenderOptions_PaperOrientation_" data-uid="IronPdf.DocxRenderOptions.PaperOrientation*"></a>
+  <h4 id="IronPdf_DocxRenderOptions_PaperOrientation" data-uid="IronPdf.DocxRenderOptions.PaperOrientation">PaperOrientation</h4>
+  <div class="markdown level1 summary"><p>The orientation of every page. Default null: each section keeps its orientation from the document.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Nullable&lt;PdfPaperOrientation&gt; PaperOrientation { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Nullable</span>&lt;<a class="xref" href="IronPdf.Rendering.PdfPaperOrientation.html">PdfPaperOrientation</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_DocxRenderOptions_PaperSize_" data-uid="IronPdf.DocxRenderOptions.PaperSize*"></a>
+  <h4 id="IronPdf_DocxRenderOptions_PaperSize" data-uid="IronPdf.DocxRenderOptions.PaperSize">PaperSize</h4>
+  <div class="markdown level1 summary"><p>The paper size of every page. Default null: each section keeps its size from the document.</p>
+<p>For other sizes use <a class="xref" href="IronPdf.DocxRenderOptions.html#IronPdf_DocxRenderOptions_SetCustomPaperSizeInMillimeters_System_Double_System_Double_">SetCustomPaperSizeInMillimeters(Double, Double)</a> and the other SetCustomPaperSize methods.
+A size the DOCX engine does not know throws <a class="xref" href="IronSoftware.Exceptions.IronPdfInputException.html">IronPdfInputException</a> when rendering.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Nullable&lt;PdfPaperSize&gt; PaperSize { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Nullable</span>&lt;<a class="xref" href="IronPdf.Rendering.PdfPaperSize.html">PdfPaperSize</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_DocxRenderOptions_RenderPageBackground_" data-uid="IronPdf.DocxRenderOptions.RenderPageBackground*"></a>
+  <h4 id="IronPdf_DocxRenderOptions_RenderPageBackground" data-uid="IronPdf.DocxRenderOptions.RenderPageBackground">RenderPageBackground</h4>
+  <div class="markdown level1 summary"><p>Prints the page colour or background picture set in Word (Design &gt; Page Color). Default true.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool RenderPageBackground { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Boolean</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_DocxRenderOptions_Revisions_" data-uid="IronPdf.DocxRenderOptions.Revisions*"></a>
+  <h4 id="IronPdf_DocxRenderOptions_Revisions" data-uid="IronPdf.DocxRenderOptions.Revisions">Revisions</h4>
+  <div class="markdown level1 summary"><p>Which version of a document with tracked changes is shown. Default <a class="xref" href="IronPdf.DocxRevisionView.html#IronPdf_DocxRevisionView_Final">Final</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DocxRevisionView Revisions { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronPdf.DocxRevisionView.html">DocxRevisionView</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_DocxRenderOptions_ShowHiddenText_" data-uid="IronPdf.DocxRenderOptions.ShowHiddenText*"></a>
+  <h4 id="IronPdf_DocxRenderOptions_ShowHiddenText" data-uid="IronPdf.DocxRenderOptions.ShowHiddenText">ShowHiddenText</h4>
+  <div class="markdown level1 summary"><p>Shows text formatted as hidden. Default false, as Word prints.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool ShowHiddenText { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Boolean</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_DocxRenderOptions_TaggedPdf_" data-uid="IronPdf.DocxRenderOptions.TaggedPdf*"></a>
+  <h4 id="IronPdf_DocxRenderOptions_TaggedPdf" data-uid="IronPdf.DocxRenderOptions.TaggedPdf">TaggedPdf</h4>
+  <div class="markdown level1 summary"><p>Writes a structure tree (tagged PDF) for accessibility. Default true.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool TaggedPdf { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Boolean</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_DocxRenderOptions_Timeout_" data-uid="IronPdf.DocxRenderOptions.Timeout*"></a>
+  <h4 id="IronPdf_DocxRenderOptions_Timeout" data-uid="IronPdf.DocxRenderOptions.Timeout">Timeout</h4>
+  <div class="markdown level1 summary"><p>Time limit in seconds for each render (each copy, in mail merge). Default 60; 0 or less means no limit.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int Timeout { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Int32</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_DocxRenderOptions_UpdateFields_" data-uid="IronPdf.DocxRenderOptions.UpdateFields*"></a>
+  <h4 id="IronPdf_DocxRenderOptions_UpdateFields" data-uid="IronPdf.DocxRenderOptions.UpdateFields">UpdateFields</h4>
+  <div class="markdown level1 summary"><p>Which fields are recalculated. Default <a class="xref" href="IronPdf.DocxFieldUpdateMode.html#IronPdf_DocxFieldUpdateMode_PageDependent">PageDependent</a>: PAGE, NUMPAGES, SECTIONPAGES,
+SECTION and STYLEREF follow this PDF's pages, while PAGEREF results, and so table-of-contents page numbers, keep the
+values saved in the document. When the pages differ from Word's (for example after setting <a class="xref" href="IronPdf.DocxRenderOptions.html#IronPdf_DocxRenderOptions_PaperSize">PaperSize</a>
+or the margins), use <a class="xref" href="IronPdf.DocxFieldUpdateMode.html#IronPdf_DocxFieldUpdateMode_All">All</a> so those page numbers follow too.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DocxFieldUpdateMode UpdateFields { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronPdf.DocxFieldUpdateMode.html">DocxFieldUpdateMode</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_DocxRenderOptions_WarningCallback_" data-uid="IronPdf.DocxRenderOptions.WarningCallback*"></a>
+  <h4 id="IronPdf_DocxRenderOptions_WarningCallback" data-uid="IronPdf.DocxRenderOptions.WarningCallback">WarningCallback</h4>
+  <div class="markdown level1 summary"><p>Called for each issue found while rendering (a substituted font, an unsupported feature), in addition to IronPdf's
+log. Default null. It is called on the rendering thread.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Action&lt;DocxRenderWarning&gt; WarningCallback { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Action</span>&lt;<a class="xref" href="IronPdf.DocxRenderWarning.html">DocxRenderWarning</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="methods">Methods
+  </h3>
+  
+  
+  <a id="IronPdf_DocxRenderOptions_Clone_" data-uid="IronPdf.DocxRenderOptions.Clone*"></a>
+  <h4 id="IronPdf_DocxRenderOptions_Clone" data-uid="IronPdf.DocxRenderOptions.Clone">Clone()</h4>
+  <div class="markdown level1 summary"><p>A copy of these options, with copies of the font lists.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DocxRenderOptions Clone()</code></pre>
+  </div>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronPdf.DocxRenderOptions.html">DocxRenderOptions</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_DocxRenderOptions_SetCustomPaperSizeInCentimeters_" data-uid="IronPdf.DocxRenderOptions.SetCustomPaperSizeInCentimeters*"></a>
+  <h4 id="IronPdf_DocxRenderOptions_SetCustomPaperSizeInCentimeters_System_Double_System_Double_" data-uid="IronPdf.DocxRenderOptions.SetCustomPaperSizeInCentimeters(System.Double,System.Double)">SetCustomPaperSizeInCentimeters(Double, Double)</h4>
+  <div class="markdown level1 summary"><p>Sets every page to a custom size in centimetres (and <a class="xref" href="IronPdf.DocxRenderOptions.html#IronPdf_DocxRenderOptions_PaperSize">PaperSize</a> to <a class="xref" href="IronPdf.Rendering.PdfPaperSize.html#IronPdf_Rendering_PdfPaperSize_Custom">Custom</a>).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetCustomPaperSizeInCentimeters(double Width, double Height)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Double</span></td>
+        <td><span class="parametername">Width</span></td>
+        <td><p>Page width in centimetres.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.Double</span></td>
+        <td><span class="parametername">Height</span></td>
+        <td><p>Page height in centimetres.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_DocxRenderOptions_SetCustomPaperSizeInInches_" data-uid="IronPdf.DocxRenderOptions.SetCustomPaperSizeInInches*"></a>
+  <h4 id="IronPdf_DocxRenderOptions_SetCustomPaperSizeInInches_System_Double_System_Double_" data-uid="IronPdf.DocxRenderOptions.SetCustomPaperSizeInInches(System.Double,System.Double)">SetCustomPaperSizeInInches(Double, Double)</h4>
+  <div class="markdown level1 summary"><p>Sets every page to a custom size in inches (and <a class="xref" href="IronPdf.DocxRenderOptions.html#IronPdf_DocxRenderOptions_PaperSize">PaperSize</a> to <a class="xref" href="IronPdf.Rendering.PdfPaperSize.html#IronPdf_Rendering_PdfPaperSize_Custom">Custom</a>).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetCustomPaperSizeInInches(double Width, double Height)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Double</span></td>
+        <td><span class="parametername">Width</span></td>
+        <td><p>Page width in inches.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.Double</span></td>
+        <td><span class="parametername">Height</span></td>
+        <td><p>Page height in inches.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_DocxRenderOptions_SetCustomPaperSizeInMillimeters_" data-uid="IronPdf.DocxRenderOptions.SetCustomPaperSizeInMillimeters*"></a>
+  <h4 id="IronPdf_DocxRenderOptions_SetCustomPaperSizeInMillimeters_System_Double_System_Double_" data-uid="IronPdf.DocxRenderOptions.SetCustomPaperSizeInMillimeters(System.Double,System.Double)">SetCustomPaperSizeInMillimeters(Double, Double)</h4>
+  <div class="markdown level1 summary"><p>Sets every page to a custom size in millimetres (and <a class="xref" href="IronPdf.DocxRenderOptions.html#IronPdf_DocxRenderOptions_PaperSize">PaperSize</a> to <a class="xref" href="IronPdf.Rendering.PdfPaperSize.html#IronPdf_Rendering_PdfPaperSize_Custom">Custom</a>).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetCustomPaperSizeInMillimeters(double Width, double Height)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Double</span></td>
+        <td><span class="parametername">Width</span></td>
+        <td><p>Page width in millimetres.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.Double</span></td>
+        <td><span class="parametername">Height</span></td>
+        <td><p>Page height in millimetres.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_DocxRenderOptions_SetCustomPaperSizeInPoints_" data-uid="IronPdf.DocxRenderOptions.SetCustomPaperSizeInPoints*"></a>
+  <h4 id="IronPdf_DocxRenderOptions_SetCustomPaperSizeInPoints_System_Double_System_Double_" data-uid="IronPdf.DocxRenderOptions.SetCustomPaperSizeInPoints(System.Double,System.Double)">SetCustomPaperSizeInPoints(Double, Double)</h4>
+  <div class="markdown level1 summary"><p>Sets every page to a custom size in points, 1/72 inch (and <a class="xref" href="IronPdf.DocxRenderOptions.html#IronPdf_DocxRenderOptions_PaperSize">PaperSize</a> to <a class="xref" href="IronPdf.Rendering.PdfPaperSize.html#IronPdf_Rendering_PdfPaperSize_Custom">Custom</a>).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetCustomPaperSizeInPoints(double Width, double Height)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Double</span></td>
+        <td><span class="parametername">Width</span></td>
+        <td><p>Page width in points.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">System.Double</span></td>
+        <td><span class="parametername">Height</span></td>
+        <td><p>Page height in points.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+</article>
+          </div>
+           
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                </ul>
+              </div>
+              <div class="toggle-mode">
+                <div class="icon">
+                  <i aria-hidden="true">☀</i>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="switch-style">
+                  <span class="slider round"></span>
+                </label>
+                <div class="icon">
+                  <i aria-hidden="true">☾</i>
+                </div>
+                <script type="text/javascript" src="../styles/toggle-theme.js"></script>
+              </div>
+          
+                <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>Downloads</h5>
+                <ul class="api-reference-right-sidebar">
+                  <li class="api-reference-right-sidebar__list-item api-reference-right-sidebar__list-item--download-icon">
+                    <a href="https://www.nuget.org/packages/IronPdf/" target="_blank" class="api-reference-right-sidebar__link">
+                      Download with Nuget
+                    </a>
+                  </li>
+                  <li class="api-reference-right-sidebar__list-item api-reference-right-sidebar__list-item--key-icon ">
+                    <a href="#trial-license" target="_blank" class="api-reference-right-sidebar__link">Start for Free</a>
+                  </li>
+                </ul>
+                <h5>In This Article</h5>
+                <div></div>
+                </nav>
+          
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+            <div style='text-align:center'><a class='nuget-cta' href='https://www.nuget.org/packages/IronPdf' target='_blank'><i class='nuget-icon'></i> Install with Nuget</a></div>
+            
+          </div>
+        </div>
+      </footer>    </div>
+    
+    <script type="text/javascript" src="../styles/docfx.vendor.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+    <script type="text/javascript" src="../styles/iron.js"></script>
+  </body>
+</html>

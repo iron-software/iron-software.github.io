@@ -1,0 +1,460 @@
+﻿<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html lang='en'>
+  
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <!-- archetype-N alt meta variants -->
+    <!--
+      v1 (algorithm) title:       DocxFontOptions Class - IronPDF C# API Reference
+      v2 (human)     title:       DocxFontOptions: Control DOCX Fonts in C#
+      v1 (algorithm) description: Configure fonts for DOCX-to-PDF rendering in C# with IronPDF DocxFontOptions: add font files, folders, raw bytes, and control missing-font behavior.
+      v2 (human)     description: Control which fonts IronPDF uses when converting DOCX to PDF: supply font files, folders, or bytes, and set substitution rules with DocxFontOptions.
+    -->
+    <!-- /archetype-N alt meta variants -->
+    <title>DocxFontOptions Class | IronPDF C# API Reference</title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="DocxFontOptions Class | IronPDF C# API Reference">
+    <meta name="description" content="Reference for IronPDF DocxFontOptions in C#: configure font sources, substitutions, and missing-font policy for DOCX-to-PDF rendering.">
+    <meta name="generator" content="docfx 2.59.4.0">
+    
+    <link rel="shortcut icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../styles/docfx.vendor.css">
+    <link rel="stylesheet" href="../styles/docfx.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="https://ironsoftware.com/front/fonts/fontawesome/subset/css/all.min.css">
+        <link rel="canonical" href="https://ironpdf.com/object-reference/api/IronPdf.DocxFontOptions.html">
+    <script src="https://ironpdf.com/front/js/jquery.min.js"></script>
+    <meta property="docfx:navrel" content="../toc.html">
+    <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+      <script type="application/ld+json" data-archetype-n="1" data-treatment="full" data-sub-variant="class">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "DocxFontOptions Class | IronPDF C# API Reference",
+    "name": "DocxFontOptions class | IronPDF C# API",
+    "url": "https://ironpdf.com/object-reference/api/IronPdf.DocxFontOptions.html",
+    "abstract": "When converting DOCX files to PDF in C#, DocxFontOptions in the IronPdf namespace (IronPdf.dll) controls every aspect of font resolution for the DocxRenderer. Supply additional typefaces through FontFolders, FontFiles, or FontData; toggle UseSystemFonts and UseDocumentEmbeddedFonts to broaden or restrict the search; map specific family names via Substitutions; and set MissingFont to a DocxMissingFontBehavior value to govern what happens when a typeface cannot be found.",
+    "description": "Reference for IronPDF DocxFontOptions in C#: configure font sources, substitutions, and missing-font policy for DOCX-to-PDF rendering.",
+    "inLanguage": "en-US",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "IronPDF",
+      "url": "https://ironpdf.com/"
+    },
+    "hasPart": [
+      {
+        "@type": "SoftwareSourceCode",
+        "programmingLanguage": "C#",
+        "codeSampleType": "code snippet",
+        "text": "using IronPdf;\nusing System.Collections.Generic;\n\nvar fontOptions = new DocxFontOptions\n{\n    UseSystemFonts = true,\n    UseDocumentEmbeddedFonts = true,\n    MissingFont = DocxMissingFontBehavior.Substitute\n};\n\nfontOptions.FontFolders.Add(\"/usr/share/fonts/custom\");\nfontOptions.FontFiles.Add(\"/opt/assets/BrandFont-Regular.ttf\");\nfontOptions.Substitutions[\"ArialMT\"] = \"Liberation Sans\";\n\nvar renderer = new DocxToPdfRenderer();\n// Pass fontOptions to the renderer's conversion configuration before rendering."
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Where does DocxFontOptions live in the IronPDF API?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "DocxFontOptions is a class in the IronPdf namespace, shipped in IronPdf.dll. It derives from Object and is constructed with new DocxFontOptions(). A configured instance is passed to the font options of a DocxRenderer conversion job."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you add a custom font for DOCX-to-PDF conversion in C#?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Populate one or more of the three collection properties on DocxFontOptions: add a directory path to FontFolders, a file path to FontFiles, or raw font bytes to FontData. IronPDF searches all three sources during rendering."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What happens when a font is missing during DOCX rendering?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The MissingFont property, typed as DocxMissingFontBehavior, controls the outcome. IronPDF can substitute a metric-compatible font automatically, or apply another policy defined by the enum value you set. The Substitutions dictionary lets you map specific family names to known replacements."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you prevent IronPDF from using system fonts during DOCX conversion?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Set UseSystemFonts to false on your DocxFontOptions instance. This restricts the renderer to only the fonts supplied through FontFolders, FontFiles, FontData, and any embedded fonts in the document (controlled by UseDocumentEmbeddedFonts), which is useful for reproducible builds."
+        }
+      }
+    ]
+  }
+]
+    </script>
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+        
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              
+              <a class="navbar-brand" href="../api/">
+                <img id="logo" class="svg" src="../logo.svg" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search the API..." autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+        
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+        
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first="First" data-prev="Previous" data-next="Next" data-last="Last"></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+        
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="IronPdf.DocxFontOptions">
+  
+  
+  <h1 id="IronPdf_DocxFontOptions" data-uid="IronPdf.DocxFontOptions" class="text-break">Class DocxFontOptions
+  </h1>
+  <div class="markdown level0 summary"><p>The fonts <a class="xref" href="IronPdf.DocxRenderer.html">DocxRenderer</a> can use. A document font that is not found is replaced by a metric-compatible one when there is one.</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><span class="xref">System.Object</span></div>
+    <div class="level1"><span class="xref">DocxFontOptions</span></div>
+  </div>
+  <h6><strong>Namespace</strong>: <a class="xref" href="IronPdf.html">IronPdf</a></h6>
+  <h6><strong>Assembly</strong>: IronPdf.dll</h6>
+  <h5 id="IronPdf_DocxFontOptions_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class DocxFontOptions : Object</code></pre>
+  </div>
+    <!-- archetype-N:start DocxFontOptions treatment=full sub_variant=class -->
+  <div class="archetype-n-overview" data-treatment="full" data-sub-variant="class">
+<p>Fine-grained control over which fonts a DOCX-to-PDF conversion uses belongs to <code>DocxFontOptions</code>. Assign a configured instance to the font options of a <code>DocxRenderer</code> render job, and IronPDF resolves every typeface the document requests, falling back gracefully when a font is absent rather than producing garbled or blank text.</p>
+<p><code>DocxFontOptions</code> exposes three complementary ways to supply additional typefaces. <code>FontFolders</code> accepts a list of directory paths that IronPDF scans for font files at render time. <code>FontFiles</code> takes explicit file paths when only specific fonts need to be added. <code>FontData</code> accepts raw font bytes already loaded into memory, which is convenient in cloud or containerized environments where writing to disk is restricted. All three lists can be populated simultaneously; IronPDF searches them in addition to any other configured sources.</p>
+<p>Two boolean flags govern the broader font search. <code>UseSystemFonts</code> allows the renderer to draw from the operating system font catalog, which is typically the right default on a developer workstation but may be disabled for hermetic builds. <code>UseDocumentEmbeddedFonts</code> controls whether fonts already embedded inside the DOCX file itself are honored; keeping this <code>true</code> preserves the author's intended appearance.</p>
+<p>When a requested font still cannot be located after all sources are checked, <code>MissingFont</code> (a <code>DocxMissingFontBehavior</code> value) determines the outcome: the renderer can substitute a metric-compatible alternative, throw an exception, or apply another configured policy. For targeted substitution, <code>Substitutions</code> maps font family names to replacement names, giving precise control over which typeface stands in for which.</p>
+<div class="codewrapper"><pre><code class="lang-csharp hljs">using IronPdf;
+using System.Collections.Generic;
+
+var fontOptions = new DocxFontOptions
+{
+    UseSystemFonts = true,
+    UseDocumentEmbeddedFonts = true,
+    MissingFont = DocxMissingFontBehavior.Substitute
+};
+
+fontOptions.FontFolders.Add(&quot;/usr/share/fonts/custom&quot;);
+fontOptions.FontFiles.Add(&quot;/opt/assets/BrandFont-Regular.ttf&quot;);
+fontOptions.Substitutions[&quot;ArialMT&quot;] = &quot;Liberation Sans&quot;;
+
+var renderer = new DocxToPdfRenderer();
+// Pass fontOptions to the renderer's conversion configuration before rendering.</code></pre></div>
+<p>Explore related resources at the <a href="https://ironpdf.com/how-to/docx-to-pdf/">IronPDF DOCX to PDF how-to</a>, the <a href="https://ironpdf.com/examples/docx-to-pdf/">font handling examples</a>, the <a href="https://ironpdf.com/get-started/">IronPDF get-started guide</a>, and the <a href="https://ironpdf.com/docs/">full API documentation</a>.</p>
+  </div>
+  <!-- archetype-N:end -->
+  <h3 id="constructors">Constructors
+  </h3>
+  
+  
+  <a id="IronPdf_DocxFontOptions__ctor_" data-uid="IronPdf.DocxFontOptions.#ctor*"></a>
+  <h4 id="IronPdf_DocxFontOptions__ctor" data-uid="IronPdf.DocxFontOptions.#ctor">DocxFontOptions()</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DocxFontOptions()</code></pre>
+  </div>
+  <h3 id="properties">Properties
+  </h3>
+  
+  
+  <a id="IronPdf_DocxFontOptions_FontData_" data-uid="IronPdf.DocxFontOptions.FontData*"></a>
+  <h4 id="IronPdf_DocxFontOptions_FontData" data-uid="IronPdf.DocxFontOptions.FontData">FontData</h4>
+  <div class="markdown level1 summary"><p>Fonts given as bytes.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public List&lt;byte[]&gt; FontData { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Collections.Generic.List</span>&lt;<span class="xref">System.Byte</span>[]&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_DocxFontOptions_FontFiles_" data-uid="IronPdf.DocxFontOptions.FontFiles*"></a>
+  <h4 id="IronPdf_DocxFontOptions_FontFiles" data-uid="IronPdf.DocxFontOptions.FontFiles">FontFiles</h4>
+  <div class="markdown level1 summary"><p>Font files.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public List&lt;string&gt; FontFiles { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Collections.Generic.List</span>&lt;<span class="xref">System.String</span>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_DocxFontOptions_FontFolders_" data-uid="IronPdf.DocxFontOptions.FontFolders*"></a>
+  <h4 id="IronPdf_DocxFontOptions_FontFolders" data-uid="IronPdf.DocxFontOptions.FontFolders">FontFolders</h4>
+  <div class="markdown level1 summary"><p>Folders searched for font files (.ttf, .otf, .ttc).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public List&lt;string&gt; FontFolders { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Collections.Generic.List</span>&lt;<span class="xref">System.String</span>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_DocxFontOptions_MissingFont_" data-uid="IronPdf.DocxFontOptions.MissingFont*"></a>
+  <h4 id="IronPdf_DocxFontOptions_MissingFont" data-uid="IronPdf.DocxFontOptions.MissingFont">MissingFont</h4>
+  <div class="markdown level1 summary"><p>What happens when a document font is not found. Default <a class="xref" href="IronPdf.DocxMissingFontBehavior.html#IronPdf_DocxMissingFontBehavior_SubstituteAndWarn">SubstituteAndWarn</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DocxMissingFontBehavior MissingFont { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="IronPdf.DocxMissingFontBehavior.html">DocxMissingFontBehavior</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_DocxFontOptions_Substitutions_" data-uid="IronPdf.DocxFontOptions.Substitutions*"></a>
+  <h4 id="IronPdf_DocxFontOptions_Substitutions" data-uid="IronPdf.DocxFontOptions.Substitutions">Substitutions</h4>
+  <div class="markdown level1 summary"><p>Font replacements, by family name, applied before any other lookup, for example &quot;Aptos&quot; â†’ &quot;Carlito&quot;.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Dictionary&lt;string, string&gt; Substitutions { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Collections.Generic.Dictionary</span>&lt;<span class="xref">System.String</span>, <span class="xref">System.String</span>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_DocxFontOptions_UseDocumentEmbeddedFonts_" data-uid="IronPdf.DocxFontOptions.UseDocumentEmbeddedFonts*"></a>
+  <h4 id="IronPdf_DocxFontOptions_UseDocumentEmbeddedFonts" data-uid="IronPdf.DocxFontOptions.UseDocumentEmbeddedFonts">UseDocumentEmbeddedFonts</h4>
+  <div class="markdown level1 summary"><p>Uses the fonts embedded in the document. Default true.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool UseDocumentEmbeddedFonts { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Boolean</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+  <a id="IronPdf_DocxFontOptions_UseSystemFonts_" data-uid="IronPdf.DocxFontOptions.UseSystemFonts*"></a>
+  <h4 id="IronPdf_DocxFontOptions_UseSystemFonts" data-uid="IronPdf.DocxFontOptions.UseSystemFonts">UseSystemFonts</h4>
+  <div class="markdown level1 summary"><p>Uses the fonts installed on the machine. Default true.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool UseSystemFonts { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-striped table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">System.Boolean</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  
+  
+</article>
+          </div>
+           
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                </ul>
+              </div>
+              <div class="toggle-mode">
+                <div class="icon">
+                  <i aria-hidden="true">☀</i>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="switch-style">
+                  <span class="slider round"></span>
+                </label>
+                <div class="icon">
+                  <i aria-hidden="true">☾</i>
+                </div>
+                <script type="text/javascript" src="../styles/toggle-theme.js"></script>
+              </div>
+          
+                <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>Downloads</h5>
+                <ul class="api-reference-right-sidebar">
+                  <li class="api-reference-right-sidebar__list-item api-reference-right-sidebar__list-item--download-icon">
+                    <a href="https://www.nuget.org/packages/IronPdf/" target="_blank" class="api-reference-right-sidebar__link">
+                      Download with Nuget
+                    </a>
+                  </li>
+                  <li class="api-reference-right-sidebar__list-item api-reference-right-sidebar__list-item--key-icon ">
+                    <a href="#trial-license" target="_blank" class="api-reference-right-sidebar__link">Start for Free</a>
+                  </li>
+                </ul>
+                <h5>In This Article</h5>
+                <div></div>
+                </nav>
+          
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+            <div style='text-align:center'><a class='nuget-cta' href='https://www.nuget.org/packages/IronPdf' target='_blank'><i class='nuget-icon'></i> Install with Nuget</a></div>
+            
+          </div>
+        </div>
+      </footer>    </div>
+    
+    <script type="text/javascript" src="../styles/docfx.vendor.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+    <script type="text/javascript" src="../styles/iron.js"></script>
+  </body>
+</html>
